@@ -1,12 +1,12 @@
 {
-  "axvora": "bd09ddbadff232e4eb7d6972ef12d40a7f2cc64f",
-  "foundation": "8ef08d4b194834a89f6e6a725cdf754382912812",
-  "runtime": "a66e49cd12714cf98c888ac0e0ab0e3d99ba27a7",
-  "data": "4580293e2477a9bc33dab439c943fdd191541eb7",
-  "ai": "73132fe1c9e9c8ff4180a09dcd6449a3fb4dead0",
-  "crypto": "465f1bdf7c5d6720095039e0b72a95beae323ad4",
-  "identity": "7e285f217e488218657a03d194be99c5ed6b309e",
-  "messaging": "ead9213be026bfebef0493996660266ba2dc7f15",
-  "storage": "d845c5b2b89d4e2e0d72182ad0f91cb738f2321a",
-  "enterprise": "c69f3a0c0503de50603925b70f8b0beeae809fbd"
+  "axvora": "82775849383f1adf7566e3bb0957bb2aeba3a918",
+  "foundation": "5cd1d413c697a669075f0461ce46e2abb640ce8c",
+  "runtime": "1ccad34262b84e9948ab53a65c02ef13c13afa5f",
+  "data": "439a6e0dd9bb9d3f99e1deeb5e1e445eae2217aa",
+  "ai": "bc96aff4cf6e4074d264d51ee0772ec58fb04d05",
+  "crypto": "0c3c2026662e5a6d958f60879e532219f417cb1d",
+  "identity": "51179a2ada2c8ed1b9ddc0b44e79778978840d29",
+  "messaging": "04c63944c846335e73527961a323a70cae9c72d0",
+  "storage": "e4305babb26390a30f3824735b898a3e76cc419e",
+  "enterprise": "e79aa59e40e9c1bd2227fb81bcfb77ee6946ffe4"
 }
