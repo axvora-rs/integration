@@ -1,0 +1,22 @@
+[package]
+name = "example-hybrid"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+readme.workspace = true
+rust-version.workspace = true
+repository.workspace = true
+description = "Hybrid AXVORA deployment with an in-process service calling an independent HTTP service."
+publish = false
+
+[dependencies]
+async-trait.workspace = true
+axvora = { workspace = true, features = ["service-http"] }
+serde.workspace = true
+tokio.workspace = true
+
+[dev-dependencies]
+tokio = { workspace = true, features = ["process"] }
+
+[lints]
+workspace = true

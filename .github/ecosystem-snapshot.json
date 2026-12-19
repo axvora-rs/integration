@@ -1,0 +1,12 @@
+{
+  "axvora": "bd09ddbadff232e4eb7d6972ef12d40a7f2cc64f",
+  "foundation": "8ef08d4b194834a89f6e6a725cdf754382912812",
+  "runtime": "a66e49cd12714cf98c888ac0e0ab0e3d99ba27a7",
+  "data": "4580293e2477a9bc33dab439c943fdd191541eb7",
+  "ai": "73132fe1c9e9c8ff4180a09dcd6449a3fb4dead0",
+  "crypto": "465f1bdf7c5d6720095039e0b72a95beae323ad4",
+  "identity": "7e285f217e488218657a03d194be99c5ed6b309e",
+  "messaging": "ead9213be026bfebef0493996660266ba2dc7f15",
+  "storage": "d845c5b2b89d4e2e0d72182ad0f91cb738f2321a",
+  "enterprise": "c69f3a0c0503de50603925b70f8b0beeae809fbd"
+}

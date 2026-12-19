@@ -1,0 +1,10 @@
+id = "catalog"
+version = "0.1.0"
+dependencies = []
+required_capabilities = []
+optional_capabilities = []
+databases = []
+
+[[routes]]
+method = "GET"
+path = "/catalog"

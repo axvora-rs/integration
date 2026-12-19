@@ -1,0 +1,448 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+    inputs:
+      snapshot-json:
+        description: Optional JSON object mapping repo name to full commit SHA (overrides .github/ecosystem-snapshot.json)
+        required: false
+        type: string
+        default: ''
+  workflow_call:
+    inputs:
+      snapshot-json:
+        description: Optional JSON object mapping repo name to full commit SHA
+        required: false
+        type: string
+        default: ''
+  schedule:
+    - cron: '0 5 * * 1'
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  CARGO_TERM_COLOR: always
+  RUSTFLAGS: -D warnings
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    defaults:
+      run:
+        working-directory: integration
+    services:
+      postgres:
+        image: postgres@sha256:69bacad2d537e24ac7f3e54cf875c3f0c2e8a985a40db3f63d27ab777748cd67
+        env:
+          POSTGRES_USER: axvora_test
+          POSTGRES_PASSWORD: axvora_test_password
+          POSTGRES_DB: axvora_test
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U axvora_test -d axvora_test"
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 12
+      mysql:
+        image: mysql@sha256:dda33f32f0a2dce4cdbf3ffc3ea4db2a99d8f3fa4f22ad41986995f5b9fa46e5
+        env:
+          MYSQL_ROOT_PASSWORD: axvora_test_password
+          MYSQL_DATABASE: axvora_test
+          MYSQL_USER: axvora_test
+          MYSQL_PASSWORD: axvora_test_password
+        ports:
+          - 3306:3306
+        options: >-
+          --health-cmd "mysqladmin ping -h 127.0.0.1 -u root -paxvora_test_password"
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 24
+      mariadb:
+        image: mariadb@sha256:221c31c85c2243416cd7067326bc803694243bcf1d1edd3e655bee3e3124a476
+        env:
+          MARIADB_ROOT_PASSWORD: axvora_test_password
+          MARIADB_DATABASE: axvora_test
+          MARIADB_USER: axvora_test
+          MARIADB_PASSWORD: axvora_test_password
+        ports:
+          - 3307:3306
+        options: >-
+          --health-cmd "healthcheck.sh --connect --innodb_initialized"
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 24
+      redis:
+        image: redis@sha256:7f7d30b7fdd09467bac58198a1f166dd69789d348d4fe859cccb20e0cf287fbe
+        ports:
+          - 6379:6379
+        options: >-
+          --health-cmd "redis-cli ping"
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 12
+      mailpit:
+        image: axllent/mailpit@sha256:f7f7c31de4de59540ad6515a0ca057a77525bca2069b6e747d873ca66c10fe08
+        ports:
+          - 1025:1025
+          - 8025:8025
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        with:
+          path: integration
+          persist-credentials: false
+
+      - name: Resolve ecosystem snapshot
+        id: snapshot
+        shell: bash
+        working-directory: integration
+        env:
+          SNAPSHOT_OVERRIDE: ${{ (github.event_name == 'workflow_dispatch' || github.event_name == 'workflow_call') && inputs.snapshot-json || '' }}
+        run: |
+          set -euo pipefail
+          snapshot_file=".github/ecosystem-snapshot.json"
+          if [[ -n "${SNAPSHOT_OVERRIDE}" ]]; then
+            printf '%s\n' "${SNAPSHOT_OVERRIDE}" > /tmp/ecosystem-snapshot.override.json
+            snapshot_file="/tmp/ecosystem-snapshot.override.json"
+          fi
+          for repo in axvora foundation runtime data ai crypto identity messaging storage enterprise; do
+            sha=$(jq -r --arg repo "$repo" '.[$repo]' "$snapshot_file")
+            if [[ -z "$sha" || "$sha" == "null" || ! "$sha" =~ ^[0-9a-f]{40}$ ]]; then
+              echo "Missing/invalid SHA for $repo in $snapshot_file" >&2
+              exit 1
+            fi
+            echo "${repo}=${sha}" >> "$GITHUB_OUTPUT"
+          done
+
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        with:
+          repository: axvora-rs/axvora
+          ref: ${{ steps.snapshot.outputs.axvora }}
+          path: .ecosystem/axvora
+          persist-credentials: false
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        with:
+          repository: axvora-rs/foundation
+          ref: ${{ steps.snapshot.outputs.foundation }}
+          path: .ecosystem/foundation
+          persist-credentials: false
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        with:
+          repository: axvora-rs/runtime
+          ref: ${{ steps.snapshot.outputs.runtime }}
+          path: .ecosystem/runtime
+          persist-credentials: false
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        with:
+          repository: axvora-rs/data
+          ref: ${{ steps.snapshot.outputs.data }}
+          path: .ecosystem/data
+          persist-credentials: false
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        with:
+          repository: axvora-rs/ai
+          ref: ${{ steps.snapshot.outputs.ai }}
+          path: .ecosystem/ai
+          persist-credentials: false
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        with:
+          repository: axvora-rs/crypto
+          ref: ${{ steps.snapshot.outputs.crypto }}
+          path: .ecosystem/crypto
+          persist-credentials: false
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        with:
+          repository: axvora-rs/identity
+          ref: ${{ steps.snapshot.outputs.identity }}
+          path: .ecosystem/identity
+          persist-credentials: false
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        with:
+          repository: axvora-rs/messaging
+          ref: ${{ steps.snapshot.outputs.messaging }}
+          path: .ecosystem/messaging
+          persist-credentials: false
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        with:
+          repository: axvora-rs/storage
+          ref: ${{ steps.snapshot.outputs.storage }}
+          path: .ecosystem/storage
+          persist-credentials: false
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        with:
+          repository: axvora-rs/enterprise
+          ref: ${{ steps.snapshot.outputs.enterprise }}
+          path: .ecosystem/enterprise
+          persist-credentials: false
+      - name: Verify provider snapshot matches pinned dependencies
+        env:
+          SNAPSHOT_OVERRIDE: ${{ (github.event_name == 'workflow_dispatch' || github.event_name == 'workflow_call') && inputs.snapshot-json || '' }}
+        run: |
+          set -euo pipefail
+          if [[ -n "$SNAPSHOT_OVERRIDE" ]]; then
+            echo "Using explicitly supplied provider snapshot"
+            exit 0
+          fi
+          python3 - <<'PYTHON'
+          import json
+          import tomllib
+          from pathlib import Path
+
+          snapshot = json.loads(Path(".github/ecosystem-snapshot.json").read_text())
+          for manifest in (Path("Cargo.toml"), Path("../.ecosystem/axvora/Cargo.toml")):
+              dependencies = tomllib.loads(manifest.read_text())["workspace"]["dependencies"]
+              for name, dependency in dependencies.items():
+                  if not (name == "axvora" or name.startswith("axvora-")):
+                      continue
+                  if not isinstance(dependency, dict) or "git" not in dependency:
+                      continue
+                  peer = dependency["git"].removesuffix(".git").rsplit("/", 1)[-1]
+                  if snapshot.get(peer) != dependency.get("rev"):
+                      raise SystemExit(f"{manifest}: {name} differs from provider snapshot")
+          PYTHON
+      - uses: dtolnay/rust-toolchain@d915a31d3cb64096b97269d1c7dd6373c82e7d31 # v1 (stable)
+        with:
+          toolchain: stable
+          components: clippy, rustfmt
+      - name: Cache Rust build
+        uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # v2.9.3
+      - run: cargo fmt --all -- --check
+      - name: Require a single source per AXVORA crate
+        shell: bash
+        run: |
+          set -euo pipefail
+          cargo tree --locked --all-features -d > "$RUNNER_TEMP/cargo-tree-duplicates.txt"
+          cargo metadata --locked --all-features --format-version 1 > "$RUNNER_TEMP/cargo-metadata.json"
+          duplicates=$(jq '[.packages[]
+            | select(.name == "axvora" or (.name | startswith("axvora-")))
+            | {name, version, source: (.source // .manifest_path)}]
+            | group_by(.name) | map(select(length > 1))' "$RUNNER_TEMP/cargo-metadata.json")
+          if [[ "$duplicates" != "[]" ]]; then
+            printf '%s\n' "$duplicates"
+            exit 1
+          fi
+      - name: Install cargo-audit
+        uses: taiki-e/install-action@796b71f44efba433c90f3fb578eeb2fc2e0c364c # v2.91.2
+        with:
+          tool: cargo-audit@0.23.0
+      - name: Audit dependencies
+        run: cargo audit
+      - name: Install cargo-deny
+        uses: taiki-e/install-action@796b71f44efba433c90f3fb578eeb2fc2e0c364c # v2.91.2
+        with:
+          tool: cargo-deny@0.22.3
+      - name: Check dependency licenses
+        run: cargo deny check licenses
+      - run: cargo check --workspace --all-targets --locked
+      - run: cargo check --workspace --all-targets --locked --all-features
+      - run: cargo clippy --workspace --all-targets --locked -- -D warnings
+      - run: cargo clippy --workspace --all-features --lib --bins --locked -- -D warnings
+      - run: cargo test --workspace --all-features --locked
+      - name: PostgreSQL provider conformance
+        env:
+          AXVORA_TEST_POSTGRES_URL: postgres://axvora_test:axvora_test_password@127.0.0.1:5432/axvora_test
+        run: >-
+          cargo test --locked --manifest-path ../.ecosystem/data/Cargo.toml -p axvora-db
+          --features postgres,migrations --test relational -- --ignored
+      - name: MySQL and MariaDB provider conformance
+        env:
+          AXVORA_TEST_MYSQL_URL: mysql://axvora_test:axvora_test_password@127.0.0.1:3306/axvora_test
+          AXVORA_TEST_MYSQL_TLS: required
+          AXVORA_TEST_MARIADB_URL: mariadb://axvora_test:axvora_test_password@127.0.0.1:3307/axvora_test
+        run: >-
+          cargo test --locked --manifest-path ../.ecosystem/data/Cargo.toml -p axvora-db
+          --features mysql,migrations --test relational -- --ignored
+      - name: Redis Streams provider conformance
+        env:
+          AXVORA_TEST_REDIS_URL: redis://127.0.0.1:6379
+        run: >-
+          cargo test --locked --manifest-path ../.ecosystem/messaging/Cargo.toml -p axvora-messaging
+          --features redis --test redis_live -- --ignored
+      - name: OpenBao Transit provider conformance
+        run: |
+          set -euo pipefail
+          container=axvora-openbao-conformance
+          tls_dir="${RUNNER_TEMP}/axvora-openbao-tls"
+          root_token=axvora-test-root
+          address=https://127.0.0.1:8200
+          mkdir -p "$tls_dir"
+          cleanup() {
+            docker stop -t 10 "$container" >/dev/null 2>&1 || true
+          }
+          trap cleanup EXIT
+          docker run --detach --rm --name "$container" \
+            --publish 127.0.0.1:8200:8200 \
+            --user "$(id -u):$(id -g)" \
+            --env HOME=/openbao-tls \
+            --env "BAO_DEV_ROOT_TOKEN_ID=$root_token" \
+            --volume "$tls_dir:/openbao-tls" \
+            openbao/openbao@sha256:ba4b133eb9586630024e71a617e66f37f29cc3534cdd46a6233e098ceded8dc9 \
+            server -dev -dev-tls -dev-tls-cert-dir=/openbao-tls \
+            -dev-listen-address=0.0.0.0:8200 >/dev/null
+          ready=false
+          for _ in $(seq 1 60); do
+            if [ -s "$tls_dir/vault-ca.pem" ] && \
+              curl --silent --fail --cacert "$tls_dir/vault-ca.pem" \
+                "$address/v1/sys/health" >/dev/null; then
+              ready=true
+              break
+            fi
+            sleep 1
+          done
+          [ "$ready" = true ]
+          curl --fail --silent --show-error --cacert "$tls_dir/vault-ca.pem" \
+            -H "X-Vault-Token: $root_token" -H 'Content-Type: application/json' \
+            --data '{"type":"transit"}' "$address/v1/sys/mounts/transit" >/dev/null
+          data_policy=$(cat <<'EOF'
+          path "transit/datakey/plaintext/axvora-*" { capabilities = ["update"] }
+          path "transit/encrypt/axvora-*" { capabilities = ["update"] }
+          path "transit/decrypt/axvora-*" { capabilities = ["update"] }
+          path "transit/rewrap/axvora-*" { capabilities = ["update"] }
+          EOF
+          )
+          admin_policy=$(cat <<'EOF'
+          path "transit/keys/axvora-*" { capabilities = ["read", "update"] }
+          path "transit/keys/axvora-*/rotate" { capabilities = ["update"] }
+          EOF
+          )
+          for pair in "axvora-data|$data_policy" "axvora-admin|$admin_policy"; do
+            name=${pair%%|*}
+            policy=${pair#*|}
+            body=$(jq -nc --arg policy "$policy" '{policy:$policy}')
+            curl --fail --silent --show-error --cacert "$tls_dir/vault-ca.pem" \
+              -H "X-Vault-Token: $root_token" -H 'Content-Type: application/json' \
+              --data "$body" "$address/v1/sys/policies/acl/$name" >/dev/null
+          done
+          data_token=$(curl --fail --silent --show-error --cacert "$tls_dir/vault-ca.pem" \
+            -H "X-Vault-Token: $root_token" -H 'Content-Type: application/json' \
+            --data '{"policies":["axvora-data"],"renewable":false}' \
+            "$address/v1/auth/token/create" | jq -er '.auth.client_token')
+          admin_token=$(curl --fail --silent --show-error --cacert "$tls_dir/vault-ca.pem" \
+            -H "X-Vault-Token: $root_token" -H 'Content-Type: application/json' \
+            --data '{"policies":["axvora-admin"],"renewable":false}' \
+            "$address/v1/auth/token/create" | jq -er '.auth.client_token')
+          echo "::add-mask::$root_token"
+          echo "::add-mask::$data_token"
+          echo "::add-mask::$admin_token"
+          OPENBAO_ADDR="$address" \
+          OPENBAO_CACERT="$tls_dir/vault-ca.pem" \
+          OPENBAO_ONLY_ROOT_CERTIFICATES=true \
+          OPENBAO_TOKEN="$root_token" \
+          OPENBAO_DATA_TOKEN="$data_token" \
+          OPENBAO_ADMIN_TOKEN="$admin_token" \
+            cargo test --locked --manifest-path ../.ecosystem/crypto/Cargo.toml -p axvora-crypto \
+              --features openbao-transit,envelope-age --test openbao_live -- --ignored
+      - name: S3-compatible storage provider conformance
+        run: |
+          set -euo pipefail
+          container=axvora-minio-conformance
+          export AXVORA_TEST_S3_ACCESS_KEY AXVORA_TEST_S3_SECRET_KEY
+          AXVORA_TEST_S3_ACCESS_KEY=$(openssl rand -hex 10)
+          AXVORA_TEST_S3_SECRET_KEY=$(openssl rand -hex 20)
+          cleanup() {
+            docker stop -t 10 "$container" >/dev/null 2>&1 || true
+          }
+          trap cleanup EXIT
+          docker run --detach --rm --name "$container" \
+            --publish 127.0.0.1:9000:9000 \
+            --env MINIO_ROOT_USER="$AXVORA_TEST_S3_ACCESS_KEY" \
+            --env MINIO_ROOT_PASSWORD="$AXVORA_TEST_S3_SECRET_KEY" \
+            cgr.dev/chainguard/minio@sha256:7cba7a29c46ea160cf4680fec4071732fb46837c2ef403bd322cd8ed8a7c2589 server /data >/dev/null
+          ready=false
+          for _ in $(seq 1 60); do
+            if curl --silent --fail http://127.0.0.1:9000/minio/health/live >/dev/null; then
+              ready=true
+              break
+            fi
+            sleep 1
+          done
+          [ "$ready" = true ]
+          AXVORA_TEST_S3_PORT=9000 \
+            cargo test --locked --manifest-path ../.ecosystem/storage/Cargo.toml -p axvora-storage \
+              --features s3 --test s3_live -- --ignored
+      - name: SMTP provider conformance
+        run: |
+          set -euo pipefail
+          ready=false
+          for _ in $(seq 1 60); do
+            if curl --silent --fail http://127.0.0.1:8025/api/v1/info >/dev/null; then
+              ready=true
+              break
+            fi
+            sleep 1
+          done
+          [ "$ready" = true ]
+          AXVORA_TEST_SMTP_PORT=1025 \
+            cargo test --locked --manifest-path ../.ecosystem/enterprise/Cargo.toml -p axvora-notifications \
+              --features smtp --test smtp_live -- --ignored
+      - name: PostgreSQL starter conformance
+        shell: bash
+        env:
+          AXVORA_TEST_DATABASE_URL: postgres://axvora_test:axvora_test_password@127.0.0.1:5432/axvora_starter_test
+        run: |
+          set -euo pipefail
+          docker exec "${{ job.services.postgres.id }}" createdb -U axvora_test axvora_starter_test
+          cargo test --manifest-path examples/postgres-app/Cargo.toml --locked --all-targets
+      - run: cargo doc --workspace --all-features --no-deps --locked
+      - run: cargo package --list --workspace --all-features --allow-dirty
+      - name: Install MSRV toolchain
+        uses: dtolnay/rust-toolchain@d915a31d3cb64096b97269d1c7dd6373c82e7d31 # v1 (stable)
+        with:
+          toolchain: 1.94.0
+      - name: Check minimum supported Rust version
+        run: cargo +1.94.0 check --workspace --all-targets --all-features --locked
+
+  release-audit:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5
+      - uses: dtolnay/rust-toolchain@8fb61af69707f5f85ec8c197f40cb6180e027d91
+      - name: Strict dependency audit
+        shell: bash
+        run: |
+          set -euo pipefail
+          if [[ "$(date -u +%F)" > "2027-01-05" ]]; then
+            echo "RUSTSEC-2026-0543 expired; reassess and remove the exception."
+            exit 1
+          fi
+          cargo install cargo-audit --version 0.23.0 --locked
+          cargo audit --deny warnings
+
+  release-package:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5
+      - uses: dtolnay/rust-toolchain@8fb61af69707f5f85ec8c197f40cb6180e027d91
+      - name: Verify every publishable package
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 - <<'PYTHON'
+          import json
+          import subprocess
+
+          metadata = json.loads(subprocess.check_output([
+              "cargo", "metadata", "--locked", "--no-deps", "--format-version", "1"
+          ]))
+          members = set(metadata["workspace_members"])
+          packages = [p["name"] for p in metadata["packages"]
+                      if p["id"] in members and p["publish"] != []]
+          if packages:
+              command = ["cargo", "package", "--locked", "--all-features"]
+              for package in packages:
+                  command.extend(["-p", package])
+              subprocess.run(command, check=True)
+          PYTHON

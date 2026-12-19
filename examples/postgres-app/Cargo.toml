@@ -1,0 +1,22 @@
+# Standalone starter pinned to the same public AXVORA revision as integration.
+[workspace]
+
+[package]
+name = "example-postgres-app"
+version = "0.0.1"
+edition = "2021"
+publish = false
+description = "AXVORA PostgreSQL starter: host + axvora-db provider, migrations, transactional insert, health checks."
+license = "Apache-2.0"
+rust-version = "1.94"
+
+[dependencies]
+axvora = { version = "0.0.1", git = "https://github.com/axvora-rs/axvora", rev = "bd09ddbadff232e4eb7d6972ef12d40a7f2cc64f", features = ["postgres", "postgres-migrations"] }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+sqlx = { version = "0.9.1", default-features = false, features = ["runtime-tokio", "postgres", "tls-rustls-ring-native-roots"] }
+tokio = { version = "1", features = ["macros", "rt-multi-thread"] }
+tracing = "0.1"
+tracing-subscriber = { version = "0.3", features = ["fmt", "env-filter"] }
+axum = "0.8"
+async-trait = "0.1"

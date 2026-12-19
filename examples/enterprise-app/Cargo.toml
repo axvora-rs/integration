@@ -1,0 +1,25 @@
+[package]
+name = "example-enterprise-app"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+readme.workspace = true
+rust-version.workspace = true
+repository.workspace = true
+description = "Synthetic tenant-aware AXVORA enterprise order workflow composed from independent libraries."
+publish = false
+
+[dependencies]
+axvora-audit.workspace = true
+axvora-authz.workspace = true
+axvora-documents.workspace = true
+axvora-notifications.workspace = true
+axvora-workflow.workspace = true
+tokio.workspace = true
+
+[dev-dependencies]
+axvora-db = { workspace = true, features = ["sqlite"] }
+sqlx = { workspace = true, features = ["runtime-tokio", "sqlite"] }
+
+[lints]
+workspace = true

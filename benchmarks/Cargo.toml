@@ -1,0 +1,33 @@
+[package]
+name = "axvora-benchmarks"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+readme.workspace = true
+rust-version.workspace = true
+repository.workspace = true
+description = "Reproducible performance benchmarks for AXVORA."
+publish = false
+
+[dependencies]
+async-trait.workspace = true
+axvora.workspace = true
+axvora-crypto = { workspace = true, features = ["ml-dsa"] }
+axvora-db = { workspace = true, features = ["sqlite"] }
+axvora-jobs = { workspace = true, features = ["sqlite"] }
+axvora-messaging = { workspace = true, features = ["sqlite"] }
+axvora-resilience.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+sqlx = { workspace = true, features = ["sqlite", "runtime-tokio"] }
+tokio = { workspace = true, features = ["macros", "rt-multi-thread", "net", "io-util", "sync", "time"] }
+
+[dev-dependencies]
+criterion = { version = "=0.8.2", features = ["async_tokio"] }
+
+[[bench]]
+name = "performance"
+harness = false
+
+[lints]
+workspace = true

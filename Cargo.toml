@@ -1,0 +1,49 @@
+[workspace]
+resolver = "2"
+members = [
+  "services/catalog",
+  "examples/minimal",
+  "examples/modular-monolith",
+  "examples/hybrid",
+  "examples/enterprise-app",
+  "examples/contracts",
+  "benchmarks",
+]
+
+[workspace.package]
+version = "0.0.1"
+edition = "2024"
+license = "Apache-2.0"
+readme = "README.md"
+rust-version = "1.94"
+repository = "https://github.com/axvora-rs/integration"
+
+[workspace.dependencies]
+async-trait = "0.1"
+axvora = { version = "0.0.1", git = "https://github.com/axvora-rs/axvora", rev = "bd09ddbadff232e4eb7d6972ef12d40a7f2cc64f" }
+axvora-audit = { version = "0.0.1", git = "https://github.com/axvora-rs/enterprise", rev = "c69f3a0c0503de50603925b70f8b0beeae809fbd", default-features = false }
+axvora-authz = { version = "0.0.1", git = "https://github.com/axvora-rs/identity", rev = "7e285f217e488218657a03d194be99c5ed6b309e", default-features = false }
+axvora-crypto = { version = "0.0.1", git = "https://github.com/axvora-rs/crypto", rev = "465f1bdf7c5d6720095039e0b72a95beae323ad4", default-features = false }
+axvora-db = { version = "0.0.1", git = "https://github.com/axvora-rs/data", rev = "4580293e2477a9bc33dab439c943fdd191541eb7", default-features = false }
+axvora-documents = { version = "0.0.1", git = "https://github.com/axvora-rs/enterprise", rev = "c69f3a0c0503de50603925b70f8b0beeae809fbd", default-features = false }
+axvora-jobs = { version = "0.0.1", git = "https://github.com/axvora-rs/messaging", rev = "ead9213be026bfebef0493996660266ba2dc7f15", default-features = false }
+axvora-messaging = { version = "0.0.1", git = "https://github.com/axvora-rs/messaging", rev = "ead9213be026bfebef0493996660266ba2dc7f15", default-features = false }
+axvora-notifications = { version = "0.0.1", git = "https://github.com/axvora-rs/enterprise", rev = "c69f3a0c0503de50603925b70f8b0beeae809fbd", default-features = false }
+axvora-resilience = { version = "0.0.1", git = "https://github.com/axvora-rs/runtime", rev = "a66e49cd12714cf98c888ac0e0ab0e3d99ba27a7", default-features = false }
+axvora-workflow = { version = "0.0.1", git = "https://github.com/axvora-rs/enterprise", rev = "c69f3a0c0503de50603925b70f8b0beeae809fbd", default-features = false }
+genai = { version = "=0.7.7", default-features = false, features = ["rustls-tls"] }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+sqlx = { version = "0.9.1", default-features = false }
+tokio = { version = "1", features = ["fs", "io-util", "macros", "net", "rt-multi-thread", "signal", "sync", "time"] }
+url = "2"
+
+[workspace.lints.rust]
+unsafe_code = "forbid"
+unexpected_cfgs = { level = "warn", check-cfg = ["cfg(axvora_local_source)", "cfg(axvora_registry_source)"] }
+
+[workspace.lints.clippy]
+all = { level = "warn", priority = -1 }
+unwrap_used = "warn"
+expect_used = "warn"
+dbg_macro = "warn"
