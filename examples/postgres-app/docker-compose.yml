@@ -1,0 +1,14 @@
+services:
+  postgres:
+    image: postgres:17-alpine
+    environment:
+      POSTGRES_USER: starter
+      POSTGRES_PASSWORD: ${STARTER_PG_PASSWORD:?set STARTER_PG_PASSWORD for local demo}
+      POSTGRES_DB: starter_db
+    ports:
+      - "55432:5432"
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U starter -d starter_db"]
+      interval: 2s
+      timeout: 2s
+      retries: 15

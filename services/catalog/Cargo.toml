@@ -1,0 +1,17 @@
+[package]
+name = "axvora-service-catalog"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+readme.workspace = true
+rust-version.workspace = true
+repository.workspace = true
+description = "Reusable service catalog contract for AXVORA applications."
+publish = false
+
+[dependencies]
+async-trait.workspace = true
+axvora.workspace = true
+
+[lints]
+workspace = true

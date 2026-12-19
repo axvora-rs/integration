@@ -1,0 +1,4 @@
+id = "orders"
+version = "0.1.0"
+dependencies = [{ service = "users", optional = false }]
+routes = [{ method = "GET", path = "/orders" }]

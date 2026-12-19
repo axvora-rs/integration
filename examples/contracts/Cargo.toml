@@ -1,0 +1,37 @@
+[package]
+name = "example-contracts"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+readme.workspace = true
+rust-version.workspace = true
+repository.workspace = true
+description = "Example workspace exercising AXVORA service contracts."
+publish = false
+
+[dependencies]
+axvora.workspace = true
+async-trait = { workspace = true, optional = true }
+serde = { workspace = true, optional = true }
+serde_json = { workspace = true, optional = true }
+tokio = { workspace = true, optional = true }
+genai = { workspace = true, optional = true }
+url = { workspace = true, optional = true }
+
+[features]
+default = []
+ai-reference = [
+  "axvora/ai-tools-mcp",
+  "axvora/ai-retrieval",
+  "axvora/ai-structured-output",
+  "dep:async-trait",
+  "dep:serde",
+  "dep:serde_json",
+  "dep:tokio",
+]
+ai-reference-openai = ["ai-reference", "axvora/ai-provider-openai", "dep:genai"]
+ai-reference-ollama = ["ai-reference", "axvora/ai-provider-ollama", "dep:genai", "dep:url"]
+ai-reference-unsloth = ["ai-reference", "axvora/ai-provider-unsloth", "dep:genai", "dep:url"]
+
+[lints]
+workspace = true
