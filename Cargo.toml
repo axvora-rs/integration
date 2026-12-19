@@ -20,17 +20,17 @@ repository = "https://github.com/axvora-rs/integration"
 
 [workspace.dependencies]
 async-trait = "0.1"
-axvora = { version = "0.0.1", git = "https://github.com/axvora-rs/axvora", rev = "bd09ddbadff232e4eb7d6972ef12d40a7f2cc64f" }
-axvora-audit = { version = "0.0.1", git = "https://github.com/axvora-rs/enterprise", rev = "c69f3a0c0503de50603925b70f8b0beeae809fbd", default-features = false }
-axvora-authz = { version = "0.0.1", git = "https://github.com/axvora-rs/identity", rev = "7e285f217e488218657a03d194be99c5ed6b309e", default-features = false }
-axvora-crypto = { version = "0.0.1", git = "https://github.com/axvora-rs/crypto", rev = "465f1bdf7c5d6720095039e0b72a95beae323ad4", default-features = false }
-axvora-db = { version = "0.0.1", git = "https://github.com/axvora-rs/data", rev = "4580293e2477a9bc33dab439c943fdd191541eb7", default-features = false }
-axvora-documents = { version = "0.0.1", git = "https://github.com/axvora-rs/enterprise", rev = "c69f3a0c0503de50603925b70f8b0beeae809fbd", default-features = false }
-axvora-jobs = { version = "0.0.1", git = "https://github.com/axvora-rs/messaging", rev = "ead9213be026bfebef0493996660266ba2dc7f15", default-features = false }
-axvora-messaging = { version = "0.0.1", git = "https://github.com/axvora-rs/messaging", rev = "ead9213be026bfebef0493996660266ba2dc7f15", default-features = false }
-axvora-notifications = { version = "0.0.1", git = "https://github.com/axvora-rs/enterprise", rev = "c69f3a0c0503de50603925b70f8b0beeae809fbd", default-features = false }
-axvora-resilience = { version = "0.0.1", git = "https://github.com/axvora-rs/runtime", rev = "a66e49cd12714cf98c888ac0e0ab0e3d99ba27a7", default-features = false }
-axvora-workflow = { version = "0.0.1", git = "https://github.com/axvora-rs/enterprise", rev = "c69f3a0c0503de50603925b70f8b0beeae809fbd", default-features = false }
+axvora = { version = "0.0.1", git = "https://github.com/axvora-rs/axvora", rev = "49e3dc4ad52113d3d1c5986582ad279ca5769147" }
+axvora-audit = { version = "0.0.1", git = "https://github.com/axvora-rs/enterprise", rev = "ca8291285c96dde8713a56e266d7b915a8f82bed", default-features = false }
+axvora-authz = { version = "0.0.1", git = "https://github.com/axvora-rs/identity", rev = "7121bc6801990c7e6c59cd635e9431c451925ace", default-features = false }
+axvora-crypto = { version = "0.0.1", git = "https://github.com/axvora-rs/crypto", rev = "1d330c55bacf27a23037b825f72c37b4ce8cb01d", default-features = false }
+axvora-db = { version = "0.0.1", git = "https://github.com/axvora-rs/data", rev = "c432c2ae9e5bb683ad79baa06379a4f0ab988938", default-features = false }
+axvora-documents = { version = "0.0.1", git = "https://github.com/axvora-rs/enterprise", rev = "ca8291285c96dde8713a56e266d7b915a8f82bed", default-features = false }
+axvora-jobs = { version = "0.0.1", git = "https://github.com/axvora-rs/messaging", rev = "bb21a0d84f44354d24ef9ef3f042be08283d6979", default-features = false }
+axvora-messaging = { version = "0.0.1", git = "https://github.com/axvora-rs/messaging", rev = "bb21a0d84f44354d24ef9ef3f042be08283d6979", default-features = false }
+axvora-notifications = { version = "0.0.1", git = "https://github.com/axvora-rs/enterprise", rev = "ca8291285c96dde8713a56e266d7b915a8f82bed", default-features = false }
+axvora-resilience = { version = "0.0.1", git = "https://github.com/axvora-rs/runtime", rev = "bf5fa761eee7809b13ee595d79b7c187cb35f42f", default-features = false }
+axvora-workflow = { version = "0.0.1", git = "https://github.com/axvora-rs/enterprise", rev = "ca8291285c96dde8713a56e266d7b915a8f82bed", default-features = false }
 genai = { version = "=0.7.7", default-features = false, features = ["rustls-tls"] }
 serde = { version = "1", features = ["derive"] }
 serde_json = "1"
