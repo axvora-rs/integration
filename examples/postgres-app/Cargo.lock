@@ -104,6 +104,7 @@ dependencies = [
 [[package]]
 name = "axvora"
 version = "0.0.1"
+source = "git+https://github.com/axvora-rs/axvora?rev=82775849383f1adf7566e3bb0957bb2aeba3a918#82775849383f1adf7566e3bb0957bb2aeba3a918"
 dependencies = [
  "axum",
  "axvora-core",
@@ -114,6 +115,7 @@ dependencies = [
 [[package]]
 name = "axvora-core"
 version = "0.0.1"
+source = "git+https://github.com/axvora-rs/foundation?rev=5cd1d413c697a669075f0461ce46e2abb640ce8c#5cd1d413c697a669075f0461ce46e2abb640ce8c"
 dependencies = [
  "async-trait",
  "serde",
@@ -123,6 +125,7 @@ dependencies = [
 [[package]]
 name = "axvora-db"
 version = "0.0.1"
+source = "git+https://github.com/axvora-rs/data?rev=439a6e0dd9bb9d3f99e1deeb5e1e445eae2217aa#439a6e0dd9bb9d3f99e1deeb5e1e445eae2217aa"
 dependencies = [
  "async-trait",
  "serde",
@@ -133,6 +136,7 @@ dependencies = [
 [[package]]
 name = "axvora-host"
 version = "0.0.1"
+source = "git+https://github.com/axvora-rs/runtime?rev=1ccad34262b84e9948ab53a65c02ef13c13afa5f#1ccad34262b84e9948ab53a65c02ef13c13afa5f"
 dependencies = [
  "axum",
  "axvora-core",
@@ -147,6 +151,7 @@ dependencies = [
 [[package]]
 name = "axvora-observability"
 version = "0.0.1"
+source = "git+https://github.com/axvora-rs/runtime?rev=1ccad34262b84e9948ab53a65c02ef13c13afa5f#1ccad34262b84e9948ab53a65c02ef13c13afa5f"
 dependencies = [
  "thiserror",
 ]
@@ -2119,171 +2124,3 @@ name = "zmij"
 version = "1.0.23"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "29666d0abbfad1e3dc4dcf6144730dd3a3ab225bbbdac83319345b1b44ccfc1b"
-
-[[patch.unused]]
-name = "axvora-ai"
-version = "0.0.1"
-
-[[patch.unused]]
-name = "axvora-audit"
-version = "0.0.1"
-
-[[patch.unused]]
-name = "axvora-calendar"
-version = "0.0.1"
-
-[[patch.unused]]
-name = "axvora-documents"
-version = "0.0.1"
-
-[[patch.unused]]
-name = "axvora-flags"
-version = "0.0.1"
-
-[[patch.unused]]
-name = "axvora-i18n"
-version = "0.0.1"
-
-[[patch.unused]]
-name = "axvora-notifications"
-version = "0.0.1"
-
-[[patch.unused]]
-name = "axvora-transfer"
-version = "0.0.1"
-
-[[patch.unused]]
-name = "axvora-workflow"
-version = "0.0.1"
-
-[[patch.unused]]
-name = "axvora-auth"
-version = "0.0.1"
-
-[[patch.unused]]
-name = "axvora-authz"
-version = "0.0.1"
-
-[[patch.unused]]
-name = "axvora-tenancy"
-version = "0.0.1"
-
-[[patch.unused]]
-name = "axvora-ai"
-version = "0.0.1"
-
-[[patch.unused]]
-name = "axvora-api"
-version = "0.0.1"
-
-[[patch.unused]]
-name = "axvora-audit"
-version = "0.0.1"
-
-[[patch.unused]]
-name = "axvora-auth"
-version = "0.0.1"
-
-[[patch.unused]]
-name = "axvora-authz"
-version = "0.0.1"
-
-[[patch.unused]]
-name = "axvora-calendar"
-version = "0.0.1"
-
-[[patch.unused]]
-name = "axvora-communication"
-version = "0.0.1"
-
-[[patch.unused]]
-name = "axvora-crypto"
-version = "0.0.1"
-
-[[patch.unused]]
-name = "axvora-documents"
-version = "0.0.1"
-
-[[patch.unused]]
-name = "axvora-flags"
-version = "0.0.1"
-
-[[patch.unused]]
-name = "axvora-i18n"
-version = "0.0.1"
-
-[[patch.unused]]
-name = "axvora-integration"
-version = "0.0.1"
-
-[[patch.unused]]
-name = "axvora-jobs"
-version = "0.0.1"
-
-[[patch.unused]]
-name = "axvora-messaging"
-version = "0.0.1"
-
-[[patch.unused]]
-name = "axvora-notifications"
-version = "0.0.1"
-
-[[patch.unused]]
-name = "axvora-query"
-version = "0.0.1"
-
-[[patch.unused]]
-name = "axvora-resilience"
-version = "0.0.1"
-
-[[patch.unused]]
-name = "axvora-storage"
-version = "0.0.1"
-
-[[patch.unused]]
-name = "axvora-tenancy"
-version = "0.0.1"
-
-[[patch.unused]]
-name = "axvora-transfer"
-version = "0.0.1"
-
-[[patch.unused]]
-name = "axvora-workflow"
-version = "0.0.1"
-
-[[patch.unused]]
-name = "axvora-crypto"
-version = "0.0.1"
-
-[[patch.unused]]
-name = "axvora-query"
-version = "0.0.1"
-
-[[patch.unused]]
-name = "axvora-api"
-version = "0.0.1"
-
-[[patch.unused]]
-name = "axvora-communication"
-version = "0.0.1"
-
-[[patch.unused]]
-name = "axvora-resilience"
-version = "0.0.1"
-
-[[patch.unused]]
-name = "axvora-jobs"
-version = "0.0.1"
-
-[[patch.unused]]
-name = "axvora-messaging"
-version = "0.0.1"
-
-[[patch.unused]]
-name = "axvora-integration"
-version = "0.0.1"
-
-[[patch.unused]]
-name = "axvora-storage"
-version = "0.0.1"
