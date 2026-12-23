@@ -31,8 +31,9 @@ Capability triggers evidenced here:
 
 No CLI, network-service deployment responsibility, or AI behavior is owned by
 this repository; the examples exercise those capabilities from the sibling
-repositories. `docs/implementation-status.md` is recommended but not required
-for this profile (DA-I2) and is not created in this wave.
+repositories. [implementation-status.md](implementation-status.md) is
+maintained under DA-I2 (Standard profile with more than one contract area);
+it is a dated snapshot of implemented state, not a roadmap (DA-I4).
 
 No deviation from the documentation architecture standard is recorded (DA-G4).
 
@@ -60,6 +61,8 @@ Grouped by reader need.
 - [../README.md](../README.md) - packages, quickstart, monolith-to-hybrid
   cutover, local verification, and the benchmark entry point.
 - [../CHANGELOG.md](../CHANGELOG.md) - version changes.
+- [implementation-status.md](implementation-status.md) - capability status
+  table (implementation/verification, evidence, source) for the workspace.
 
 **Measure performance and developer experience**
 
@@ -163,11 +166,13 @@ documentation.
   not become evergreen guarantees by being linked here.
 - Moving the benchmark result files to `docs/validation/benchmarks/` is
   deferred by the migration plan (section 5); filenames are preserved.
-- `docs/implementation-status.md` is not present (recommended, not required for
-  Standard).
-- The documentation checker validates relative links and reachability, not
-  anchors; cross-repository links are verified separately (DA-V2).
+- [implementation-status.md](implementation-status.md) is a dated snapshot
+  (2026-12-23): no `cargo` command was run to produce it, so its rows are at
+  most `partially verified` (DA-K2).
+- The documentation checker validates relative links, Markdown heading
+  anchors, and reachability; HTML `id`/`name` anchors are not validated, and
+  cross-repository links are verified separately (DA-V2).
 
 ## Release
 
-- [Version policy](version-policy.md) - declared release line and pinning guidance; ecosystem version sources are under reconciliation.
+- [Version policy](version-policy.md) - authoritative release line (`0.2.1`, maintainer decision 2026-12-23) and pinning guidance.
