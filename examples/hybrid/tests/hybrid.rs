@@ -1,10 +1,10 @@
 use std::{error::Error, net::SocketAddr, process::Stdio, time::Duration};
 
 use axvora::communication::{
-    BearerToken, HttpServiceEndpoint, HttpServiceTransport, ServiceCall, ServiceCallError,
-    ServiceClient, TransportError,
+    BearerToken, HttpServiceEndpoint, HttpServiceTransport, ServiceCallError, ServiceClient,
+    TransportError,
 };
-use serde::{Deserialize, Serialize};
+use axvora_service_catalog::CatalogLookup;
 use tokio::{
     io::{AsyncBufReadExt, AsyncReadExt, AsyncWriteExt, BufReader},
     process::{Child, Command},
@@ -12,24 +12,6 @@ use tokio::{
 };
 
 const CATALOG_SERVICE_ID: &str = "catalog";
-
-#[derive(Debug, Deserialize, Serialize)]
-struct CatalogLookup {
-    sku: String,
-}
-
-#[derive(Debug, Deserialize, Serialize)]
-struct CatalogItem {
-    sku: String,
-    name: String,
-}
-
-impl ServiceCall for CatalogLookup {
-    type Response = CatalogItem;
-
-    const SERVICE_ID: &'static str = CATALOG_SERVICE_ID;
-    const PATH: &'static str = "v1/catalog/items";
-}
 
 async fn spawn_role(
     role: &str,

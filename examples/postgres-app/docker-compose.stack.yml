@@ -1,0 +1,53 @@
+name: axvora-postgres-stack
+
+services:
+  postgres:
+    image: postgres:17-alpine
+    environment:
+      POSTGRES_USER: starter
+      POSTGRES_PASSWORD: ${STARTER_PG_PASSWORD:?set STARTER_PG_PASSWORD}
+      POSTGRES_DB: starter_db
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U starter -d starter_db"]
+      interval: 2s
+      timeout: 2s
+      retries: 20
+
+  redis:
+    image: redis:7-alpine
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 2s
+      timeout: 2s
+      retries: 20
+
+  mailpit:
+    image: axllent/mailpit:latest
+    healthcheck:
+      test: ["CMD-SHELL", "wget -q -O- http://127.0.0.1:8025/ >/dev/null"]
+      interval: 2s
+      timeout: 2s
+      retries: 20
+
+  minio:
+    image: cgr.dev/chainguard/minio:latest
+    command: ["server", "/data", "--console-address", ":9001"]
+    environment:
+      MINIO_ROOT_USER: ${MINIO_ROOT_USER:-axvora}
+      MINIO_ROOT_PASSWORD: ${MINIO_ROOT_PASSWORD:?set MINIO_ROOT_PASSWORD}
+    healthcheck:
+      test: ["CMD-SHELL", "mc alias set local http://127.0.0.1:9000 \"$$MINIO_ROOT_USER\" \"$$MINIO_ROOT_PASSWORD\" >/dev/null && mc ready local"]
+      interval: 3s
+      timeout: 3s
+      retries: 20
+
+  app:
+    build: .
+    environment:
+      DATABASE_URL: postgres://starter:${STARTER_PG_PASSWORD}@postgres:5432/starter_db
+      AXVORA_DATABASE_TLS_MODE: disabled
+    ports:
+      - "13000:3000"
+    depends_on:
+      postgres:
+        condition: service_healthy

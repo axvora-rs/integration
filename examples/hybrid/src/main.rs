@@ -3,86 +3,17 @@ use std::{error::Error, net::SocketAddr, sync::Arc};
 use async_trait::async_trait;
 use axvora::{
     HttpService, Service, ServiceContext, ServiceDescriptor, ServiceId,
-    axum::{
-        Json, Router,
-        extract::Path,
-        http::StatusCode,
-        response::IntoResponse,
-        routing::{get, post},
-    },
+    axum::{Json, Router, extract::Path, http::StatusCode, response::IntoResponse, routing::get},
     communication::{
         BearerToken, HttpServiceEndpoint, HttpServiceTransport, SERVICE_CLIENT_CAPABILITY,
-        SERVICE_CLIENT_RESOURCE, ServiceCall, ServiceClient,
+        SERVICE_CLIENT_RESOURCE, ServiceClient,
     },
 };
-use serde::{Deserialize, Serialize};
+use axvora_service_catalog::{CatalogLookup, CatalogService};
 use tokio::{net::TcpListener, sync::RwLock};
 
-const CATALOG_SERVICE_ID: &str = "catalog";
+const CATALOG_SERVICE_ID: &str = axvora_service_catalog::SERVICE_ID;
 const CATALOG_TOKEN_ENV: &str = "AXVORA_CATALOG_TOKEN";
-
-#[derive(Debug, Deserialize, Serialize)]
-struct CatalogLookup {
-    sku: String,
-}
-
-#[derive(Debug, Deserialize, Serialize)]
-struct CatalogItem {
-    sku: String,
-    name: String,
-}
-
-impl ServiceCall for CatalogLookup {
-    type Response = CatalogItem;
-
-    const SERVICE_ID: &'static str = CATALOG_SERVICE_ID;
-    const PATH: &'static str = "v1/catalog/items";
-}
-
-struct CatalogService {
-    bearer_token: String,
-}
-
-#[async_trait]
-impl Service for CatalogService {
-    fn descriptor(&self) -> ServiceDescriptor {
-        let id = service_id(CATALOG_SERVICE_ID);
-        let mut descriptor = ServiceDescriptor::new(id, env!("CARGO_PKG_VERSION"));
-        descriptor.routes.push(axvora::RouteContract {
-            method: "POST".to_owned(),
-            path: format!("/{}", CatalogLookup::PATH),
-        });
-        descriptor
-    }
-}
-
-impl HttpService for CatalogService {
-    fn router(&self) -> Router {
-        let expected_authorization = format!("Bearer {}", self.bearer_token);
-        Router::new().route(
-            &format!("/{}", CatalogLookup::PATH),
-            post(
-                move |headers: axvora::axum::http::HeaderMap, Json(lookup): Json<CatalogLookup>| {
-                    let expected_authorization = expected_authorization.clone();
-                    async move {
-                        let authorized = headers
-                            .get(axvora::axum::http::header::AUTHORIZATION)
-                            .and_then(|value| value.to_str().ok())
-                            == Some(expected_authorization.as_str());
-                        if !authorized {
-                            return StatusCode::UNAUTHORIZED.into_response();
-                        }
-                        Json(CatalogItem {
-                            name: format!("Item {}", lookup.sku),
-                            sku: lookup.sku,
-                        })
-                        .into_response()
-                    }
-                },
-            ),
-        )
-    }
-}
 
 type SharedClient = Arc<RwLock<Option<Arc<ServiceClient>>>>;
 
@@ -165,9 +96,9 @@ async fn run(
     let app = match role {
         "catalog" => axvora::Axvora::builder()
             .application_name("standalone-catalog")
-            .register_http(CatalogService {
-                bearer_token: required_env(CATALOG_TOKEN_ENV)?,
-            })
+            .register_http(CatalogService::with_bearer_token(required_env(
+                CATALOG_TOKEN_ENV,
+            )?))
             .build()?,
         "orders" => {
             let endpoint = remote_catalog.ok_or("orders role requires a catalog base URL")?;

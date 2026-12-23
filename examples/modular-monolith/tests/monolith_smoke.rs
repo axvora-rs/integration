@@ -5,6 +5,7 @@ use axvora::{
     Axvora, HttpService, Service, ServiceDependency, ServiceDescriptor, ServiceId,
     axum::{Router, routing::get},
 };
+use axvora_service_catalog::CatalogService;
 use tokio::io::{AsyncReadExt, AsyncWriteExt};
 
 struct UsersService;
@@ -54,6 +55,7 @@ async fn modular_monolith_runs_multiple_services_in_one_process()
         .application_name("shop-monolith")
         .register_http(OrdersService)
         .register_http(UsersService)
+        .register_http(CatalogService::new())
         .build()?;
 
     #[cfg(axvora_local_source)]
@@ -91,6 +93,19 @@ async fn modular_monolith_runs_multiple_services_in_one_process()
         let response = String::from_utf8_lossy(&response);
         assert!(response.starts_with("HTTP/1.1 200"));
         assert!(response.contains("orders service"));
+    }
+
+    // Test /catalog endpoint from the shared service crate
+    {
+        let mut stream = tokio::net::TcpStream::connect(address).await?;
+        let request =
+            format!("GET /catalog HTTP/1.1\r\nHost: {address}\r\nConnection: close\r\n\r\n");
+        stream.write_all(request.as_bytes()).await?;
+        let mut response = Vec::new();
+        stream.read_to_end(&mut response).await?;
+        let response = String::from_utf8_lossy(&response);
+        assert!(response.starts_with("HTTP/1.1 200"));
+        assert!(response.contains("catalog service"));
     }
 
     server.abort();

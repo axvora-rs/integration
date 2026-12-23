@@ -1,0 +1,39 @@
+[package]
+name = "example-newsfeed"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+readme.workspace = true
+rust-version.workspace = true
+repository.workspace = true
+description = "Reference newsfeed: OIDC login, explicit tenant-scoped authorization, and transactional mail."
+publish = false
+
+[features]
+default = []
+# Optional real mail providers. The reference app runs with the in-memory
+# transport unless one of these is explicitly enabled.
+smtp = ["axvora/notifications-smtp"]
+mailgun = ["axvora/notifications", "dep:axvora-notifications"]
+# Real HTTP token-endpoint client for the OIDC callback. Off by default so the
+# reference app stays fully offline unless opted in.
+oidc-http = ["axvora/auth-oidc-http"]
+
+[dependencies]
+async-trait.workspace = true
+axvora = { workspace = true, features = ["sqlite-migrations", "auth-jwt", "authz", "notifications"] }
+axvora-notifications = { workspace = true, optional = true }
+serde.workspace = true
+serde_json.workspace = true
+sqlx = { workspace = true, features = ["runtime-tokio", "sqlite"] }
+tokio.workspace = true
+
+[dev-dependencies]
+aws-lc-rs = { version = "1.19", default-features = false, features = ["alloc", "aws-lc-sys", "ring-io"] }
+base64ct = { version = "1.8.3", default-features = false, features = ["alloc"] }
+http-body-util = "0.1"
+jsonwebtoken = { version = "~10.3", default-features = false, features = ["aws_lc_rs", "use_pem"] }
+tower = { version = "0.5", features = ["util"] }
+
+[lints]
+workspace = true

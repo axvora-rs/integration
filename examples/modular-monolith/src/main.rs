@@ -3,6 +3,7 @@ use axvora::{
     Axvora, HttpService, Service, ServiceDependency, ServiceDescriptor, ServiceId,
     axum::{Router, routing::get},
 };
+use axvora_service_catalog::CatalogService;
 
 struct UsersService;
 
@@ -50,6 +51,7 @@ async fn main() -> Result<(), axvora::HostError> {
         .application_name("shop")
         .register_http(OrdersService)
         .register_http(UsersService)
+        .register_http(CatalogService::new())
         .build()?
         .run()
         .await

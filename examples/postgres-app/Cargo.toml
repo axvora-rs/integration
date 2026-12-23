@@ -1,6 +1,9 @@
 # Standalone starter pinned to the same public AXVORA revision as integration.
 [workspace]
 
+[workspace.lints.rust]
+unsafe_code = "forbid"
+
 [package]
 name = "example-postgres-app"
 version = "0.0.1"
@@ -20,3 +23,6 @@ tracing = "0.1"
 tracing-subscriber = { version = "0.3", features = ["fmt", "env-filter"] }
 axum = "0.8"
 async-trait = "0.1"
+
+[lints]
+workspace = true

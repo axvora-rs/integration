@@ -10,8 +10,8 @@ description = "Minimal AXVORA HTTP service example."
 publish = false
 
 [dependencies]
-async-trait.workspace = true
 axvora.workspace = true
+axvora-service-catalog = { version = "0.0.1", path = "../../services/catalog" }
 tokio.workspace = true
 
 [lints]

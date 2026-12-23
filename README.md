@@ -49,6 +49,28 @@ curl http://localhost:3000/health/live
 (The minimal example listens on `127.0.0.1:3000` by default; override with
 `AXVORA_LISTEN_ADDR`.)
 
+## Moving a module from monolith to hybrid
+
+The same service contract can run embedded or as an independent process. To
+cut one module over:
+
+1. Keep its request/response types and `ServiceCall` constants in the shared
+   contract crate; do not reach into another module's tables.
+2. Replace the in-process handler registration with the HTTP adapter, and point
+   discovery at the new process (`ServiceDiscovery`).
+3. Treat every remote call as fallible: bounded deadlines, no implicit retry of
+   non-idempotent operations, and an explicit outage response.
+4. Preserve consistency with outbox/inbox and idempotency keys instead of
+   assuming a distributed transaction.
+5. Propagate the authenticated principal and tenant; the receiving service
+   authorizes independently and denies by default.
+6. Give the extracted service ownership of its migrations and data. Plan
+   backup, rollback, and dual-run cutover before moving traffic.
+
+`example-modular-monolith` exercises the embedded topology;
+`example-hybrid` exercises the split topology with authentication, outage, and
+recovery checks.
+
 ## Local verification
 
 From the local ecosystem checkout, run:
