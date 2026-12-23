@@ -752,7 +752,7 @@ fn write_report(
     );
     for r in results {
         markdown.push_str(&format!(
-            "| {} | {} | {:.2} | {:.1} | {:.1} | {:.1} | {:.1} |\n",
+            "| {} | {} | {:.2} | {:.1} | {:.3} | {:.3} | {:.3} |\n",
             r.name,
             r.iterations,
             r.duration_ms,
@@ -771,7 +771,7 @@ fn write_report(
         None => "n/a".to_owned(),
     };
     markdown.push_str(&format!(
-        "| {} | {} | {:.0} | {:.0} | {} | {:.1} | {:.1} | {:.1} | {:.1} | {} | {} | {} |\n",
+        "| {} | {} | {:.0} | {:.0} | {} | {:.1} | {:.3} | {:.3} | {:.3} | {} | {} | {} |\n",
         sustained.name,
         sustained.concurrency,
         sustained.warmup_ms,
