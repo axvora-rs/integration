@@ -35,3 +35,8 @@
 **/.harness/context/evaluations/
 __pycache__/
 *.pyc
+
+# Tracked cargo-audit exception config (must remain reviewable).
+!.cargo/
+!.cargo/audit.toml
+!**/.cargo/audit.toml
