@@ -249,7 +249,7 @@ dependencies = [
 [[package]]
 name = "axvora-ai"
 version = "0.2.1"
-source = "git+https://github.com/axvora-rs/ai?rev=dccc4085d368aaf509c02e15db0be44b6ac1a0b1#dccc4085d368aaf509c02e15db0be44b6ac1a0b1"
+source = "git+https://github.com/axvora-rs/ai?rev=f8fbe5d0bbbb7a9c0a23b7d59ad2c72d068e7072#f8fbe5d0bbbb7a9c0a23b7d59ad2c72d068e7072"
 dependencies = [
  "async-trait",
  "futures-util",
