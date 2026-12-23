@@ -13,7 +13,7 @@ async fn minimal_http_service_round_trips_without_infrastructure() {
         .build()
         .unwrap_or_else(|error| panic!("the minimal app must build: {error}"));
     #[cfg(axvora_local_source)]
-    let mut app = app;
+    let app = app;
     let running = app
         .start()
         .await
@@ -56,7 +56,7 @@ async fn minimal_http_service_round_trips_without_infrastructure() {
 
     server.abort();
     #[cfg(axvora_local_source)]
-    let mut running = running;
+    let running = running;
     running
         .shutdown()
         .await

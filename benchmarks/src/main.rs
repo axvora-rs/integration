@@ -127,7 +127,7 @@ async fn start_ping_server()
         .register_http(BenchmarkService)
         .build()?;
     #[cfg(axvora_local_source)]
-    let mut app = app;
+    let app = app;
     let running = app.start().await?;
 
     let listener = tokio::net::TcpListener::bind(("127.0.0.1", 0)).await?;
@@ -169,7 +169,7 @@ async fn bench_http() -> Result<BenchmarkResult, Box<dyn std::error::Error>> {
     let elapsed = start_total.elapsed();
     server.abort();
     #[cfg(axvora_local_source)]
-    let mut running = running;
+    let running = running;
     running.shutdown().await?;
 
     let (p50, p95, p99) = calculate_percentiles(latencies);
@@ -237,7 +237,7 @@ async fn bench_http_sustained() -> Result<SustainedResult, Box<dyn std::error::E
 
     server.abort();
     #[cfg(axvora_local_source)]
-    let mut running = running;
+    let running = running;
     running.shutdown().await?;
 
     let iterations = latencies.len();

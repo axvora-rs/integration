@@ -59,7 +59,7 @@ async fn modular_monolith_runs_multiple_services_in_one_process()
         .build()?;
 
     #[cfg(axvora_local_source)]
-    let mut app = app;
+    let app = app;
     let running = app.start().await?;
 
     let listener = tokio::net::TcpListener::bind(("127.0.0.1", 0)).await?;
@@ -110,7 +110,7 @@ async fn modular_monolith_runs_multiple_services_in_one_process()
 
     server.abort();
     #[cfg(axvora_local_source)]
-    let mut running = running;
+    let running = running;
     running.shutdown().await?;
     Ok(())
 }

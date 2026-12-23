@@ -113,7 +113,7 @@ async fn run(
         _ => return Err("role must be `catalog` or `orders`".into()),
     };
     #[cfg(axvora_local_source)]
-    let mut app = app;
+    let app = app;
     let running = app.start().await?;
     let listener = TcpListener::bind(address).await?;
     println!("READY {}", listener.local_addr()?);
@@ -123,7 +123,7 @@ async fn run(
         })
         .await?;
     #[cfg(axvora_local_source)]
-    let mut running = running;
+    let running = running;
     running.shutdown().await?;
     Ok(())
 }
