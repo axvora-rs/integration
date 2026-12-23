@@ -19,7 +19,7 @@
     "python": "Python 3.15.3",
     "git": "git version 2.98.0",
     "axvora_cli": {
-      "path": "/Users/snow/dev/apps/axvora-rs/axvora/target/debug/axvora",
+      "path": "<workspace>/axvora/target/debug/axvora",
       "sha256": "e5b4409ef70d0c6af93d8c03f1b2e647446ce22b4beacbac58e2b029abcc5314",
       "bytes": 45555176
     }
@@ -52,7 +52,7 @@
         "python": "Python 3.15.3",
         "git": "git version 2.98.0",
         "axvora_cli": {
-          "path": "/Users/snow/dev/apps/axvora-rs/axvora/target/debug/axvora",
+          "path": "<workspace>/axvora/target/debug/axvora",
           "sha256": "e5b4409ef70d0c6af93d8c03f1b2e647446ce22b4beacbac58e2b029abcc5314",
           "bytes": 45555176
         }
@@ -96,7 +96,7 @@
           "duration_ms": 29264.878
         }
       ],
-      "stack": "/Users/snow/dev/apps/axvora-rs/integration/examples/postgres-app"
+      "stack": "<workspace>/integration/examples/postgres-app"
     }
   ],
   "aggregates": {

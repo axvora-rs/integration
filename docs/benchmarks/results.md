@@ -2,10 +2,10 @@
 
 ## Environment
 
-- Date (UTC): 2026-12-23T03:14:21Z
+- Date (UTC): 2026-12-23T13:13:26Z
 - Hardware: Apple M5 Max (18 logical CPUs, 49152 MiB RAM), macos aarch64
 - Kernel: Darwin 27.4.0 arm64
-- Toolchain: rustc 1.100.1 (20ddd0171 2026-11-25), cargo 1.100.1 (3acc79c0c 2026-11-05)
+- Toolchain: rustc 1.100.1 (20ddd0171 2026-11-25) (Homebrew), cargo 1.100.1 (3acc79c0c 2026-11-05) (Homebrew)
 - Harness: axvora-benchmarks 0.2.1
 
 ## Method
@@ -18,21 +18,21 @@
 
 | Operation | Iterations | Duration (ms) | Throughput (ops/sec) | p50 (µs) | p95 (µs) | p99 (µs) |
 |---|---|---|---|---|---|---|
-| HTTP GET /ping (loopback TCP) | 100 | 23.50 | 4255.4 | 217.5 | 339.0 | 401.2 |
-| SQLite IN-MEMORY INSERT | 200 | 4.64 | 43064.8 | 21.9 | 30.7 | 63.2 |
-| Transactional Outbox Enqueue | 150 | 6.07 | 24719.7 | 39.6 | 52.7 | 74.2 |
-| Durable Job Lifecycle (enqueue+claim+complete) | 100 | 23.74 | 4212.4 | 231.2 | 287.0 | 338.7 |
-| Post-Quantum ML-DSA-44 (sign + verify) | 100 | 34.99 | 2858.3 | 254.1 | 729.5 | 1765.6 |
-| Resilience Token-Bucket Rate Limiter | 500 | 0.04 | 11406670.6 | 0.1 | 0.1 | 0.1 |
+| HTTP GET /ping (loopback TCP) | 100 | 15.19 | 6585.2 | 103.458 | 678.500 | 862.583 |
+| SQLite IN-MEMORY INSERT | 200 | 7.24 | 27625.6 | 34.833 | 63.375 | 125.708 |
+| Transactional Outbox Enqueue | 150 | 8.74 | 17169.8 | 55.041 | 105.250 | 138.458 |
+| Durable Job Lifecycle (enqueue+claim+complete) | 100 | 38.06 | 2627.5 | 396.584 | 554.333 | 618.042 |
+| Post-Quantum ML-DSA-44 (sign + verify) | 100 | 36.28 | 2756.5 | 317.209 | 819.542 | 943.458 |
+| Resilience Token-Bucket Rate Limiter | 500 | 0.04 | 11999904.0 | 0.083 | 0.084 | 0.084 |
 
 ## Sustained load profile
 
 | Operation | Concurrency | Warmup (ms) | Duration (ms) | Iterations | Throughput (ops/sec) | p50 (µs) | p95 (µs) | p99 (µs) | CPU (%) | Peak RSS (MiB) | Resource samples |
 |---|---|---|---|---|---|---|---|---|---|---|---|
-| HTTP GET /ping (sustained, concurrency 8) | 8 | 500 | 3000 | 49174 | 16389.4 | 438.9 | 742.2 | 981.0 | 199 | 10.8 | 28 |
+| HTTP GET /ping (sustained, concurrency 8) | 8 | 500 | 3000 | 56882 | 18959.2 | 281.292 | 1377.916 | 2057.459 | 198 | 11.2 | 29 |
 
 ## Cold start
 
 | Operation | Runs | Min (ms) | Median (ms) | Max (ms) |
 |---|---|---|---|---|
-| Cold start (spawn → first HTTP response) | 3 | 2.19 | 2.30 | 2.65 |
+| Cold start (spawn → first HTTP response) | 3 | 2.69 | 2.74 | 3.01 |
