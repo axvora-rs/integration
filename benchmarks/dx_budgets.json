@@ -4,7 +4,7 @@
     "V-DX-13",
     "V-DX-14"
   ],
-  "description": "DX regression budgets derived from recorded dx_measure.py runs. baseline is the best observed value and tolerance is the observed run-to-run spread rounded up, so the threshold is the worst observed run. A fresh run is a regression only when it is worse than anything already recorded on this hardware.",
+  "description": "DX regression budgets derived from recorded dx-measure runs. baseline is the best observed value and tolerance is the observed run-to-run spread rounded up, so the threshold is the worst observed run. A fresh run is a regression only when it is worse than anything already recorded on this hardware.",
   "targets_seconds": {
     "time_to_first_app_seconds": 300,
     "time_to_first_deployment_seconds": 900

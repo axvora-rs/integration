@@ -106,6 +106,8 @@ jobs:
           path: integration
           persist-credentials: false
 
+      # Thin jq extract only (no Cargo yet — avoid fetching workspace git deps
+      # before provider checkouts). Pin verification is typed Rust below.
       - name: Resolve ecosystem snapshot
         id: snapshot
         shell: bash
@@ -188,38 +190,23 @@ jobs:
           ref: ${{ steps.snapshot.outputs.enterprise }}
           path: .ecosystem/enterprise
           persist-credentials: false
-      - name: Verify provider snapshot matches pinned dependencies
-        env:
-          SNAPSHOT_OVERRIDE: ${{ (github.event_name == 'workflow_dispatch' || github.event_name == 'workflow_call') && inputs.snapshot-json || '' }}
-        run: |
-          set -euo pipefail
-          if [[ -n "$SNAPSHOT_OVERRIDE" ]]; then
-            echo "Using explicitly supplied provider snapshot"
-            exit 0
-          fi
-          python3 - <<'PYTHON'
-          import json
-          import tomllib
-          from pathlib import Path
-
-          snapshot = json.loads(Path(".github/ecosystem-snapshot.json").read_text())
-          for manifest in (Path("Cargo.toml"), Path("../.ecosystem/axvora/Cargo.toml")):
-              dependencies = tomllib.loads(manifest.read_text())["workspace"]["dependencies"]
-              for name, dependency in dependencies.items():
-                  if not (name == "axvora" or name.startswith("axvora-")):
-                      continue
-                  if not isinstance(dependency, dict) or "git" not in dependency:
-                      continue
-                  peer = dependency["git"].removesuffix(".git").rsplit("/", 1)[-1]
-                  if snapshot.get(peer) != dependency.get("rev"):
-                      raise SystemExit(f"{manifest}: {name} differs from provider snapshot")
-          PYTHON
       - uses: dtolnay/rust-toolchain@d915a31d3cb64096b97269d1c7dd6373c82e7d31 # v1 (stable)
         with:
           toolchain: stable
           components: clippy, rustfmt
       - name: Cache Rust build
         uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # v2.9.3
+      - name: Verify provider snapshot matches pinned dependencies
+        env:
+          SNAPSHOT_OVERRIDE: ${{ (github.event_name == 'workflow_dispatch' || github.event_name == 'workflow_call') && inputs.snapshot-json || '' }}
+        run: |
+          set -euo pipefail
+          args=(snapshot-verify-pins --snapshot .github/ecosystem-snapshot.json
+            --manifest Cargo.toml --manifest ../.ecosystem/axvora/Cargo.toml)
+          if [[ -n "$SNAPSHOT_OVERRIDE" ]]; then
+            args+=(--skip)
+          fi
+          cargo run --quiet --manifest-path tools/axvora-integration/Cargo.toml -- "${args[@]}"
       - run: cargo fmt --all -- --check
       - name: Require a single source per AXVORA crate
         shell: bash
@@ -417,8 +404,11 @@ jobs:
         with:
           path: integration
           persist-credentials: false
+      - uses: dtolnay/rust-toolchain@d915a31d3cb64096b97269d1c7dd6373c82e7d31 # v1 (stable)
+        with:
+          toolchain: stable
       - name: Prove the regression checker
-        run: python3 scripts/check_perf_budgets.py --self-test
+        run: cargo run --locked -p axvora-integration-tools -- check-perf-budgets --self-test
       - name: Check benchmark results against budgets
         env:
           SUPPLIED_RESULTS: ${{ github.event.inputs.benchmark-results }}
@@ -433,7 +423,7 @@ jobs:
             echo "No benchmark results supplied or committed; budgets not evaluated in this run."
             exit 0
           fi
-          python3 scripts/check_perf_budgets.py --results "$results"
+          cargo run --locked -p axvora-integration-tools -- check-perf-budgets --results "$results"
 
   release-audit:
     runs-on: ubuntu-latest
@@ -464,19 +454,19 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          python3 - <<'PYTHON'
-          import json
-          import subprocess
-
-          metadata = json.loads(subprocess.check_output([
-              "cargo", "metadata", "--locked", "--no-deps", "--format-version", "1"
-          ]))
-          members = set(metadata["workspace_members"])
-          packages = [p["name"] for p in metadata["packages"]
-                      if p["id"] in members and p["publish"] != []]
-          if packages:
-              command = ["cargo", "package", "--locked", "--all-features"]
-              for package in packages:
-                  command.extend(["-p", package])
-              subprocess.run(command, check=True)
-          PYTHON
+          mapfile -t packages < <(
+            cargo metadata --locked --no-deps --format-version 1 | jq -r '
+              . as $root
+              | .packages[]
+              | select(.id as $id | any($root.workspace_members[]; . == $id))
+              | select(.publish != [])
+              | .name
+            '
+          )
+          if [[ ${#packages[@]} -gt 0 ]]; then
+            cmd=(cargo package --locked --all-features)
+            for package in "${packages[@]}"; do
+              cmd+=(-p "$package")
+            done
+            "${cmd[@]}"
+          fi

@@ -9,7 +9,7 @@ transports, service transports, idempotency stores and token transports.
 
 - `contracts/providers.json` maps each `Trait:Type` pair to a contract test or an
   existing suite.
-- `scripts/check_provider_contracts.py` scans the ecosystem checkouts for
+- `axvora-integration-tools check-provider-contracts` scans the ecosystem checkouts for
   production `impl Trait for Type` blocks and **fails closed**: a public
   provider with no registry entry is an error. It also verifies that every
   referenced test or suite file exists (and the named test function when one is
@@ -27,9 +27,9 @@ provider is declared covered.
 
 ```sh
 # Fail-closed coverage check and self-test (stdlib Python only)
-python3 scripts/check_provider_contracts.py --self-test
-python3 scripts/check_provider_contracts.py
-python3 scripts/check_provider_contracts.py --list     # discovery view
+cargo run --locked -p axvora-integration-tools -- check-provider-contracts --self-test
+cargo run --locked -p axvora-integration-tools -- check-provider-contracts
+cargo run --locked -p axvora-integration-tools -- check-provider-contracts --list     # discovery view
 
 # Local contract suites (in-memory SQLite, memory stores, loopback HTTP mock)
 cargo test -p axvora-contracts

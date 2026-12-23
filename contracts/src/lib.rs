@@ -3,7 +3,7 @@
 //! Each suite is generic over the trait a provider implements, so a provider
 //! is checked against the same behavior another provider of that family is
 //! checked against. Concrete instantiations live in `tests/` and are named in
-//! `providers.json`; `scripts/check_provider_contracts.py` fails closed when a
+//! `providers.json`; `cargo run -p axvora-integration-tools -- check-provider-contracts` fails closed when a
 //! discovered provider has no registry entry.
 //!
 //! These suites assert only provider-neutral behavior. Provider-specific

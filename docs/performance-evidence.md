@@ -52,16 +52,16 @@ clock defect to fix.
 
 ```sh
 cargo run --offline -p axvora-benchmarks          # one run -> docs/benchmarks/results.md
-python3 scripts/compare_benchmark_runs.py --self-test
+cargo run --locked -p axvora-integration-tools -- compare-benchmark-runs --self-test
 # multi-run median classification (all post-fix runs):
-python3 scripts/compare_benchmark_runs.py --runs \
+cargo run --locked -p axvora-integration-tools -- compare-benchmark-runs --runs \
     docs/benchmarks/runs/run-8.md docs/benchmarks/runs/run-9.md \
     docs/benchmarks/runs/run-10.md docs/benchmarks/runs/run-11.md \
     docs/benchmarks/runs/run-12.md docs/benchmarks/runs/run-13.md
-python3 scripts/check_perf_budgets.py --results docs/benchmarks/runs/run-13.md
+cargo run --locked -p axvora-integration-tools -- check-perf-budgets --results docs/benchmarks/runs/run-13.md
 ```
 
-`compare_benchmark_runs.py --runs` reports median, min, max and the `max/min`
+`axvora-integration-tools compare-benchmark-runs --runs` reports median, min, max and the `max/min`
 ratio per metric over every supplied run; it never drops a run.
 
 ## Tolerance policy
@@ -130,7 +130,7 @@ p99 1.70×, CPU 1.23×, RSS 1.05×; cold start median 1.41×, max 1.24×.
 
 ## Regression tracking
 
-`just perf-budgets` self-tests `scripts/check_perf_budgets.py` and evaluates a
+`just perf-budgets` self-tests `axvora-integration-tools check-perf-budgets` and evaluates a
 results artifact against `benchmarks/budgets.json`; the same checker accepts
 JSON and a paired `--baseline` run. Sixteen budgets now exist: HTTP, SQLite,
 ML-DSA-44 and sustained-load p50/p95/p99/throughput. All six post-fix runs pass

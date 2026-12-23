@@ -46,7 +46,7 @@ comparable.
 **Developer-experience results (JSON)**
 
 - [dx-results.json](dx-results.json) - five recorded runs of each
-  `dx_measure.py` mode (app, scripted tasks, deploy), written by the harness with
+  `dx-measure` mode (app, scripted tasks, deploy), written by the harness with
   hardware, tool versions, UTC timestamp and per-stage seconds.
 - [dx-deploy-cold.json](dx-deploy-cold.json) - one cold-cache (`--no-cache`)
   deploy build; recorded for honesty, not used as a stable budget sample.

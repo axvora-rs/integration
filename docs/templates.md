@@ -12,7 +12,7 @@ checksummed copy of each one under `templates/`:
 - `templates/cli/**/*.tpl` holds the decoded literal exactly as the CLI uses
   it (including `{placeholders}` and `{{escaped}}` braces).
 
-`scripts/check_templates.py` extracts each literal from the CLI source at its
+`axvora-integration-tools check-templates` extracts each literal from the CLI source at its
 anchor, decodes it like Rust would, and fails when it drifts from the versioned
 copy or the manifest checksum. It is stdlib-only, reads source without
 building or running the CLI, and resolves the sibling checkout relatively
@@ -20,7 +20,7 @@ building or running the CLI, and resolves the sibling checkout relatively
 
 ```sh
 just templates-check                  # self-test + drift check
-python3 scripts/check_templates.py --update   # refresh copies; bumps patch versions on change
+cargo run --locked -p axvora-integration-tools -- check-templates --update   # refresh copies; bumps patch versions on change
 ```
 
 The `--self-test` mode proves the checker with temporary fixtures: matching

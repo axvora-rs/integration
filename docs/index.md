@@ -140,7 +140,7 @@ documentation.
   instantiations (`tests/`), and `providers.json`.
 - `benchmarks/` - the `axvora-benchmarks` harness (`src/`, `benches/`) and the
   budget/task inputs `budgets.json`, `dx_budgets.json`, `dx_tasks.json`.
-- `scripts/` - the stdlib-only checkers and the DX/deploy measurement harness.
+- `scripts/` - the Rust tooling crate (`tools/axvora-integration`) and the DX/deploy measurement harness.
 - `templates/` - checksummed scaffold template copies and `manifest.json`.
 
 ## Verification sources
@@ -156,7 +156,7 @@ documentation.
 - `examples/*/tests/` - smoke and integration tests for the minimal,
   modular-monolith, hybrid, newsfeed, enterprise-app and postgres-app examples.
 - `contracts/tests/` - concrete provider instantiations of the shared suite.
-- `scripts/*.py` - each checker and harness has a `--self-test` mode.
+- `tools/axvora-integration` - each checker and harness has a `--self-test` mode.
 
 ## Known limitations and open items
 

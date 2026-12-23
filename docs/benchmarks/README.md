@@ -69,7 +69,7 @@ just perf-bench     # run the smoke benchmark -> docs/benchmarks/results.md
 just perf-budgets   # self-test the checker, then check results.md if present
 ```
 
-The checker is stdlib-only (`scripts/check_perf_budgets.py`) and also accepts
+The checker is stdlib-only (`axvora-integration-tools check-perf-budgets`) and also accepts
 JSON results. It exits 0 when every metric is within budget, 1 on a regression
 beyond tolerance, and 2 on missing/malformed/ambiguous input. The
 `performance-budgets` CI job always runs the self-test and evaluates a results
@@ -82,7 +82,7 @@ only meaningful with results from a comparable host; `--baseline old.md
 
 `dx_budgets.json` holds the same kind of evidence-derived budgets for
 first-project, scripted-task and first-deployment timings, produced by
-`scripts/dx_measure.py`. The measured results and hardware are recorded in
+`axvora-integration-tools dx-measure`. The measured results and hardware are recorded in
 `dx-results.json` and `../developer-experience.md`; a cold deployment build is
 in `dx-deploy-cold.json`.
 

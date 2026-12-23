@@ -124,9 +124,9 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          python3 scripts/check_sbom.py --self-test
+          cargo run --locked -p axvora-integration-tools -- check-sbom --self-test
           if [[ -d target/sbom ]]; then
-            python3 scripts/check_sbom.py target/sbom
+            cargo run --locked -p axvora-integration-tools -- check-sbom target/sbom
           else
             echo "no SBOM artifacts to validate" >&2
             exit 1

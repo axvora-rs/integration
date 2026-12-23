@@ -1,0 +1,37 @@
+[package]
+name = "axvora-integration-tools"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+rust-version.workspace = true
+publish = false
+description = "AXVORA integration tooling (budgets, SBOM, templates, DX, provider contracts)"
+
+[[bin]]
+name = "axvora-integration-tools"
+path = "src/main.rs"
+
+[dependencies]
+clap = { version = "4", features = ["derive"] }
+regex = "1"
+serde = { workspace = true }
+serde_json = { workspace = true }
+sha2 = "0.10"
+tempfile = "3"
+toml = "0.8"
+walkdir = "2"
+
+[lints.rust]
+unsafe_code = "forbid"
+unexpected_cfgs = { level = "warn", check-cfg = ["cfg(axvora_local_source)", "cfg(axvora_registry_source)"] }
+
+# Tooling CLI: self-tests and fail-fast parsing use expect/unwrap.
+[lints.clippy]
+all = { level = "warn", priority = -1 }
+unwrap_used = "allow"
+expect_used = "allow"
+too_many_arguments = "allow"
+collapsible_if = "allow"
+needless_as_bytes = "allow"
+regex_creation_in_loops = "allow"
+dbg_macro = "warn"

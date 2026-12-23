@@ -8,7 +8,7 @@ Requirement mapping:
 
 | Requirement | What this provides |
 |---|---|
-| **V-DX-13** "Time to first project and real agent tasks are measured" | `integration/scripts/dx_measure.py` (`app` and `tasks` modes), the scripted task fixture `integration/benchmarks/dx_tasks.json`, and the results below. |
+| **V-DX-13** "Time to first project and real agent tasks are measured" | `axvora-integration-tools dx-measure` (`app` and `tasks` modes), the scripted task fixture `integration/benchmarks/dx_tasks.json`, and the results below. |
 | **V-DX-14** "Five-minute first app and fifteen-minute first deployment targets" | Target limits (300 s / 900 s) embedded in the harness, measured totals, and regression budgets in `integration/benchmarks/dx_budgets.json`. |
 
 ## Measured hardware and versions
@@ -30,7 +30,7 @@ comparable.
 
 ## What the harness does
 
-`integration/scripts/dx_measure.py` is stdlib-only and has three measurement
+`axvora-integration-tools dx-measure` is stdlib-only and has three measurement
 modes:
 
 - **`app`** — `axvora new` in a fresh temporary directory, `axvora build`,
@@ -52,7 +52,7 @@ modes:
 
 Every run writes a JSON document containing hardware, tool versions, UTC
 timestamp, per-stage seconds, and a `results` list shaped for
-`check_perf_budgets.py`. Temporary projects and Compose resources are removed
+`axvora-integration-tools check-perf-budgets`. Temporary projects and Compose resources are removed
 unless `--keep` is given. Disposable credentials are generated per deploy run,
 written only to a mode-0600 file inside the temporary directory, and never
 printed or stored in results.
@@ -64,19 +64,19 @@ printed or stored in results.
 (cd axvora && cargo build -p axvora-cli --locked)
 
 # Prove the harness itself (aggregation, budget derivation, HTTP poller).
-python3 integration/scripts/dx_measure.py --self-test
+cargo run --locked -p axvora-integration-tools --manifest-path integration/Cargo.toml -- dx-measure --self-test
 
 # Record runs: app + scripted tasks + deploy, with a summary and budgets.
-python3 integration/scripts/dx_measure.py --mode all --runs 5 \
+cargo run --locked -p axvora-integration-tools --manifest-path integration/Cargo.toml -- dx-measure --mode all --runs 5 \
   --json-out integration/docs/benchmarks/dx-results.json \
   --derive-budgets integration/benchmarks/dx_budgets.json
 
 # One cold Docker build (not part of the warm-cache budgets).
-python3 integration/scripts/dx_measure.py --mode deploy --runs 1 --no-cache \
+cargo run --locked -p axvora-integration-tools --manifest-path integration/Cargo.toml -- dx-measure --mode deploy --runs 1 --no-cache \
   --json-out integration/docs/benchmarks/dx-deploy-cold.json
 
 # Fail when a new run exceeds a recorded budget.
-python3 integration/scripts/check_perf_budgets.py \
+cargo run --locked -p axvora-integration-tools --manifest-path integration/Cargo.toml -- check-perf-budgets \
   --budgets integration/benchmarks/dx_budgets.json \
   --results integration/docs/benchmarks/dx-results.json
 ```
@@ -141,11 +141,11 @@ three-run pilot plus the five-run record above), and operations with zero
 spread would be excluded rather than given an invented tolerance.
 
 The checker is the existing self-tested
-`integration/scripts/check_perf_budgets.py`:
+`integration/axvora-integration-tools check-perf-budgets`:
 
 ```sh
-python3 integration/scripts/check_perf_budgets.py --self-test
-python3 integration/scripts/check_perf_budgets.py \
+cargo run --locked -p axvora-integration-tools --manifest-path integration/Cargo.toml -- check-perf-budgets --self-test
+cargo run --locked -p axvora-integration-tools --manifest-path integration/Cargo.toml -- check-perf-budgets \
   --budgets integration/benchmarks/dx_budgets.json \
   --results integration/docs/benchmarks/dx-results.json
 ```

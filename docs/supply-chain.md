@@ -11,7 +11,7 @@ Requirement `V-SC-04` (integration, P1) from `note/vision/registry.json`:
 | Path | Purpose |
 | --- | --- |
 | `scripts/generate-sboms.sh` | Runs `cargo cyclonedx` in each of the 12 repositories, snapshots `Cargo.lock`, compares sha256 before/after, restores any rewrite, moves SBOMs into the build directory, and exits non-zero if any lockfile changed or generation failed. |
-| `scripts/check_sbom.py` | Stdlib-only structural validator (`bomFormat`, `specVersion`, non-empty well-formed `components`). Has `--self-test`. |
+| `axvora-integration-tools check-sbom` | Stdlib-only structural validator (`bomFormat`, `specVersion`, non-empty well-formed `components`). Has `--self-test`. |
 | `justfile` | `just sbom` (generate), `just sbom-check` (self-test + validate artifacts). |
 | `.github/workflows/sbom.yml` | Checks out the ecosystem, runs the generator, validates, and uploads the artifacts on `workflow_dispatch` and `release: published`. |
 
@@ -54,8 +54,8 @@ integration    7    565517588d5dee432371236fd57c356541f54ed71a61cc62e73000b410f8
 Every `Cargo.lock` on disk now equals its recorded "before" hash (verified
 after the run).
 
-Validation: `python3 scripts/check_sbom.py --self-test` passes 9 cases;
-`python3 scripts/check_sbom.py target/sbom` validated 35 SBOMs / 6277
+Validation: `cargo run --locked -p axvora-integration-tools -- check-sbom --self-test` passes 9 cases;
+`cargo run --locked -p axvora-integration-tools -- check-sbom target/sbom` validated 35 SBOMs / 6277
 components.
 
 ## Findings
