@@ -2,7 +2,7 @@
 
 # AXVORA PostgreSQL Starter
 
-**Minimal REST API on PostgreSQL using pinned AXVORA revisions.**
+**Minimal REST API on PostgreSQL with AXVORA.**
 
 [![License](https://img.shields.io/badge/License-Apache%202.0-2563eb?style=flat-square)](../../../LICENSE)
 [![MSRV](https://img.shields.io/badge/MSRV-1.94-d97706?style=flat-square)](Cargo.toml)
@@ -24,9 +24,8 @@ not needed for this slice and are not simulated.
 
 ## Why standalone?
 
-This directory is deliberately not a member of the integration workspace.
-Its AXVORA dependency is pinned to the same public commit as integration.
-The lockfile records the complete resolved dependency graph.
+This directory is deliberately not a member of the integration workspace, so it
+resolves AXVORA dependencies like a normal downstream application.
 
 ## Prerequisites
 
@@ -79,7 +78,6 @@ AXVORA_TEST_DATABASE_URL="postgres://starter:${STARTER_PG_PASSWORD}@127.0.0.1:55
 
 Without `AXVORA_TEST_DATABASE_URL` the test prints a SKIP line and
 passes vacuously — that is **not** live evidence. Always read the output.
-
 
 ## Configuration
 

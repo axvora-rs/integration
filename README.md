@@ -14,17 +14,8 @@
 ---
 
 This repository contains runnable examples and compatibility fixtures for
-composing AXVORA capabilities. The authoritative crate line is `0.2.1` (e.g.
-`axvora = "0.2.1"`, `axvora-host = "0.2.1"`); always pin it explicitly, because
-a bare `cargo add` resolves the historical `0.2.0` artifacts, which are
-premature releases kept only for transparency (see
-[`docs/version-policy.md`](docs/version-policy.md)). Example manifests in this
-repository still resolve AXVORA dependencies through git pins
-(`branch = "master"`/`"main"`) pending the ordered rev-pin propagation in the
-engineering hardening backlog (P0-1); during local ecosystem development the
-coordinator's Cargo patches resolve those pins to the sibling checkouts. No
-machine-specific paths are stored in this repository. Requires Rust 1.94 or
-newer. Pre-1.0: APIs may change between minor releases.
+composing AXVORA capabilities. Requires Rust 1.94 or newer. Pre-1.0: APIs may
+change between minor releases.
 
 ## Packages
 
@@ -75,7 +66,7 @@ recovery checks.
 
 ## Local verification
 
-From the local ecosystem checkout, run:
+From this repository, run:
 
 ```sh
 cargo fmt --all -- --check
@@ -83,10 +74,6 @@ cargo check --workspace --all-targets
 cargo check --workspace --all-targets --all-features
 cargo test --workspace --all-features
 ```
-
-The ecosystem root supplies local Cargo patches for the git-pinned sibling
-crates during development. No machine-specific paths are stored in this
-repository.
 
 Run the performance suite from this repository with
 `cargo run --release -p axvora-benchmarks`. It writes a local report to
