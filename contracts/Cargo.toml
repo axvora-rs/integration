@@ -17,8 +17,10 @@ axvora-jobs = { workspace = true, features = ["sqlite"] }
 axvora-messaging = { workspace = true, features = ["sqlite"] }
 axvora-notifications = { workspace = true, features = ["mailgun"] }
 serde_json.workspace = true
-sqlx = { workspace = true, features = ["sqlite", "runtime-tokio"] }
 tokio.workspace = true
+
+[dev-dependencies]
+sqlx = { workspace = true, features = ["sqlite", "runtime-tokio"] }
 
 [lints]
 workspace = true
