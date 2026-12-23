@@ -233,7 +233,7 @@ dependencies = [
 [[package]]
 name = "axvora"
 version = "0.2.1"
-source = "git+https://github.com/axvora-rs/axvora?rev=cc98a97e4b25d551f88034f225fe37436f7f9039#cc98a97e4b25d551f88034f225fe37436f7f9039"
+source = "git+https://github.com/axvora-rs/axvora?rev=91e1728d407c112bd6f0f6455c00d1ed4bbc7963#91e1728d407c112bd6f0f6455c00d1ed4bbc7963"
 dependencies = [
  "axum",
  "axvora-ai",
