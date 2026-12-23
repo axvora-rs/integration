@@ -11,6 +11,11 @@ on:
         required: false
         type: string
         default: ''
+      benchmark-results:
+        description: Optional benchmark results (markdown table or JSON) from comparable hardware to check against the performance budgets
+        required: false
+        type: string
+        default: ''
   workflow_call:
     inputs:
       snapshot-json:
@@ -400,6 +405,35 @@ jobs:
           toolchain: 1.94.0
       - name: Check minimum supported Rust version
         run: cargo +1.94.0 check --workspace --all-targets --all-features --locked
+
+  performance-budgets:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    defaults:
+      run:
+        working-directory: integration
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        with:
+          path: integration
+          persist-credentials: false
+      - name: Prove the regression checker
+        run: python3 scripts/check_perf_budgets.py --self-test
+      - name: Check benchmark results against budgets
+        env:
+          SUPPLIED_RESULTS: ${{ github.event.inputs.benchmark-results }}
+        run: |
+          set -euo pipefail
+          if [ -n "${SUPPLIED_RESULTS}" ]; then
+            printf '%s\n' "${SUPPLIED_RESULTS}" > "$RUNNER_TEMP/benchmark-results.md"
+            results="$RUNNER_TEMP/benchmark-results.md"
+          elif [ -f docs/benchmarks/results.md ]; then
+            results=docs/benchmarks/results.md
+          else
+            echo "No benchmark results supplied or committed; budgets not evaluated in this run."
+            exit 0
+          fi
+          python3 scripts/check_perf_budgets.py --results "$results"
 
   release-audit:
     runs-on: ubuntu-latest
