@@ -5,8 +5,10 @@ members = [
   "examples/minimal",
   "examples/modular-monolith",
   "examples/hybrid",
+  "examples/newsfeed",
   "examples/enterprise-app",
   "examples/contracts",
+  "contracts",
   "benchmarks",
 ]
 
