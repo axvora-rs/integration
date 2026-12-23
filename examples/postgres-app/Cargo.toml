@@ -14,7 +14,7 @@ license = "Apache-2.0"
 rust-version = "1.94"
 
 [dependencies]
-axvora = { version = "0.2.1", git = "https://github.com/axvora-rs/axvora", rev = "82775849383f1adf7566e3bb0957bb2aeba3a918", features = ["postgres", "postgres-migrations"] }
+axvora = { version = "0.2.1", git = "https://github.com/axvora-rs/axvora", rev = "87ad421c77b15ae1cf0ee3129f1a0a854cf2ea8c", features = ["postgres", "postgres-migrations"] }
 serde = { version = "1", features = ["derive"] }
 serde_json = "1"
 sqlx = { version = "0.9.1", default-features = false, features = ["runtime-tokio", "postgres", "tls-rustls-ring-native-roots"] }
