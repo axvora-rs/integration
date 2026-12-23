@@ -428,7 +428,10 @@ fn bench_crypto_ml_dsa() -> Result<BenchmarkResult, Box<dyn std::error::Error>> 
         message[24..32].copy_from_slice(&(i as u64).to_le_bytes());
         let start = Instant::now();
         let signature = provider.sign(std::hint::black_box(&message))?;
-        provider.verify(std::hint::black_box(&message), std::hint::black_box(&signature))?;
+        provider.verify(
+            std::hint::black_box(&message),
+            std::hint::black_box(&signature),
+        )?;
         std::hint::black_box(signature.len());
         latencies.push(start.elapsed());
     }
