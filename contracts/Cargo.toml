@@ -1,0 +1,24 @@
+[package]
+name = "axvora-contracts"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+readme.workspace = true
+rust-version.workspace = true
+repository.workspace = true
+description = "Provider contract suites and the provider registry for AXVORA."
+publish = false
+
+[dependencies]
+async-trait.workspace = true
+axvora-crypto = { workspace = true, features = ["ml-dsa", "slh-dsa"] }
+axvora-db = { workspace = true, features = ["sqlite"] }
+axvora-jobs = { workspace = true, features = ["sqlite"] }
+axvora-messaging = { workspace = true, features = ["sqlite"] }
+axvora-notifications = { workspace = true, features = ["mailgun"] }
+serde_json.workspace = true
+sqlx = { workspace = true, features = ["sqlite", "runtime-tokio"] }
+tokio.workspace = true
+
+[lints]
+workspace = true

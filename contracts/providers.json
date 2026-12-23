@@ -1,0 +1,377 @@
+{
+  "schema": 1,
+  "watched_traits": [
+    "DatabaseProvider",
+    "DatabaseEngine",
+    "ObjectStore",
+    "JobQueue",
+    "TenantJobQueue",
+    "Outbox",
+    "TenantOutbox",
+    "DeadLetterQueue",
+    "SagaStore",
+    "Publisher",
+    "SignatureProvider",
+    "DataKeyProvider",
+    "KeyAdministrationProvider",
+    "KeyAuditProvider",
+    "KeyRecoveryProvider",
+    "KeyReferenceStore",
+    "AuthenticatedEncryptionProvider",
+    "Transport",
+    "ServiceTransport",
+    "IdempotencyStore",
+    "TokenTransport"
+  ],
+  "repositories": [
+    "data",
+    "storage",
+    "messaging",
+    "crypto",
+    "identity",
+    "runtime",
+    "enterprise",
+    "foundation",
+    "integration"
+  ],
+  "providers": [
+    {
+      "trait": "DatabaseProvider",
+      "type": "SqliteProvider",
+      "contract": {
+        "kind": "rust-test",
+        "repo": "integration",
+        "path": "contracts/tests/database_contract.rs",
+        "test": "sqlite_provider_satisfies_database_contract"
+      }
+    },
+    {
+      "trait": "DatabaseEngine",
+      "type": "SqliteDatabase",
+      "contract": {
+        "kind": "rust-test",
+        "repo": "integration",
+        "path": "contracts/tests/database_contract.rs",
+        "test": "sqlite_engine_rolls_back_and_commits_native_work"
+      }
+    },
+    {
+      "trait": "DatabaseProvider",
+      "type": "PostgresProvider",
+      "contract": {
+        "kind": "suite",
+        "repo": "data",
+        "path": "crates/axvora-db/tests/relational.rs"
+      }
+    },
+    {
+      "trait": "DatabaseEngine",
+      "type": "PostgresDatabase",
+      "contract": {
+        "kind": "suite",
+        "repo": "data",
+        "path": "crates/axvora-db/tests/relational.rs"
+      }
+    },
+    {
+      "trait": "DatabaseProvider",
+      "type": "MySqlProvider",
+      "contract": {
+        "kind": "suite",
+        "repo": "data",
+        "path": "crates/axvora-db/tests/relational.rs"
+      }
+    },
+    {
+      "trait": "DatabaseEngine",
+      "type": "MySqlDatabase",
+      "contract": {
+        "kind": "suite",
+        "repo": "data",
+        "path": "crates/axvora-db/tests/relational.rs"
+      }
+    },
+    {
+      "trait": "ObjectStore",
+      "type": "S3Store",
+      "contract": {
+        "kind": "suite",
+        "repo": "storage",
+        "path": "crates/axvora-storage/tests/s3_mock.rs"
+      }
+    },
+    {
+      "trait": "ObjectStore",
+      "type": "AzureBlobStore",
+      "contract": {
+        "kind": "suite",
+        "repo": "storage",
+        "path": "crates/axvora-storage/tests/azure_mock.rs"
+      }
+    },
+    {
+      "trait": "ObjectStore",
+      "type": "LocalFileStore",
+      "contract": {
+        "kind": "rust-test",
+        "repo": "storage",
+        "path": "crates/axvora-storage/src/lib_tests.rs",
+        "test": "round_trips_streamed_objects"
+      }
+    },
+    {
+      "trait": "ObjectStore",
+      "type": "TenantObjectStore",
+      "contract": {
+        "kind": "rust-test",
+        "repo": "storage",
+        "path": "crates/axvora-storage/src/lib_tests.rs",
+        "test": "tenant_scoped_store_isolates_keys_and_listing"
+      }
+    },
+    {
+      "trait": "JobQueue",
+      "type": "MemoryJobQueue",
+      "contract": {
+        "kind": "rust-test",
+        "repo": "integration",
+        "path": "contracts/tests/messaging_contract.rs",
+        "test": "memory_job_queue_satisfies_contract"
+      }
+    },
+    {
+      "trait": "JobQueue",
+      "type": "Store",
+      "contract": {
+        "kind": "rust-test",
+        "repo": "integration",
+        "path": "contracts/tests/messaging_contract.rs",
+        "test": "sqlite_job_queue_satisfies_contract"
+      }
+    },
+    {
+      "trait": "TenantJobQueue",
+      "type": "MemoryJobQueue",
+      "contract": {
+        "kind": "suite",
+        "repo": "messaging",
+        "path": "crates/axvora-jobs/tests/tenant_providers.rs"
+      }
+    },
+    {
+      "trait": "TenantJobQueue",
+      "type": "Store",
+      "contract": {
+        "kind": "suite",
+        "repo": "messaging",
+        "path": "crates/axvora-jobs/tests/tenant_providers.rs"
+      }
+    },
+    {
+      "trait": "Outbox",
+      "type": "MemoryOutbox",
+      "contract": {
+        "kind": "rust-test",
+        "repo": "integration",
+        "path": "contracts/tests/messaging_contract.rs",
+        "test": "memory_outbox_satisfies_contract"
+      }
+    },
+    {
+      "trait": "Outbox",
+      "type": "Store",
+      "contract": {
+        "kind": "rust-test",
+        "repo": "integration",
+        "path": "contracts/tests/messaging_contract.rs",
+        "test": "sqlite_outbox_satisfies_contract"
+      }
+    },
+    {
+      "trait": "TenantOutbox",
+      "type": "MemoryOutbox",
+      "contract": {
+        "kind": "suite",
+        "repo": "messaging",
+        "path": "crates/axvora-messaging/tests/tenant_providers.rs"
+      }
+    },
+    {
+      "trait": "TenantOutbox",
+      "type": "Store",
+      "contract": {
+        "kind": "suite",
+        "repo": "messaging",
+        "path": "crates/axvora-messaging/tests/tenant_providers.rs"
+      }
+    },
+    {
+      "trait": "DeadLetterQueue",
+      "type": "MemoryDeadLetterQueue",
+      "contract": {
+        "kind": "rust-test",
+        "repo": "integration",
+        "path": "contracts/tests/messaging_contract.rs",
+        "test": "memory_dead_letter_queue_satisfies_contract"
+      }
+    },
+    {
+      "trait": "DeadLetterQueue",
+      "type": "Store",
+      "contract": {
+        "kind": "rust-test",
+        "repo": "integration",
+        "path": "contracts/tests/messaging_contract.rs",
+        "test": "sqlite_dead_letter_queue_satisfies_contract"
+      }
+    },
+    {
+      "trait": "SagaStore",
+      "type": "MemorySagaStore",
+      "contract": {
+        "kind": "suite",
+        "repo": "messaging",
+        "path": "crates/axvora-messaging/src/saga/tests.rs"
+      }
+    },
+    {
+      "trait": "Publisher",
+      "type": "RedisStreams",
+      "contract": {
+        "kind": "suite",
+        "repo": "messaging",
+        "path": "crates/axvora-messaging/tests/redis_live.rs"
+      }
+    },
+    {
+      "trait": "SignatureProvider",
+      "type": "MlDsaSignatureProvider",
+      "contract": {
+        "kind": "rust-test",
+        "repo": "integration",
+        "path": "contracts/tests/crypto_contract.rs",
+        "test": "ml_dsa_signature_provider_satisfies_contract"
+      }
+    },
+    {
+      "trait": "SignatureProvider",
+      "type": "SlhDsaSignatureProvider",
+      "contract": {
+        "kind": "rust-test",
+        "repo": "integration",
+        "path": "contracts/tests/crypto_contract.rs",
+        "test": "slh_dsa_signature_provider_satisfies_contract"
+      }
+    },
+    {
+      "trait": "DataKeyProvider",
+      "type": "OpenBaoTransitDataKeyProvider",
+      "contract": {
+        "kind": "suite",
+        "repo": "crypto",
+        "path": "crates/axvora-crypto/tests/openbao_live.rs"
+      }
+    },
+    {
+      "trait": "KeyAdministrationProvider",
+      "type": "OpenBaoTransitKeyAdmin",
+      "contract": {
+        "kind": "suite",
+        "repo": "crypto",
+        "path": "crates/axvora-crypto/tests/openbao_live.rs"
+      }
+    },
+    {
+      "trait": "KeyReferenceStore",
+      "type": "KeyReferenceStoreAdapter",
+      "contract": {
+        "kind": "suite",
+        "repo": "crypto",
+        "path": "crates/axvora-crypto/tests/key_reference_store.rs"
+      }
+    },
+    {
+      "trait": "AuthenticatedEncryptionProvider",
+      "type": "EnvelopeEncryption",
+      "contract": {
+        "kind": "suite",
+        "repo": "crypto",
+        "path": "crates/axvora-crypto/src/envelope_tests.rs"
+      }
+    },
+    {
+      "trait": "Transport",
+      "type": "MemoryTransport",
+      "contract": {
+        "kind": "rust-test",
+        "repo": "integration",
+        "path": "contracts/tests/notifications_contract.rs",
+        "test": "memory_transport_satisfies_contract"
+      }
+    },
+    {
+      "trait": "Transport",
+      "type": "MailgunTransport",
+      "contract": {
+        "kind": "rust-test",
+        "repo": "integration",
+        "path": "contracts/tests/notifications_contract.rs",
+        "test": "mailgun_transport_satisfies_contract"
+      }
+    },
+    {
+      "trait": "Transport",
+      "type": "SmtpTransport",
+      "contract": {
+        "kind": "suite",
+        "repo": "enterprise",
+        "path": "crates/axvora-notifications/tests/smtp_live.rs"
+      }
+    },
+    {
+      "trait": "ServiceTransport",
+      "type": "HttpServiceTransport",
+      "contract": {
+        "kind": "suite",
+        "repo": "runtime",
+        "path": "crates/axvora-communication/src/http/tests.rs"
+      }
+    },
+    {
+      "trait": "ServiceTransport",
+      "type": "InProcessServiceTransport",
+      "contract": {
+        "kind": "suite",
+        "repo": "runtime",
+        "path": "crates/axvora-communication/src/in_process/tests.rs"
+      }
+    },
+    {
+      "trait": "IdempotencyStore",
+      "type": "MemoryIdempotencyStore",
+      "contract": {
+        "kind": "suite",
+        "repo": "runtime",
+        "path": "crates/axvora-api/src/idempotency/store_tests.rs"
+      }
+    },
+    {
+      "trait": "TokenTransport",
+      "type": "SharedTokenTransport",
+      "contract": {
+        "kind": "suite",
+        "repo": "integration",
+        "path": "examples/newsfeed/tests/oidc_login.rs"
+      }
+    },
+    {
+      "trait": "TokenTransport",
+      "type": "UnavailableTokenTransport",
+      "contract": {
+        "kind": "suite",
+        "repo": "integration",
+        "path": "examples/newsfeed/tests/oidc_login.rs"
+      }
+    }
+  ]
+}
