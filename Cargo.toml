@@ -23,7 +23,7 @@ repository = "https://github.com/axvora-rs/integration"
 
 [workspace.dependencies]
 async-trait = "0.1"
-axvora = { version = "0.2.1", git = "https://github.com/axvora-rs/axvora", rev = "cc98a97e4b25d551f88034f225fe37436f7f9039" }
+axvora = { version = "0.2.1", git = "https://github.com/axvora-rs/axvora", rev = "91e1728d407c112bd6f0f6455c00d1ed4bbc7963" }
 axvora-audit = { version = "0.2.1", git = "https://github.com/axvora-rs/enterprise", rev = "4c3082b2d500300f1bc581c31dab6921fd39b06e", default-features = false }
 axvora-authz = { version = "0.2.1", git = "https://github.com/axvora-rs/identity", rev = "b607cbb61dcc3936a8065572364012fd3ce7335e", default-features = false }
 axvora-crypto = { version = "0.2.1", git = "https://github.com/axvora-rs/crypto", rev = "f4ea9e0c90c73e76e401d7816833c092edb32160", default-features = false }
