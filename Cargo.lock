@@ -297,7 +297,6 @@ dependencies = [
 name = "axvora-contracts"
 version = "0.2.1"
 dependencies = [
- "async-trait",
  "axvora-crypto",
  "axvora-db",
  "axvora-jobs",

@@ -14,7 +14,7 @@ default = []
 # Optional real mail providers. The reference app runs with the in-memory
 # transport unless one of these is explicitly enabled.
 smtp = ["axvora/notifications-smtp"]
-mailgun = ["axvora/notifications", "dep:axvora-notifications"]
+mailgun = ["axvora/notifications", "axvora-notifications/mailgun"]
 # Real HTTP token-endpoint client for the OIDC callback. Off by default so the
 # reference app stays fully offline unless opted in.
 oidc-http = ["axvora/auth-oidc-http"]

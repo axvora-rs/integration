@@ -10,7 +10,6 @@ description = "Provider contract suites and the provider registry for AXVORA."
 publish = false
 
 [dependencies]
-async-trait.workspace = true
 axvora-crypto = { workspace = true, features = ["ml-dsa", "slh-dsa"] }
 axvora-db = { workspace = true, features = ["sqlite"] }
 axvora-jobs = { workspace = true, features = ["sqlite"] }
