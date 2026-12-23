@@ -4,8 +4,9 @@
 
 use axvora_contracts::signature_provider_contract;
 use axvora_crypto::{
-    SignatureAlgorithm, SignatureProvider, ml_dsa::MlDsaSignatureProvider,
-    slh_dsa::SlhDsaSignatureProvider,
+    SignatureAlgorithm, SignatureProvider,
+    ml_dsa::MlDsaSignatureProvider,
+    slh_dsa::{SlhDsaAlgorithm, SlhDsaSignatureProvider},
 };
 
 #[test]
@@ -17,9 +18,22 @@ fn ml_dsa_signature_provider_satisfies_contract() {
 }
 
 #[test]
-fn slh_dsa_signature_provider_satisfies_contract() {
-    let provider = SlhDsaSignatureProvider::generate(SignatureAlgorithm::SlhDsaShake128f)
+fn slh_dsa_signature_provider_round_trips() {
+    // SLH-DSA uses a parallel provider surface (`SlhDsaAlgorithm`) so it does
+    // not share `SignatureProvider` / `SignatureAlgorithm` with ML-DSA.
+    let provider = SlhDsaSignatureProvider::generate(SlhDsaAlgorithm::Shake128f)
         .expect("generate SLH-DSA key");
-    assert_eq!(provider.algorithm(), SignatureAlgorithm::SlhDsaShake128f);
-    signature_provider_contract(&provider);
+    assert_eq!(provider.algorithm(), SlhDsaAlgorithm::Shake128f);
+    assert_eq!(provider.algorithm().identifier(), "SLH-DSA-SHAKE-128f");
+    assert!(!provider.verifying_key().is_empty());
+
+    let message = b"axvora contract payload";
+    let signature = provider.sign(message).expect("signing must succeed");
+    provider
+        .verify(message, &signature)
+        .expect("verification must succeed");
+    assert!(
+        provider.verify(b"tampered", &signature).is_err(),
+        "tampered message must fail closed"
+    );
 }
