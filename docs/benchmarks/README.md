@@ -10,8 +10,11 @@ The suite measures the in-memory rate limiter, ML-DSA-44 signing plus
 verification, and a constant-size single-row upsert in an in-memory SQLite
 database. Criterion performs warmup and repeated sampling, then stores reports
 under `target/criterion/`. The smoke benchmark in `cargo run -p
-axvora-benchmarks` likewise discards 10 warmup iterations per operation before
-the measured loop, so the first-iteration costs do not inflate the tails.
+axvora-benchmarks` discards warmup iterations per operation before the measured
+loop (10 by default; 50 for HTTP loopback and ML-DSA after a short server
+settle), so first-iteration costs do not inflate the tails. HTTP smoke uses 200
+measured connect-per-request samples; ML-DSA uses 500 sign+verify samples over
+a fixed 64-byte payload buffer.
 The existing `cargo run -p axvora-benchmarks` command runs the smoke benchmark,
 the sustained load profile and the cold-start measurement, and writes
 `docs/benchmarks/results.md`.

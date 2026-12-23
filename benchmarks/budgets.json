@@ -13,7 +13,7 @@
   "workload": {
     "harness": "cargo run -p axvora-benchmarks (integration workspace)",
     "results_artifact": "docs/benchmarks/results.md (markdown tables written by the harness) or the equivalent JSON",
-    "method": "One process per snapshot; each smoke operation runs 10 discarded warmup iterations and then fixed iteration counts (100-500), latencies from std::time::Instant, percentiles over the raw samples. Sustained profile: 500 ms discarded warmup then a 3 s window at concurrency 8.",
+    "method": "One process per snapshot; each smoke operation runs discarded warmup iterations (10 default; 50 for HTTP loopback after a 50 ms server settle and for ML-DSA) and then fixed iteration counts (200 HTTP, 500 ML-DSA, 100-500 otherwise), latencies from std::time::Instant, percentiles over the raw samples. HTTP keeps one TCP connection per request. ML-DSA signs a fixed 64-byte buffer. Sustained profile: 500 ms discarded warmup then a 3 s window at concurrency 8.",
     "caveats": "Single-run smoke benchmark; the p99 at 100 samples is the worst sample. Compare only on the documented hardware class. The harness's Criterion suite has no recorded baseline values and therefore no budget."
   },
   "sources": [

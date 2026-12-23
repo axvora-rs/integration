@@ -50,6 +50,22 @@ const COLD_START_RUNS: usize = 3;
 /// first iteration pays one-time costs (TCP/server startup, first SQLite
 /// statement, first signature) and inflates the tail percentiles.
 const SMOKE_WARMUP: usize = 10;
+/// Extra discarded warmup for short loopback TCP connect/close cycles, where a
+/// single scheduler hiccup otherwise dominates a 100-sample smoke run.
+const HTTP_SMOKE_WARMUP: usize = 50;
+/// Measured HTTP smoke iterations. Larger than the historical 100 so p95/p99
+/// are not single-sample noise under Connection: close on loopback, but short
+/// enough that ephemeral-port TIME_WAIT buildup does not inflate the tail.
+const HTTP_SMOKE_ITERATIONS: usize = 200;
+/// Extra discarded warmup for ML-DSA so P-core frequency and instruction cache
+/// settle before the measured window (tight V-PERF-04 p50 tolerance is 8.3%).
+const CRYPTO_SMOKE_WARMUP: usize = 50;
+/// Measured ML-DSA sign+verify iterations. p99 at n=100 is nearly the max
+/// sample; n=500 keeps cryptographic timing variance inside documented ratios.
+const CRYPTO_SMOKE_ITERATIONS: usize = 500;
+/// Brief pause after the HTTP server accepts so the accept path and runtime
+/// are past the first-packet tax before warmup samples begin.
+const HTTP_SERVER_SETTLE: Duration = Duration::from_millis(50);
 
 struct BenchmarkService;
 
@@ -146,17 +162,20 @@ async fn http_ping(address: SocketAddr) -> std::io::Result<()> {
     stream.write_all(request.as_bytes()).await?;
     let mut response = Vec::new();
     stream.read_to_end(&mut response).await?;
+    // Keep the response live so the read cannot be optimized away.
+    std::hint::black_box(response.len());
     Ok(())
 }
 
 async fn bench_http() -> Result<BenchmarkResult, Box<dyn std::error::Error>> {
     let (running, address, server) = start_ping_server().await?;
+    tokio::time::sleep(HTTP_SERVER_SETTLE).await;
 
-    for _ in 0..SMOKE_WARMUP {
+    for _ in 0..HTTP_SMOKE_WARMUP {
         http_ping(address).await?;
     }
 
-    let iterations = 100;
+    let iterations = HTTP_SMOKE_ITERATIONS;
     let mut latencies = Vec::with_capacity(iterations);
     let start_total = Instant::now();
 
@@ -389,21 +408,28 @@ async fn bench_jobs() -> Result<BenchmarkResult, Box<dyn std::error::Error>> {
 
 fn bench_crypto_ml_dsa() -> Result<BenchmarkResult, Box<dyn std::error::Error>> {
     let provider = MlDsaSignatureProvider::generate(SignatureAlgorithm::MlDsa44)?;
-    for i in 0..SMOKE_WARMUP {
-        let message = format!("warmup-for-signing-{i}");
-        let signature = provider.sign(message.as_bytes())?;
-        provider.verify(message.as_bytes(), &signature)?;
+    // Fixed-size payloads avoid allocator noise in the measured path; only the
+    // trailing counter bytes change so each message still differs.
+    let mut message = [0_u8; 64];
+    message[..24].copy_from_slice(b"axvora-ml-dsa-bench-msg:");
+
+    for i in 0..CRYPTO_SMOKE_WARMUP {
+        message[24..32].copy_from_slice(&(i as u64).to_le_bytes());
+        let signature = provider.sign(&message)?;
+        provider.verify(&message, &signature)?;
+        std::hint::black_box(signature.len());
     }
 
-    let iterations = 100;
+    let iterations = CRYPTO_SMOKE_ITERATIONS;
     let mut latencies = Vec::with_capacity(iterations);
     let start_total = Instant::now();
 
     for i in 0..iterations {
+        message[24..32].copy_from_slice(&(i as u64).to_le_bytes());
         let start = Instant::now();
-        let message = format!("payload-for-signing-{i}");
-        let signature = provider.sign(message.as_bytes())?;
-        provider.verify(message.as_bytes(), &signature)?;
+        let signature = provider.sign(std::hint::black_box(&message))?;
+        provider.verify(std::hint::black_box(&message), std::hint::black_box(&signature))?;
+        std::hint::black_box(signature.len());
         latencies.push(start.elapsed());
     }
 
@@ -728,9 +754,12 @@ fn write_report(
     ));
     markdown.push_str(&format!(
         "## Method\n\n\
-         - Smoke benchmark: one operation at a time, {smoke_warmup} discarded warmup iterations, \
-         then fixed iteration counts (100-500), latency from `std::time::Instant`, \
-         percentiles (nearest-rank) over the raw samples.\n\
+         - Smoke benchmark: one operation at a time, {smoke_warmup} discarded warmup iterations \
+         (HTTP {http_warmup} after a {settle} ms server settle; ML-DSA {crypto_warmup}), \
+         then fixed iteration counts (HTTP/ML-DSA {http_iters}, others 100-500), latency from \
+         `std::time::Instant`, percentiles (nearest-rank) over the raw samples. HTTP keeps \
+         one connection per request (`Connection: close`); ML-DSA uses a fixed 64-byte payload \
+         buffer to remove allocator noise from the measured path.\n\
          - Sustained profile: HTTP GET /ping over loopback TCP, one connection per request, \
          bounded concurrency {concurrency}, {warmup} ms warmup (discarded), then a fixed \
          {duration} ms measurement window. Throughput = completed requests / measured wall \
@@ -739,6 +768,10 @@ fn write_report(
          - Cold start: wall time from spawning a fresh `axvora-benchmarks {flag}` process to \
          the first complete HTTP response, {runs} runs.\n\n",
         smoke_warmup = SMOKE_WARMUP,
+        http_warmup = HTTP_SMOKE_WARMUP,
+        settle = HTTP_SERVER_SETTLE.as_millis(),
+        crypto_warmup = CRYPTO_SMOKE_WARMUP,
+        http_iters = HTTP_SMOKE_ITERATIONS,
         concurrency = SUSTAINED_CONCURRENCY,
         warmup = SUSTAINED_WARMUP.as_millis(),
         duration = SUSTAINED_DURATION.as_millis(),
