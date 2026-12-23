@@ -1,0 +1,178 @@
+{
+  "schema": 1,
+  "kind": "axvora-dx-measurement-summary",
+  "generated_at": "2026-12-22T23:44:15+00:00",
+  "hardware": {
+    "machine": "arm64",
+    "system": "Darwin",
+    "release": "27.4.0",
+    "python_platform": "macOS-27.4-arm64-arm-64bit-Mach-O",
+    "cpu": "Apple M5 Max",
+    "logical_cpus": 18,
+    "memory_gib": 48.0
+  },
+  "tools": {
+    "rustc": "rustc 1.100.1 (20ddd0171 2026-11-25)",
+    "cargo": "cargo 1.100.1 (3acc79c0c 2026-11-05)",
+    "docker": "Docker version 29.10.2, build 57d3ebd",
+    "docker_compose": "Docker Compose version v5.6.1",
+    "python": "Python 3.15.3",
+    "git": "git version 2.98.0",
+    "axvora_cli": {
+      "path": "/Users/snow/dev/apps/axvora-rs/axvora/target/debug/axvora",
+      "sha256": "e5b4409ef70d0c6af93d8c03f1b2e647446ce22b4beacbac58e2b029abcc5314",
+      "bytes": 45555176
+    }
+  },
+  "targets_seconds": {
+    "time_to_first_app_seconds": 300,
+    "time_to_first_deployment_seconds": 900
+  },
+  "runs": [
+    {
+      "schema": 1,
+      "kind": "axvora-dx-measurement",
+      "generated_at": "2026-12-22T23:44:15+00:00",
+      "mode": "deploy",
+      "run": 1,
+      "hardware": {
+        "machine": "arm64",
+        "system": "Darwin",
+        "release": "27.4.0",
+        "python_platform": "macOS-27.4-arm64-arm-64bit-Mach-O",
+        "cpu": "Apple M5 Max",
+        "logical_cpus": 18,
+        "memory_gib": 48.0
+      },
+      "tools": {
+        "rustc": "rustc 1.100.1 (20ddd0171 2026-11-25)",
+        "cargo": "cargo 1.100.1 (3acc79c0c 2026-11-05)",
+        "docker": "Docker version 29.10.2, build 57d3ebd",
+        "docker_compose": "Docker Compose version v5.6.1",
+        "python": "Python 3.15.3",
+        "git": "git version 2.98.0",
+        "axvora_cli": {
+          "path": "/Users/snow/dev/apps/axvora-rs/axvora/target/debug/axvora",
+          "sha256": "e5b4409ef70d0c6af93d8c03f1b2e647446ce22b4beacbac58e2b029abcc5314",
+          "bytes": 45555176
+        }
+      },
+      "targets_seconds": {
+        "time_to_first_app_seconds": 300,
+        "time_to_first_deployment_seconds": 900
+      },
+      "success": true,
+      "stages": {
+        "build_seconds": 25.332,
+        "up_to_healthy_seconds": 3.912,
+        "first_request_seconds": 3.933,
+        "total_seconds": 29.265
+      },
+      "first_response": {
+        "status": 200,
+        "body": "liveness: Healthy\n"
+      },
+      "ready_db_status": 200,
+      "compose_project": "axvora-dx-44425-1",
+      "results": [
+        {
+          "operation": "dx/deploy/build",
+          "duration_ms": 25331.514
+        },
+        {
+          "operation": "dx/deploy/up-to-healthy",
+          "duration_ms": 3912.489
+        },
+        {
+          "operation": "dx/deploy/first-request",
+          "duration_ms": 3933.363
+        },
+        {
+          "operation": "dx/deploy/ready-db",
+          "duration_ms": 3938.648
+        },
+        {
+          "operation": "dx/deploy/total",
+          "duration_ms": 29264.878
+        }
+      ],
+      "stack": "/Users/snow/dev/apps/axvora-rs/integration/examples/postgres-app"
+    }
+  ],
+  "aggregates": {
+    "dx/deploy/build": {
+      "count": 1,
+      "min": 25331.514,
+      "median": 25331.514,
+      "max": 25331.514,
+      "values": [
+        25331.514
+      ]
+    },
+    "dx/deploy/first-request": {
+      "count": 1,
+      "min": 3933.363,
+      "median": 3933.363,
+      "max": 3933.363,
+      "values": [
+        3933.363
+      ]
+    },
+    "dx/deploy/ready-db": {
+      "count": 1,
+      "min": 3938.648,
+      "median": 3938.648,
+      "max": 3938.648,
+      "values": [
+        3938.648
+      ]
+    },
+    "dx/deploy/total": {
+      "count": 1,
+      "min": 29264.878,
+      "median": 29264.878,
+      "max": 29264.878,
+      "values": [
+        29264.878
+      ]
+    },
+    "dx/deploy/up-to-healthy": {
+      "count": 1,
+      "min": 3912.489,
+      "median": 3912.489,
+      "max": 3912.489,
+      "values": [
+        3912.489
+      ]
+    }
+  },
+  "targets": {
+    "time_to_first_deployment": {
+      "limit_seconds": 900,
+      "worst_measured_seconds": 29.265,
+      "pass": true
+    }
+  },
+  "results": [
+    {
+      "operation": "dx/deploy/build",
+      "duration_ms": 25331.514
+    },
+    {
+      "operation": "dx/deploy/first-request",
+      "duration_ms": 3933.363
+    },
+    {
+      "operation": "dx/deploy/ready-db",
+      "duration_ms": 3938.648
+    },
+    {
+      "operation": "dx/deploy/total",
+      "duration_ms": 29264.878
+    },
+    {
+      "operation": "dx/deploy/up-to-healthy",
+      "duration_ms": 3912.489
+    }
+  ]
+}

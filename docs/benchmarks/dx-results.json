@@ -1,0 +1,1529 @@
+{
+  "schema": 1,
+  "kind": "axvora-dx-measurement-summary",
+  "generated_at": "2026-12-22T23:46:51+00:00",
+  "hardware": {
+    "machine": "arm64",
+    "system": "Darwin",
+    "release": "27.4.0",
+    "python_platform": "macOS-27.4-arm64-arm-64bit-Mach-O",
+    "cpu": "Apple M5 Max",
+    "logical_cpus": 18,
+    "memory_gib": 48.0
+  },
+  "tools": {
+    "rustc": "rustc 1.100.1 (20ddd0171 2026-11-25)",
+    "cargo": "cargo 1.100.1 (3acc79c0c 2026-11-05)",
+    "docker": "Docker version 29.10.2, build 57d3ebd",
+    "docker_compose": "Docker Compose version v5.6.1",
+    "python": "Python 3.15.3",
+    "git": "git version 2.98.0",
+    "axvora_cli": {
+      "path": "/Users/snow/dev/apps/axvora-rs/axvora/target/debug/axvora",
+      "sha256": "e5b4409ef70d0c6af93d8c03f1b2e647446ce22b4beacbac58e2b029abcc5314",
+      "bytes": 45555176
+    }
+  },
+  "targets_seconds": {
+    "time_to_first_app_seconds": 300,
+    "time_to_first_deployment_seconds": 900
+  },
+  "runs": [
+    {
+      "schema": 1,
+      "kind": "axvora-dx-measurement",
+      "generated_at": "2026-12-22T23:45:16+00:00",
+      "mode": "app",
+      "run": 1,
+      "hardware": {
+        "machine": "arm64",
+        "system": "Darwin",
+        "release": "27.4.0",
+        "python_platform": "macOS-27.4-arm64-arm-64bit-Mach-O",
+        "cpu": "Apple M5 Max",
+        "logical_cpus": 18,
+        "memory_gib": 48.0
+      },
+      "tools": {
+        "rustc": "rustc 1.100.1 (20ddd0171 2026-11-25)",
+        "cargo": "cargo 1.100.1 (3acc79c0c 2026-11-05)",
+        "docker": "Docker version 29.10.2, build 57d3ebd",
+        "docker_compose": "Docker Compose version v5.6.1",
+        "python": "Python 3.15.3",
+        "git": "git version 2.98.0",
+        "axvora_cli": {
+          "path": "/Users/snow/dev/apps/axvora-rs/axvora/target/debug/axvora",
+          "sha256": "e5b4409ef70d0c6af93d8c03f1b2e647446ce22b4beacbac58e2b029abcc5314",
+          "bytes": 45555176
+        }
+      },
+      "targets_seconds": {
+        "time_to_first_app_seconds": 300,
+        "time_to_first_deployment_seconds": 900
+      },
+      "success": true,
+      "stages": {
+        "scaffold_seconds": 0.037,
+        "build_seconds": 8.448,
+        "startup_seconds": 0.115,
+        "total_seconds": 8.6
+      },
+      "first_response": {
+        "status": 200,
+        "body": "dx-app-72811-1 is running"
+      },
+      "health_live_status": 200,
+      "results": [
+        {
+          "operation": "dx/app/scaffold",
+          "duration_ms": 37.398
+        },
+        {
+          "operation": "dx/app/build",
+          "duration_ms": 8448.462
+        },
+        {
+          "operation": "dx/app/startup",
+          "duration_ms": 114.591
+        },
+        {
+          "operation": "dx/app/total",
+          "duration_ms": 8600.451
+        }
+      ],
+      "project": null
+    },
+    {
+      "schema": 1,
+      "kind": "axvora-dx-measurement",
+      "generated_at": "2026-12-22T23:45:23+00:00",
+      "mode": "tasks",
+      "run": 1,
+      "hardware": {
+        "machine": "arm64",
+        "system": "Darwin",
+        "release": "27.4.0",
+        "python_platform": "macOS-27.4-arm64-arm-64bit-Mach-O",
+        "cpu": "Apple M5 Max",
+        "logical_cpus": 18,
+        "memory_gib": 48.0
+      },
+      "tools": {
+        "rustc": "rustc 1.100.1 (20ddd0171 2026-11-25)",
+        "cargo": "cargo 1.100.1 (3acc79c0c 2026-11-05)",
+        "docker": "Docker version 29.10.2, build 57d3ebd",
+        "docker_compose": "Docker Compose version v5.6.1",
+        "python": "Python 3.15.3",
+        "git": "git version 2.98.0",
+        "axvora_cli": {
+          "path": "/Users/snow/dev/apps/axvora-rs/axvora/target/debug/axvora",
+          "sha256": "e5b4409ef70d0c6af93d8c03f1b2e647446ce22b4beacbac58e2b029abcc5314",
+          "bytes": 45555176
+        }
+      },
+      "targets_seconds": {
+        "time_to_first_app_seconds": 300,
+        "time_to_first_deployment_seconds": 900
+      },
+      "success": true,
+      "label": "Scripted CLI tasks, not an LLM agent: every task is a deterministic command with a measured duration and a success flag.",
+      "tasks": [
+        {
+          "id": "create-project",
+          "description": "Scaffold a standalone project with the built CLI",
+          "kind": "scripted",
+          "duration_seconds": 0.05,
+          "success": true,
+          "detail": ""
+        },
+        {
+          "id": "validate-config",
+          "description": "Validate the generated application configuration",
+          "kind": "scripted",
+          "duration_seconds": 0.015,
+          "success": true,
+          "detail": ""
+        },
+        {
+          "id": "add-crud-resource",
+          "description": "Generate a CRUD resource and run the generated project tests",
+          "kind": "scripted",
+          "duration_seconds": 6.824,
+          "success": true,
+          "detail": ""
+        },
+        {
+          "id": "build-app",
+          "description": "Build the application binary",
+          "kind": "scripted",
+          "duration_seconds": 0.352,
+          "success": true,
+          "detail": ""
+        },
+        {
+          "id": "run-tests",
+          "description": "Run the workspace test suite",
+          "kind": "scripted",
+          "duration_seconds": 0.139,
+          "success": true,
+          "detail": ""
+        },
+        {
+          "id": "serve-and-request",
+          "description": "Start the app, wait for the first HTTP 200, then request the generated resource",
+          "kind": "scripted",
+          "duration_seconds": 0.115,
+          "success": true,
+          "detail": "first 200 after 0.111s; /accounts -> 200"
+        }
+      ],
+      "results": [
+        {
+          "operation": "dx/task/create-project",
+          "duration_ms": 49.775
+        },
+        {
+          "operation": "dx/task/validate-config",
+          "duration_ms": 14.823
+        },
+        {
+          "operation": "dx/task/add-crud-resource",
+          "duration_ms": 6823.575
+        },
+        {
+          "operation": "dx/task/build-app",
+          "duration_ms": 352.356
+        },
+        {
+          "operation": "dx/task/run-tests",
+          "duration_ms": 139.038
+        },
+        {
+          "operation": "dx/task/serve-and-request",
+          "duration_ms": 115.314
+        }
+      ],
+      "project": null
+    },
+    {
+      "schema": 1,
+      "kind": "axvora-dx-measurement",
+      "generated_at": "2026-12-22T23:45:31+00:00",
+      "mode": "deploy",
+      "run": 1,
+      "hardware": {
+        "machine": "arm64",
+        "system": "Darwin",
+        "release": "27.4.0",
+        "python_platform": "macOS-27.4-arm64-arm-64bit-Mach-O",
+        "cpu": "Apple M5 Max",
+        "logical_cpus": 18,
+        "memory_gib": 48.0
+      },
+      "tools": {
+        "rustc": "rustc 1.100.1 (20ddd0171 2026-11-25)",
+        "cargo": "cargo 1.100.1 (3acc79c0c 2026-11-05)",
+        "docker": "Docker version 29.10.2, build 57d3ebd",
+        "docker_compose": "Docker Compose version v5.6.1",
+        "python": "Python 3.15.3",
+        "git": "git version 2.98.0",
+        "axvora_cli": {
+          "path": "/Users/snow/dev/apps/axvora-rs/axvora/target/debug/axvora",
+          "sha256": "e5b4409ef70d0c6af93d8c03f1b2e647446ce22b4beacbac58e2b029abcc5314",
+          "bytes": 45555176
+        }
+      },
+      "targets_seconds": {
+        "time_to_first_app_seconds": 300,
+        "time_to_first_deployment_seconds": 900
+      },
+      "success": true,
+      "stages": {
+        "build_seconds": 3.035,
+        "up_to_healthy_seconds": 3.809,
+        "first_request_seconds": 3.811,
+        "total_seconds": 6.846
+      },
+      "first_response": {
+        "status": 200,
+        "body": "liveness: Healthy\n"
+      },
+      "ready_db_status": 200,
+      "compose_project": "axvora-dx-72811-1",
+      "results": [
+        {
+          "operation": "dx/deploy/build",
+          "duration_ms": 3034.921
+        },
+        {
+          "operation": "dx/deploy/up-to-healthy",
+          "duration_ms": 3808.715
+        },
+        {
+          "operation": "dx/deploy/first-request",
+          "duration_ms": 3810.79
+        },
+        {
+          "operation": "dx/deploy/ready-db",
+          "duration_ms": 3812.272
+        },
+        {
+          "operation": "dx/deploy/total",
+          "duration_ms": 6845.711
+        }
+      ],
+      "stack": "/Users/snow/dev/apps/axvora-rs/integration/examples/postgres-app"
+    },
+    {
+      "schema": 1,
+      "kind": "axvora-dx-measurement",
+      "generated_at": "2026-12-22T23:45:37+00:00",
+      "mode": "app",
+      "run": 2,
+      "hardware": {
+        "machine": "arm64",
+        "system": "Darwin",
+        "release": "27.4.0",
+        "python_platform": "macOS-27.4-arm64-arm-64bit-Mach-O",
+        "cpu": "Apple M5 Max",
+        "logical_cpus": 18,
+        "memory_gib": 48.0
+      },
+      "tools": {
+        "rustc": "rustc 1.100.1 (20ddd0171 2026-11-25)",
+        "cargo": "cargo 1.100.1 (3acc79c0c 2026-11-05)",
+        "docker": "Docker version 29.10.2, build 57d3ebd",
+        "docker_compose": "Docker Compose version v5.6.1",
+        "python": "Python 3.15.3",
+        "git": "git version 2.98.0",
+        "axvora_cli": {
+          "path": "/Users/snow/dev/apps/axvora-rs/axvora/target/debug/axvora",
+          "sha256": "e5b4409ef70d0c6af93d8c03f1b2e647446ce22b4beacbac58e2b029abcc5314",
+          "bytes": 45555176
+        }
+      },
+      "targets_seconds": {
+        "time_to_first_app_seconds": 300,
+        "time_to_first_deployment_seconds": 900
+      },
+      "success": true,
+      "stages": {
+        "scaffold_seconds": 0.046,
+        "build_seconds": 6.285,
+        "startup_seconds": 0.11,
+        "total_seconds": 6.441
+      },
+      "first_response": {
+        "status": 200,
+        "body": "dx-app-72811-2 is running"
+      },
+      "health_live_status": 200,
+      "results": [
+        {
+          "operation": "dx/app/scaffold",
+          "duration_ms": 45.512
+        },
+        {
+          "operation": "dx/app/build",
+          "duration_ms": 6285.071
+        },
+        {
+          "operation": "dx/app/startup",
+          "duration_ms": 110.12
+        },
+        {
+          "operation": "dx/app/total",
+          "duration_ms": 6440.702
+        }
+      ],
+      "project": null
+    },
+    {
+      "schema": 1,
+      "kind": "axvora-dx-measurement",
+      "generated_at": "2026-12-22T23:45:46+00:00",
+      "mode": "tasks",
+      "run": 2,
+      "hardware": {
+        "machine": "arm64",
+        "system": "Darwin",
+        "release": "27.4.0",
+        "python_platform": "macOS-27.4-arm64-arm-64bit-Mach-O",
+        "cpu": "Apple M5 Max",
+        "logical_cpus": 18,
+        "memory_gib": 48.0
+      },
+      "tools": {
+        "rustc": "rustc 1.100.1 (20ddd0171 2026-11-25)",
+        "cargo": "cargo 1.100.1 (3acc79c0c 2026-11-05)",
+        "docker": "Docker version 29.10.2, build 57d3ebd",
+        "docker_compose": "Docker Compose version v5.6.1",
+        "python": "Python 3.15.3",
+        "git": "git version 2.98.0",
+        "axvora_cli": {
+          "path": "/Users/snow/dev/apps/axvora-rs/axvora/target/debug/axvora",
+          "sha256": "e5b4409ef70d0c6af93d8c03f1b2e647446ce22b4beacbac58e2b029abcc5314",
+          "bytes": 45555176
+        }
+      },
+      "targets_seconds": {
+        "time_to_first_app_seconds": 300,
+        "time_to_first_deployment_seconds": 900
+      },
+      "success": true,
+      "label": "Scripted CLI tasks, not an LLM agent: every task is a deterministic command with a measured duration and a success flag.",
+      "tasks": [
+        {
+          "id": "create-project",
+          "description": "Scaffold a standalone project with the built CLI",
+          "kind": "scripted",
+          "duration_seconds": 0.043,
+          "success": true,
+          "detail": ""
+        },
+        {
+          "id": "validate-config",
+          "description": "Validate the generated application configuration",
+          "kind": "scripted",
+          "duration_seconds": 0.007,
+          "success": true,
+          "detail": ""
+        },
+        {
+          "id": "add-crud-resource",
+          "description": "Generate a CRUD resource and run the generated project tests",
+          "kind": "scripted",
+          "duration_seconds": 7.607,
+          "success": true,
+          "detail": ""
+        },
+        {
+          "id": "build-app",
+          "description": "Build the application binary",
+          "kind": "scripted",
+          "duration_seconds": 0.364,
+          "success": true,
+          "detail": ""
+        },
+        {
+          "id": "run-tests",
+          "description": "Run the workspace test suite",
+          "kind": "scripted",
+          "duration_seconds": 0.124,
+          "success": true,
+          "detail": ""
+        },
+        {
+          "id": "serve-and-request",
+          "description": "Start the app, wait for the first HTTP 200, then request the generated resource",
+          "kind": "scripted",
+          "duration_seconds": 0.111,
+          "success": true,
+          "detail": "first 200 after 0.107s; /accounts -> 200"
+        }
+      ],
+      "results": [
+        {
+          "operation": "dx/task/create-project",
+          "duration_ms": 43.27
+        },
+        {
+          "operation": "dx/task/validate-config",
+          "duration_ms": 7.165
+        },
+        {
+          "operation": "dx/task/add-crud-resource",
+          "duration_ms": 7607.115
+        },
+        {
+          "operation": "dx/task/build-app",
+          "duration_ms": 364.037
+        },
+        {
+          "operation": "dx/task/run-tests",
+          "duration_ms": 124.452
+        },
+        {
+          "operation": "dx/task/serve-and-request",
+          "duration_ms": 111.132
+        }
+      ],
+      "project": null
+    },
+    {
+      "schema": 1,
+      "kind": "axvora-dx-measurement",
+      "generated_at": "2026-12-22T23:45:51+00:00",
+      "mode": "deploy",
+      "run": 2,
+      "hardware": {
+        "machine": "arm64",
+        "system": "Darwin",
+        "release": "27.4.0",
+        "python_platform": "macOS-27.4-arm64-arm-64bit-Mach-O",
+        "cpu": "Apple M5 Max",
+        "logical_cpus": 18,
+        "memory_gib": 48.0
+      },
+      "tools": {
+        "rustc": "rustc 1.100.1 (20ddd0171 2026-11-25)",
+        "cargo": "cargo 1.100.1 (3acc79c0c 2026-11-05)",
+        "docker": "Docker version 29.10.2, build 57d3ebd",
+        "docker_compose": "Docker Compose version v5.6.1",
+        "python": "Python 3.15.3",
+        "git": "git version 2.98.0",
+        "axvora_cli": {
+          "path": "/Users/snow/dev/apps/axvora-rs/axvora/target/debug/axvora",
+          "sha256": "e5b4409ef70d0c6af93d8c03f1b2e647446ce22b4beacbac58e2b029abcc5314",
+          "bytes": 45555176
+        }
+      },
+      "targets_seconds": {
+        "time_to_first_app_seconds": 300,
+        "time_to_first_deployment_seconds": 900
+      },
+      "success": true,
+      "stages": {
+        "build_seconds": 0.837,
+        "up_to_healthy_seconds": 3.84,
+        "first_request_seconds": 3.843,
+        "total_seconds": 4.68
+      },
+      "first_response": {
+        "status": 200,
+        "body": "liveness: Healthy\n"
+      },
+      "ready_db_status": 200,
+      "compose_project": "axvora-dx-72811-2",
+      "results": [
+        {
+          "operation": "dx/deploy/build",
+          "duration_ms": 836.721
+        },
+        {
+          "operation": "dx/deploy/up-to-healthy",
+          "duration_ms": 3840.293
+        },
+        {
+          "operation": "dx/deploy/first-request",
+          "duration_ms": 3843.093
+        },
+        {
+          "operation": "dx/deploy/ready-db",
+          "duration_ms": 3846.539
+        },
+        {
+          "operation": "dx/deploy/total",
+          "duration_ms": 4679.815
+        }
+      ],
+      "stack": "/Users/snow/dev/apps/axvora-rs/integration/examples/postgres-app"
+    },
+    {
+      "schema": 1,
+      "kind": "axvora-dx-measurement",
+      "generated_at": "2026-12-22T23:45:58+00:00",
+      "mode": "app",
+      "run": 3,
+      "hardware": {
+        "machine": "arm64",
+        "system": "Darwin",
+        "release": "27.4.0",
+        "python_platform": "macOS-27.4-arm64-arm-64bit-Mach-O",
+        "cpu": "Apple M5 Max",
+        "logical_cpus": 18,
+        "memory_gib": 48.0
+      },
+      "tools": {
+        "rustc": "rustc 1.100.1 (20ddd0171 2026-11-25)",
+        "cargo": "cargo 1.100.1 (3acc79c0c 2026-11-05)",
+        "docker": "Docker version 29.10.2, build 57d3ebd",
+        "docker_compose": "Docker Compose version v5.6.1",
+        "python": "Python 3.15.3",
+        "git": "git version 2.98.0",
+        "axvora_cli": {
+          "path": "/Users/snow/dev/apps/axvora-rs/axvora/target/debug/axvora",
+          "sha256": "e5b4409ef70d0c6af93d8c03f1b2e647446ce22b4beacbac58e2b029abcc5314",
+          "bytes": 45555176
+        }
+      },
+      "targets_seconds": {
+        "time_to_first_app_seconds": 300,
+        "time_to_first_deployment_seconds": 900
+      },
+      "success": true,
+      "stages": {
+        "scaffold_seconds": 0.042,
+        "build_seconds": 6.741,
+        "startup_seconds": 0.111,
+        "total_seconds": 6.893
+      },
+      "first_response": {
+        "status": 200,
+        "body": "dx-app-72811-3 is running"
+      },
+      "health_live_status": 200,
+      "results": [
+        {
+          "operation": "dx/app/scaffold",
+          "duration_ms": 41.648
+        },
+        {
+          "operation": "dx/app/build",
+          "duration_ms": 6740.604
+        },
+        {
+          "operation": "dx/app/startup",
+          "duration_ms": 110.955
+        },
+        {
+          "operation": "dx/app/total",
+          "duration_ms": 6893.206
+        }
+      ],
+      "project": null
+    },
+    {
+      "schema": 1,
+      "kind": "axvora-dx-measurement",
+      "generated_at": "2026-12-22T23:46:06+00:00",
+      "mode": "tasks",
+      "run": 3,
+      "hardware": {
+        "machine": "arm64",
+        "system": "Darwin",
+        "release": "27.4.0",
+        "python_platform": "macOS-27.4-arm64-arm-64bit-Mach-O",
+        "cpu": "Apple M5 Max",
+        "logical_cpus": 18,
+        "memory_gib": 48.0
+      },
+      "tools": {
+        "rustc": "rustc 1.100.1 (20ddd0171 2026-11-25)",
+        "cargo": "cargo 1.100.1 (3acc79c0c 2026-11-05)",
+        "docker": "Docker version 29.10.2, build 57d3ebd",
+        "docker_compose": "Docker Compose version v5.6.1",
+        "python": "Python 3.15.3",
+        "git": "git version 2.98.0",
+        "axvora_cli": {
+          "path": "/Users/snow/dev/apps/axvora-rs/axvora/target/debug/axvora",
+          "sha256": "e5b4409ef70d0c6af93d8c03f1b2e647446ce22b4beacbac58e2b029abcc5314",
+          "bytes": 45555176
+        }
+      },
+      "targets_seconds": {
+        "time_to_first_app_seconds": 300,
+        "time_to_first_deployment_seconds": 900
+      },
+      "success": true,
+      "label": "Scripted CLI tasks, not an LLM agent: every task is a deterministic command with a measured duration and a success flag.",
+      "tasks": [
+        {
+          "id": "create-project",
+          "description": "Scaffold a standalone project with the built CLI",
+          "kind": "scripted",
+          "duration_seconds": 0.04,
+          "success": true,
+          "detail": ""
+        },
+        {
+          "id": "validate-config",
+          "description": "Validate the generated application configuration",
+          "kind": "scripted",
+          "duration_seconds": 0.007,
+          "success": true,
+          "detail": ""
+        },
+        {
+          "id": "add-crud-resource",
+          "description": "Generate a CRUD resource and run the generated project tests",
+          "kind": "scripted",
+          "duration_seconds": 7.035,
+          "success": true,
+          "detail": ""
+        },
+        {
+          "id": "build-app",
+          "description": "Build the application binary",
+          "kind": "scripted",
+          "duration_seconds": 0.359,
+          "success": true,
+          "detail": ""
+        },
+        {
+          "id": "run-tests",
+          "description": "Run the workspace test suite",
+          "kind": "scripted",
+          "duration_seconds": 0.139,
+          "success": true,
+          "detail": ""
+        },
+        {
+          "id": "serve-and-request",
+          "description": "Start the app, wait for the first HTTP 200, then request the generated resource",
+          "kind": "scripted",
+          "duration_seconds": 0.115,
+          "success": true,
+          "detail": "first 200 after 0.111s; /accounts -> 200"
+        }
+      ],
+      "results": [
+        {
+          "operation": "dx/task/create-project",
+          "duration_ms": 40.497
+        },
+        {
+          "operation": "dx/task/validate-config",
+          "duration_ms": 7.454
+        },
+        {
+          "operation": "dx/task/add-crud-resource",
+          "duration_ms": 7035.153
+        },
+        {
+          "operation": "dx/task/build-app",
+          "duration_ms": 358.887
+        },
+        {
+          "operation": "dx/task/run-tests",
+          "duration_ms": 138.622
+        },
+        {
+          "operation": "dx/task/serve-and-request",
+          "duration_ms": 115.215
+        }
+      ],
+      "project": null
+    },
+    {
+      "schema": 1,
+      "kind": "axvora-dx-measurement",
+      "generated_at": "2026-12-22T23:46:11+00:00",
+      "mode": "deploy",
+      "run": 3,
+      "hardware": {
+        "machine": "arm64",
+        "system": "Darwin",
+        "release": "27.4.0",
+        "python_platform": "macOS-27.4-arm64-arm-64bit-Mach-O",
+        "cpu": "Apple M5 Max",
+        "logical_cpus": 18,
+        "memory_gib": 48.0
+      },
+      "tools": {
+        "rustc": "rustc 1.100.1 (20ddd0171 2026-11-25)",
+        "cargo": "cargo 1.100.1 (3acc79c0c 2026-11-05)",
+        "docker": "Docker version 29.10.2, build 57d3ebd",
+        "docker_compose": "Docker Compose version v5.6.1",
+        "python": "Python 3.15.3",
+        "git": "git version 2.98.0",
+        "axvora_cli": {
+          "path": "/Users/snow/dev/apps/axvora-rs/axvora/target/debug/axvora",
+          "sha256": "e5b4409ef70d0c6af93d8c03f1b2e647446ce22b4beacbac58e2b029abcc5314",
+          "bytes": 45555176
+        }
+      },
+      "targets_seconds": {
+        "time_to_first_app_seconds": 300,
+        "time_to_first_deployment_seconds": 900
+      },
+      "success": true,
+      "stages": {
+        "build_seconds": 0.846,
+        "up_to_healthy_seconds": 3.436,
+        "first_request_seconds": 3.437,
+        "total_seconds": 4.283
+      },
+      "first_response": {
+        "status": 200,
+        "body": "liveness: Healthy\n"
+      },
+      "ready_db_status": 200,
+      "compose_project": "axvora-dx-72811-3",
+      "results": [
+        {
+          "operation": "dx/deploy/build",
+          "duration_ms": 845.872
+        },
+        {
+          "operation": "dx/deploy/up-to-healthy",
+          "duration_ms": 3435.663
+        },
+        {
+          "operation": "dx/deploy/first-request",
+          "duration_ms": 3437.45
+        },
+        {
+          "operation": "dx/deploy/ready-db",
+          "duration_ms": 3438.719
+        },
+        {
+          "operation": "dx/deploy/total",
+          "duration_ms": 4283.322
+        }
+      ],
+      "stack": "/Users/snow/dev/apps/axvora-rs/integration/examples/postgres-app"
+    },
+    {
+      "schema": 1,
+      "kind": "axvora-dx-measurement",
+      "generated_at": "2026-12-22T23:46:17+00:00",
+      "mode": "app",
+      "run": 4,
+      "hardware": {
+        "machine": "arm64",
+        "system": "Darwin",
+        "release": "27.4.0",
+        "python_platform": "macOS-27.4-arm64-arm-64bit-Mach-O",
+        "cpu": "Apple M5 Max",
+        "logical_cpus": 18,
+        "memory_gib": 48.0
+      },
+      "tools": {
+        "rustc": "rustc 1.100.1 (20ddd0171 2026-11-25)",
+        "cargo": "cargo 1.100.1 (3acc79c0c 2026-11-05)",
+        "docker": "Docker version 29.10.2, build 57d3ebd",
+        "docker_compose": "Docker Compose version v5.6.1",
+        "python": "Python 3.15.3",
+        "git": "git version 2.98.0",
+        "axvora_cli": {
+          "path": "/Users/snow/dev/apps/axvora-rs/axvora/target/debug/axvora",
+          "sha256": "e5b4409ef70d0c6af93d8c03f1b2e647446ce22b4beacbac58e2b029abcc5314",
+          "bytes": 45555176
+        }
+      },
+      "targets_seconds": {
+        "time_to_first_app_seconds": 300,
+        "time_to_first_deployment_seconds": 900
+      },
+      "success": true,
+      "stages": {
+        "scaffold_seconds": 0.046,
+        "build_seconds": 6.058,
+        "startup_seconds": 0.105,
+        "total_seconds": 6.209
+      },
+      "first_response": {
+        "status": 200,
+        "body": "dx-app-72811-4 is running"
+      },
+      "health_live_status": 200,
+      "results": [
+        {
+          "operation": "dx/app/scaffold",
+          "duration_ms": 46.423
+        },
+        {
+          "operation": "dx/app/build",
+          "duration_ms": 6058.034
+        },
+        {
+          "operation": "dx/app/startup",
+          "duration_ms": 104.794
+        },
+        {
+          "operation": "dx/app/total",
+          "duration_ms": 6209.252
+        }
+      ],
+      "project": null
+    },
+    {
+      "schema": 1,
+      "kind": "axvora-dx-measurement",
+      "generated_at": "2026-12-22T23:46:24+00:00",
+      "mode": "tasks",
+      "run": 4,
+      "hardware": {
+        "machine": "arm64",
+        "system": "Darwin",
+        "release": "27.4.0",
+        "python_platform": "macOS-27.4-arm64-arm-64bit-Mach-O",
+        "cpu": "Apple M5 Max",
+        "logical_cpus": 18,
+        "memory_gib": 48.0
+      },
+      "tools": {
+        "rustc": "rustc 1.100.1 (20ddd0171 2026-11-25)",
+        "cargo": "cargo 1.100.1 (3acc79c0c 2026-11-05)",
+        "docker": "Docker version 29.10.2, build 57d3ebd",
+        "docker_compose": "Docker Compose version v5.6.1",
+        "python": "Python 3.15.3",
+        "git": "git version 2.98.0",
+        "axvora_cli": {
+          "path": "/Users/snow/dev/apps/axvora-rs/axvora/target/debug/axvora",
+          "sha256": "e5b4409ef70d0c6af93d8c03f1b2e647446ce22b4beacbac58e2b029abcc5314",
+          "bytes": 45555176
+        }
+      },
+      "targets_seconds": {
+        "time_to_first_app_seconds": 300,
+        "time_to_first_deployment_seconds": 900
+      },
+      "success": true,
+      "label": "Scripted CLI tasks, not an LLM agent: every task is a deterministic command with a measured duration and a success flag.",
+      "tasks": [
+        {
+          "id": "create-project",
+          "description": "Scaffold a standalone project with the built CLI",
+          "kind": "scripted",
+          "duration_seconds": 0.038,
+          "success": true,
+          "detail": ""
+        },
+        {
+          "id": "validate-config",
+          "description": "Validate the generated application configuration",
+          "kind": "scripted",
+          "duration_seconds": 0.007,
+          "success": true,
+          "detail": ""
+        },
+        {
+          "id": "add-crud-resource",
+          "description": "Generate a CRUD resource and run the generated project tests",
+          "kind": "scripted",
+          "duration_seconds": 6.654,
+          "success": true,
+          "detail": ""
+        },
+        {
+          "id": "build-app",
+          "description": "Build the application binary",
+          "kind": "scripted",
+          "duration_seconds": 0.352,
+          "success": true,
+          "detail": ""
+        },
+        {
+          "id": "run-tests",
+          "description": "Run the workspace test suite",
+          "kind": "scripted",
+          "duration_seconds": 0.139,
+          "success": true,
+          "detail": ""
+        },
+        {
+          "id": "serve-and-request",
+          "description": "Start the app, wait for the first HTTP 200, then request the generated resource",
+          "kind": "scripted",
+          "duration_seconds": 0.109,
+          "success": true,
+          "detail": "first 200 after 0.106s; /accounts -> 200"
+        }
+      ],
+      "results": [
+        {
+          "operation": "dx/task/create-project",
+          "duration_ms": 37.994
+        },
+        {
+          "operation": "dx/task/validate-config",
+          "duration_ms": 7.154
+        },
+        {
+          "operation": "dx/task/add-crud-resource",
+          "duration_ms": 6653.918
+        },
+        {
+          "operation": "dx/task/build-app",
+          "duration_ms": 352.429
+        },
+        {
+          "operation": "dx/task/run-tests",
+          "duration_ms": 139.477
+        },
+        {
+          "operation": "dx/task/serve-and-request",
+          "duration_ms": 109.279
+        }
+      ],
+      "project": null
+    },
+    {
+      "schema": 1,
+      "kind": "axvora-dx-measurement",
+      "generated_at": "2026-12-22T23:46:30+00:00",
+      "mode": "deploy",
+      "run": 4,
+      "hardware": {
+        "machine": "arm64",
+        "system": "Darwin",
+        "release": "27.4.0",
+        "python_platform": "macOS-27.4-arm64-arm-64bit-Mach-O",
+        "cpu": "Apple M5 Max",
+        "logical_cpus": 18,
+        "memory_gib": 48.0
+      },
+      "tools": {
+        "rustc": "rustc 1.100.1 (20ddd0171 2026-11-25)",
+        "cargo": "cargo 1.100.1 (3acc79c0c 2026-11-05)",
+        "docker": "Docker version 29.10.2, build 57d3ebd",
+        "docker_compose": "Docker Compose version v5.6.1",
+        "python": "Python 3.15.3",
+        "git": "git version 2.98.0",
+        "axvora_cli": {
+          "path": "/Users/snow/dev/apps/axvora-rs/axvora/target/debug/axvora",
+          "sha256": "e5b4409ef70d0c6af93d8c03f1b2e647446ce22b4beacbac58e2b029abcc5314",
+          "bytes": 45555176
+        }
+      },
+      "targets_seconds": {
+        "time_to_first_app_seconds": 300,
+        "time_to_first_deployment_seconds": 900
+      },
+      "success": true,
+      "stages": {
+        "build_seconds": 0.897,
+        "up_to_healthy_seconds": 3.885,
+        "first_request_seconds": 3.887,
+        "total_seconds": 4.784
+      },
+      "first_response": {
+        "status": 200,
+        "body": "liveness: Healthy\n"
+      },
+      "ready_db_status": 200,
+      "compose_project": "axvora-dx-72811-4",
+      "results": [
+        {
+          "operation": "dx/deploy/build",
+          "duration_ms": 897.469
+        },
+        {
+          "operation": "dx/deploy/up-to-healthy",
+          "duration_ms": 3885.039
+        },
+        {
+          "operation": "dx/deploy/first-request",
+          "duration_ms": 3886.772
+        },
+        {
+          "operation": "dx/deploy/ready-db",
+          "duration_ms": 3888.057
+        },
+        {
+          "operation": "dx/deploy/total",
+          "duration_ms": 4784.241
+        }
+      ],
+      "stack": "/Users/snow/dev/apps/axvora-rs/integration/examples/postgres-app"
+    },
+    {
+      "schema": 1,
+      "kind": "axvora-dx-measurement",
+      "generated_at": "2026-12-22T23:46:36+00:00",
+      "mode": "app",
+      "run": 5,
+      "hardware": {
+        "machine": "arm64",
+        "system": "Darwin",
+        "release": "27.4.0",
+        "python_platform": "macOS-27.4-arm64-arm-64bit-Mach-O",
+        "cpu": "Apple M5 Max",
+        "logical_cpus": 18,
+        "memory_gib": 48.0
+      },
+      "tools": {
+        "rustc": "rustc 1.100.1 (20ddd0171 2026-11-25)",
+        "cargo": "cargo 1.100.1 (3acc79c0c 2026-11-05)",
+        "docker": "Docker version 29.10.2, build 57d3ebd",
+        "docker_compose": "Docker Compose version v5.6.1",
+        "python": "Python 3.15.3",
+        "git": "git version 2.98.0",
+        "axvora_cli": {
+          "path": "/Users/snow/dev/apps/axvora-rs/axvora/target/debug/axvora",
+          "sha256": "e5b4409ef70d0c6af93d8c03f1b2e647446ce22b4beacbac58e2b029abcc5314",
+          "bytes": 45555176
+        }
+      },
+      "targets_seconds": {
+        "time_to_first_app_seconds": 300,
+        "time_to_first_deployment_seconds": 900
+      },
+      "success": true,
+      "stages": {
+        "scaffold_seconds": 0.043,
+        "build_seconds": 6.492,
+        "startup_seconds": 0.104,
+        "total_seconds": 6.639
+      },
+      "first_response": {
+        "status": 200,
+        "body": "dx-app-72811-5 is running"
+      },
+      "health_live_status": 200,
+      "results": [
+        {
+          "operation": "dx/app/scaffold",
+          "duration_ms": 43.327
+        },
+        {
+          "operation": "dx/app/build",
+          "duration_ms": 6492.161
+        },
+        {
+          "operation": "dx/app/startup",
+          "duration_ms": 103.938
+        },
+        {
+          "operation": "dx/app/total",
+          "duration_ms": 6639.425
+        }
+      ],
+      "project": null
+    },
+    {
+      "schema": 1,
+      "kind": "axvora-dx-measurement",
+      "generated_at": "2026-12-22T23:46:46+00:00",
+      "mode": "tasks",
+      "run": 5,
+      "hardware": {
+        "machine": "arm64",
+        "system": "Darwin",
+        "release": "27.4.0",
+        "python_platform": "macOS-27.4-arm64-arm-64bit-Mach-O",
+        "cpu": "Apple M5 Max",
+        "logical_cpus": 18,
+        "memory_gib": 48.0
+      },
+      "tools": {
+        "rustc": "rustc 1.100.1 (20ddd0171 2026-11-25)",
+        "cargo": "cargo 1.100.1 (3acc79c0c 2026-11-05)",
+        "docker": "Docker version 29.10.2, build 57d3ebd",
+        "docker_compose": "Docker Compose version v5.6.1",
+        "python": "Python 3.15.3",
+        "git": "git version 2.98.0",
+        "axvora_cli": {
+          "path": "/Users/snow/dev/apps/axvora-rs/axvora/target/debug/axvora",
+          "sha256": "e5b4409ef70d0c6af93d8c03f1b2e647446ce22b4beacbac58e2b029abcc5314",
+          "bytes": 45555176
+        }
+      },
+      "targets_seconds": {
+        "time_to_first_app_seconds": 300,
+        "time_to_first_deployment_seconds": 900
+      },
+      "success": true,
+      "label": "Scripted CLI tasks, not an LLM agent: every task is a deterministic command with a measured duration and a success flag.",
+      "tasks": [
+        {
+          "id": "create-project",
+          "description": "Scaffold a standalone project with the built CLI",
+          "kind": "scripted",
+          "duration_seconds": 0.046,
+          "success": true,
+          "detail": ""
+        },
+        {
+          "id": "validate-config",
+          "description": "Validate the generated application configuration",
+          "kind": "scripted",
+          "duration_seconds": 0.007,
+          "success": true,
+          "detail": ""
+        },
+        {
+          "id": "add-crud-resource",
+          "description": "Generate a CRUD resource and run the generated project tests",
+          "kind": "scripted",
+          "duration_seconds": 8.164,
+          "success": true,
+          "detail": ""
+        },
+        {
+          "id": "build-app",
+          "description": "Build the application binary",
+          "kind": "scripted",
+          "duration_seconds": 0.383,
+          "success": true,
+          "detail": ""
+        },
+        {
+          "id": "run-tests",
+          "description": "Run the workspace test suite",
+          "kind": "scripted",
+          "duration_seconds": 0.14,
+          "success": true,
+          "detail": ""
+        },
+        {
+          "id": "serve-and-request",
+          "description": "Start the app, wait for the first HTTP 200, then request the generated resource",
+          "kind": "scripted",
+          "duration_seconds": 0.112,
+          "success": true,
+          "detail": "first 200 after 0.108s; /accounts -> 200"
+        }
+      ],
+      "results": [
+        {
+          "operation": "dx/task/create-project",
+          "duration_ms": 45.551
+        },
+        {
+          "operation": "dx/task/validate-config",
+          "duration_ms": 6.627
+        },
+        {
+          "operation": "dx/task/add-crud-resource",
+          "duration_ms": 8163.619
+        },
+        {
+          "operation": "dx/task/build-app",
+          "duration_ms": 382.532
+        },
+        {
+          "operation": "dx/task/run-tests",
+          "duration_ms": 140.115
+        },
+        {
+          "operation": "dx/task/serve-and-request",
+          "duration_ms": 111.506
+        }
+      ],
+      "project": null
+    },
+    {
+      "schema": 1,
+      "kind": "axvora-dx-measurement",
+      "generated_at": "2026-12-22T23:46:51+00:00",
+      "mode": "deploy",
+      "run": 5,
+      "hardware": {
+        "machine": "arm64",
+        "system": "Darwin",
+        "release": "27.4.0",
+        "python_platform": "macOS-27.4-arm64-arm-64bit-Mach-O",
+        "cpu": "Apple M5 Max",
+        "logical_cpus": 18,
+        "memory_gib": 48.0
+      },
+      "tools": {
+        "rustc": "rustc 1.100.1 (20ddd0171 2026-11-25)",
+        "cargo": "cargo 1.100.1 (3acc79c0c 2026-11-05)",
+        "docker": "Docker version 29.10.2, build 57d3ebd",
+        "docker_compose": "Docker Compose version v5.6.1",
+        "python": "Python 3.15.3",
+        "git": "git version 2.98.0",
+        "axvora_cli": {
+          "path": "/Users/snow/dev/apps/axvora-rs/axvora/target/debug/axvora",
+          "sha256": "e5b4409ef70d0c6af93d8c03f1b2e647446ce22b4beacbac58e2b029abcc5314",
+          "bytes": 45555176
+        }
+      },
+      "targets_seconds": {
+        "time_to_first_app_seconds": 300,
+        "time_to_first_deployment_seconds": 900
+      },
+      "success": true,
+      "stages": {
+        "build_seconds": 1.092,
+        "up_to_healthy_seconds": 4.134,
+        "first_request_seconds": 4.135,
+        "total_seconds": 5.227
+      },
+      "first_response": {
+        "status": 200,
+        "body": "liveness: Healthy\n"
+      },
+      "ready_db_status": 200,
+      "compose_project": "axvora-dx-72811-5",
+      "results": [
+        {
+          "operation": "dx/deploy/build",
+          "duration_ms": 1091.923
+        },
+        {
+          "operation": "dx/deploy/up-to-healthy",
+          "duration_ms": 4133.705
+        },
+        {
+          "operation": "dx/deploy/first-request",
+          "duration_ms": 4135.261
+        },
+        {
+          "operation": "dx/deploy/ready-db",
+          "duration_ms": 4136.376
+        },
+        {
+          "operation": "dx/deploy/total",
+          "duration_ms": 5227.185
+        }
+      ],
+      "stack": "/Users/snow/dev/apps/axvora-rs/integration/examples/postgres-app"
+    }
+  ],
+  "aggregates": {
+    "dx/app/build": {
+      "count": 5,
+      "min": 6058.034,
+      "median": 6492.161,
+      "max": 8448.462,
+      "values": [
+        8448.462,
+        6285.071,
+        6740.604,
+        6058.034,
+        6492.161
+      ]
+    },
+    "dx/app/scaffold": {
+      "count": 5,
+      "min": 37.398,
+      "median": 43.327,
+      "max": 46.423,
+      "values": [
+        37.398,
+        45.512,
+        41.648,
+        46.423,
+        43.327
+      ]
+    },
+    "dx/app/startup": {
+      "count": 5,
+      "min": 103.938,
+      "median": 110.12,
+      "max": 114.591,
+      "values": [
+        114.591,
+        110.12,
+        110.955,
+        104.794,
+        103.938
+      ]
+    },
+    "dx/app/total": {
+      "count": 5,
+      "min": 6209.252,
+      "median": 6639.425,
+      "max": 8600.451,
+      "values": [
+        8600.451,
+        6440.702,
+        6893.206,
+        6209.252,
+        6639.425
+      ]
+    },
+    "dx/deploy/build": {
+      "count": 5,
+      "min": 836.721,
+      "median": 897.469,
+      "max": 3034.921,
+      "values": [
+        3034.921,
+        836.721,
+        845.872,
+        897.469,
+        1091.923
+      ]
+    },
+    "dx/deploy/first-request": {
+      "count": 5,
+      "min": 3437.45,
+      "median": 3843.093,
+      "max": 4135.261,
+      "values": [
+        3810.79,
+        3843.093,
+        3437.45,
+        3886.772,
+        4135.261
+      ]
+    },
+    "dx/deploy/ready-db": {
+      "count": 5,
+      "min": 3438.719,
+      "median": 3846.539,
+      "max": 4136.376,
+      "values": [
+        3812.272,
+        3846.539,
+        3438.719,
+        3888.057,
+        4136.376
+      ]
+    },
+    "dx/deploy/total": {
+      "count": 5,
+      "min": 4283.322,
+      "median": 4784.241,
+      "max": 6845.711,
+      "values": [
+        6845.711,
+        4679.815,
+        4283.322,
+        4784.241,
+        5227.185
+      ]
+    },
+    "dx/deploy/up-to-healthy": {
+      "count": 5,
+      "min": 3435.663,
+      "median": 3840.293,
+      "max": 4133.705,
+      "values": [
+        3808.715,
+        3840.293,
+        3435.663,
+        3885.039,
+        4133.705
+      ]
+    },
+    "dx/task/add-crud-resource": {
+      "count": 5,
+      "min": 6653.918,
+      "median": 7035.153,
+      "max": 8163.619,
+      "values": [
+        6823.575,
+        7607.115,
+        7035.153,
+        6653.918,
+        8163.619
+      ]
+    },
+    "dx/task/build-app": {
+      "count": 5,
+      "min": 352.356,
+      "median": 358.887,
+      "max": 382.532,
+      "values": [
+        352.356,
+        364.037,
+        358.887,
+        352.429,
+        382.532
+      ]
+    },
+    "dx/task/create-project": {
+      "count": 5,
+      "min": 37.994,
+      "median": 43.27,
+      "max": 49.775,
+      "values": [
+        49.775,
+        43.27,
+        40.497,
+        37.994,
+        45.551
+      ]
+    },
+    "dx/task/run-tests": {
+      "count": 5,
+      "min": 124.452,
+      "median": 139.038,
+      "max": 140.115,
+      "values": [
+        139.038,
+        124.452,
+        138.622,
+        139.477,
+        140.115
+      ]
+    },
+    "dx/task/serve-and-request": {
+      "count": 5,
+      "min": 109.279,
+      "median": 111.506,
+      "max": 115.314,
+      "values": [
+        115.314,
+        111.132,
+        115.215,
+        109.279,
+        111.506
+      ]
+    },
+    "dx/task/validate-config": {
+      "count": 5,
+      "min": 6.627,
+      "median": 7.165,
+      "max": 14.823,
+      "values": [
+        14.823,
+        7.165,
+        7.454,
+        7.154,
+        6.627
+      ]
+    }
+  },
+  "targets": {
+    "time_to_first_app": {
+      "limit_seconds": 300,
+      "worst_measured_seconds": 8.6,
+      "pass": true
+    },
+    "time_to_first_deployment": {
+      "limit_seconds": 900,
+      "worst_measured_seconds": 6.846,
+      "pass": true
+    }
+  },
+  "results": [
+    {
+      "operation": "dx/app/build",
+      "duration_ms": 6492.161
+    },
+    {
+      "operation": "dx/app/scaffold",
+      "duration_ms": 43.327
+    },
+    {
+      "operation": "dx/app/startup",
+      "duration_ms": 110.12
+    },
+    {
+      "operation": "dx/app/total",
+      "duration_ms": 6639.425
+    },
+    {
+      "operation": "dx/deploy/build",
+      "duration_ms": 897.469
+    },
+    {
+      "operation": "dx/deploy/first-request",
+      "duration_ms": 3843.093
+    },
+    {
+      "operation": "dx/deploy/ready-db",
+      "duration_ms": 3846.539
+    },
+    {
+      "operation": "dx/deploy/total",
+      "duration_ms": 4784.241
+    },
+    {
+      "operation": "dx/deploy/up-to-healthy",
+      "duration_ms": 3840.293
+    },
+    {
+      "operation": "dx/task/add-crud-resource",
+      "duration_ms": 7035.153
+    },
+    {
+      "operation": "dx/task/build-app",
+      "duration_ms": 358.887
+    },
+    {
+      "operation": "dx/task/create-project",
+      "duration_ms": 43.27
+    },
+    {
+      "operation": "dx/task/run-tests",
+      "duration_ms": 139.038
+    },
+    {
+      "operation": "dx/task/serve-and-request",
+      "duration_ms": 111.506
+    },
+    {
+      "operation": "dx/task/validate-config",
+      "duration_ms": 7.165
+    }
+  ]
+}

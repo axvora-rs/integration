@@ -1,0 +1,537 @@
+{
+  "schema": 1,
+  "requirement": "V-PERF-05",
+  "description": "Performance regression budgets for the integration benchmark harness (cargo run -p axvora-benchmarks). Every baseline and tolerance is derived from recorded runs; no number here is invented. For each budgeted metric the baseline is the better observed value and the tolerance is the observed run-to-run spread (max/min - 1, rounded up to 3 decimals) over the runs cited in 'source' (6 post-warmup-fix smoke runs, 13 sustained runs), so the threshold equals the worse observed run. Metrics whose spread exceeds the 2x reproducibility ceiling, or whose values sit at timer granularity, are listed under 'excluded' with a reason instead of receiving a made-up budget.",
+  "hardware": {
+    "id": "apple-m5-max-macos-27.4",
+    "cpu": "Apple M5 Max",
+    "logical_cpus": 18,
+    "memory_gib": 48,
+    "os": "macOS 27.4 arm64",
+    "rustc": "1.100.1"
+  },
+  "workload": {
+    "harness": "cargo run -p axvora-benchmarks (integration workspace)",
+    "results_artifact": "docs/benchmarks/results.md (markdown tables written by the harness) or the equivalent JSON",
+    "method": "One process per snapshot; each smoke operation runs 10 discarded warmup iterations and then fixed iteration counts (100-500), latencies from std::time::Instant, percentiles over the raw samples. Sustained profile: 500 ms discarded warmup then a 3 s window at concurrency 8.",
+    "caveats": "Single-run smoke benchmark; the p99 at 100 samples is the worst sample. Compare only on the documented hardware class. The harness's Criterion suite has no recorded baseline values and therefore no budget."
+  },
+  "sources": [
+    "docs/benchmarks/runs/run-1.md",
+    "docs/benchmarks/runs/run-2.md",
+    "docs/benchmarks/runs/run-3.md",
+    "docs/benchmarks/runs/run-4.md",
+    "docs/benchmarks/runs/run-5.md",
+    "docs/benchmarks/runs/run-6.md",
+    "docs/benchmarks/runs/run-7.md",
+    "docs/benchmarks/runs/run-8.md",
+    "docs/benchmarks/runs/run-9.md",
+    "docs/benchmarks/runs/run-10.md",
+    "docs/benchmarks/runs/run-11.md",
+    "docs/benchmarks/runs/run-12.md",
+    "docs/benchmarks/runs/run-13.md",
+    "BENCHMARK_RESULTS.md",
+    "PERFORMANCE_BASELINE.md"
+  ],
+  "excluded": [
+    {
+      "operation": "Resilience Token-Bucket Rate Limiter",
+      "metrics": [
+        "p50_us",
+        "p95_us",
+        "p99_us",
+        "throughput_ops_per_sec"
+      ],
+      "reason": "The whole operation completes in ~0.2 ms and individual samples are 0.4-0.6 us, one or two timer ticks. The observed spread is clock granularity, not a workload change, so no reproducible budget can be derived.",
+      "source": "docs/benchmarks/runs/run-8.md to run-12.md"
+    },
+    {
+      "operation": "Durable Job Lifecycle (enqueue+claim+complete)",
+      "metrics": [
+        "p50_us",
+        "p95_us",
+        "p99_us",
+        "throughput_ops_per_sec"
+      ],
+      "reason": "Observed 5-run spread is 2.15x-2.52x (max/min) on the shared host, above the documented 2x reproducibility ceiling. A budget that wide cannot distinguish noise from a regression, so the metric is not budgeted.",
+      "source": "docs/benchmarks/runs/run-8.md to run-12.md"
+    },
+    {
+      "operation": "Transactional Outbox Enqueue",
+      "metrics": [
+        "p50_us",
+        "p95_us",
+        "p99_us",
+        "throughput_ops_per_sec"
+      ],
+      "reason": "Observed 5-run spread is 2.00x-2.38x (max/min), at or above the documented 2x reproducibility ceiling; not budgeted rather than pretending it is reproducible.",
+      "source": "docs/benchmarks/runs/run-8.md to run-12.md"
+    },
+    {
+      "operation": "all",
+      "metrics": [
+        "iterations",
+        "duration_ms"
+      ],
+      "reason": "Iteration counts are fixed in the harness (after a discarded warmup) and duration is derived from throughput; budgeting them would duplicate the throughput budget."
+    }
+  ],
+  "budgets": [
+    {
+      "operation": "HTTP GET /ping (loopback TCP)",
+      "metric": "p50_us",
+      "unit": "us",
+      "direction": "higher_is_worse",
+      "observed": [
+        274.4,
+        182.2,
+        202.3,
+        236.1,
+        172.0,
+        306.5
+      ],
+      "baseline": 172.0,
+      "tolerance": 0.782,
+      "source": [
+        "docs/benchmarks/runs/run-8.md",
+        "docs/benchmarks/runs/run-9.md",
+        "docs/benchmarks/runs/run-10.md",
+        "docs/benchmarks/runs/run-11.md",
+        "docs/benchmarks/runs/run-12.md",
+        "docs/benchmarks/runs/run-13.md"
+      ],
+      "hardware": "apple-m5-max-macos-27.4"
+    },
+    {
+      "operation": "HTTP GET /ping (loopback TCP)",
+      "metric": "p95_us",
+      "unit": "us",
+      "direction": "higher_is_worse",
+      "observed": [
+        404.7,
+        400.7,
+        302.7,
+        310.5,
+        300.0,
+        362.8
+      ],
+      "baseline": 300.0,
+      "tolerance": 0.349,
+      "source": [
+        "docs/benchmarks/runs/run-8.md",
+        "docs/benchmarks/runs/run-9.md",
+        "docs/benchmarks/runs/run-10.md",
+        "docs/benchmarks/runs/run-11.md",
+        "docs/benchmarks/runs/run-12.md",
+        "docs/benchmarks/runs/run-13.md"
+      ],
+      "hardware": "apple-m5-max-macos-27.4"
+    },
+    {
+      "operation": "HTTP GET /ping (loopback TCP)",
+      "metric": "p99_us",
+      "unit": "us",
+      "direction": "higher_is_worse",
+      "observed": [
+        512.2,
+        427.7,
+        617.0,
+        359.1,
+        310.7,
+        403.3
+      ],
+      "baseline": 310.7,
+      "tolerance": 0.986,
+      "source": [
+        "docs/benchmarks/runs/run-8.md",
+        "docs/benchmarks/runs/run-9.md",
+        "docs/benchmarks/runs/run-10.md",
+        "docs/benchmarks/runs/run-11.md",
+        "docs/benchmarks/runs/run-12.md",
+        "docs/benchmarks/runs/run-13.md"
+      ],
+      "hardware": "apple-m5-max-macos-27.4"
+    },
+    {
+      "operation": "HTTP GET /ping (loopback TCP)",
+      "metric": "throughput_ops_per_sec",
+      "unit": "ops/sec",
+      "direction": "lower_is_worse",
+      "observed": [
+        3506.6,
+        4460.6,
+        4577.9,
+        4461.5,
+        5152.6,
+        3294.8
+      ],
+      "baseline": 5152.6,
+      "tolerance": 0.564,
+      "source": [
+        "docs/benchmarks/runs/run-8.md",
+        "docs/benchmarks/runs/run-9.md",
+        "docs/benchmarks/runs/run-10.md",
+        "docs/benchmarks/runs/run-11.md",
+        "docs/benchmarks/runs/run-12.md",
+        "docs/benchmarks/runs/run-13.md"
+      ],
+      "hardware": "apple-m5-max-macos-27.4"
+    },
+    {
+      "operation": "SQLite IN-MEMORY INSERT",
+      "metric": "p50_us",
+      "unit": "us",
+      "direction": "higher_is_worse",
+      "observed": [
+        52.1,
+        32.6,
+        31.8,
+        33.3,
+        28.0,
+        27.5
+      ],
+      "baseline": 27.5,
+      "tolerance": 0.895,
+      "source": [
+        "docs/benchmarks/runs/run-8.md",
+        "docs/benchmarks/runs/run-9.md",
+        "docs/benchmarks/runs/run-10.md",
+        "docs/benchmarks/runs/run-11.md",
+        "docs/benchmarks/runs/run-12.md",
+        "docs/benchmarks/runs/run-13.md"
+      ],
+      "hardware": "apple-m5-max-macos-27.4"
+    },
+    {
+      "operation": "SQLite IN-MEMORY INSERT",
+      "metric": "p95_us",
+      "unit": "us",
+      "direction": "higher_is_worse",
+      "observed": [
+        76.2,
+        52.3,
+        61.5,
+        41.2,
+        43.1,
+        44.2
+      ],
+      "baseline": 41.2,
+      "tolerance": 0.85,
+      "source": [
+        "docs/benchmarks/runs/run-8.md",
+        "docs/benchmarks/runs/run-9.md",
+        "docs/benchmarks/runs/run-10.md",
+        "docs/benchmarks/runs/run-11.md",
+        "docs/benchmarks/runs/run-12.md",
+        "docs/benchmarks/runs/run-13.md"
+      ],
+      "hardware": "apple-m5-max-macos-27.4"
+    },
+    {
+      "operation": "SQLite IN-MEMORY INSERT",
+      "metric": "p99_us",
+      "unit": "us",
+      "direction": "higher_is_worse",
+      "observed": [
+        108.7,
+        75.0,
+        83.2,
+        74.0,
+        57.2,
+        74.8
+      ],
+      "baseline": 57.2,
+      "tolerance": 0.901,
+      "source": [
+        "docs/benchmarks/runs/run-8.md",
+        "docs/benchmarks/runs/run-9.md",
+        "docs/benchmarks/runs/run-10.md",
+        "docs/benchmarks/runs/run-11.md",
+        "docs/benchmarks/runs/run-12.md",
+        "docs/benchmarks/runs/run-13.md"
+      ],
+      "hardware": "apple-m5-max-macos-27.4"
+    },
+    {
+      "operation": "SQLite IN-MEMORY INSERT",
+      "metric": "throughput_ops_per_sec",
+      "unit": "ops/sec",
+      "direction": "lower_is_worse",
+      "observed": [
+        18579.8,
+        28070.8,
+        27419.5,
+        29337.5,
+        32901.1,
+        33098.2
+      ],
+      "baseline": 33098.2,
+      "tolerance": 0.782,
+      "source": [
+        "docs/benchmarks/runs/run-8.md",
+        "docs/benchmarks/runs/run-9.md",
+        "docs/benchmarks/runs/run-10.md",
+        "docs/benchmarks/runs/run-11.md",
+        "docs/benchmarks/runs/run-12.md",
+        "docs/benchmarks/runs/run-13.md"
+      ],
+      "hardware": "apple-m5-max-macos-27.4"
+    },
+    {
+      "operation": "Post-Quantum ML-DSA-44 (sign + verify)",
+      "metric": "p50_us",
+      "unit": "us",
+      "direction": "higher_is_worse",
+      "observed": [
+        7355.0,
+        7075.4,
+        6941.8,
+        6796.2,
+        6920.1,
+        6951.2
+      ],
+      "baseline": 6796.2,
+      "tolerance": 0.083,
+      "source": [
+        "docs/benchmarks/runs/run-8.md",
+        "docs/benchmarks/runs/run-9.md",
+        "docs/benchmarks/runs/run-10.md",
+        "docs/benchmarks/runs/run-11.md",
+        "docs/benchmarks/runs/run-12.md",
+        "docs/benchmarks/runs/run-13.md"
+      ],
+      "hardware": "apple-m5-max-macos-27.4"
+    },
+    {
+      "operation": "Post-Quantum ML-DSA-44 (sign + verify)",
+      "metric": "p95_us",
+      "unit": "us",
+      "direction": "higher_is_worse",
+      "observed": [
+        27005.4,
+        21877.2,
+        25003.2,
+        23340.1,
+        16859.4,
+        21743.2
+      ],
+      "baseline": 16859.4,
+      "tolerance": 0.602,
+      "source": [
+        "docs/benchmarks/runs/run-8.md",
+        "docs/benchmarks/runs/run-9.md",
+        "docs/benchmarks/runs/run-10.md",
+        "docs/benchmarks/runs/run-11.md",
+        "docs/benchmarks/runs/run-12.md",
+        "docs/benchmarks/runs/run-13.md"
+      ],
+      "hardware": "apple-m5-max-macos-27.4"
+    },
+    {
+      "operation": "Post-Quantum ML-DSA-44 (sign + verify)",
+      "metric": "p99_us",
+      "unit": "us",
+      "direction": "higher_is_worse",
+      "observed": [
+        36506.8,
+        29367.6,
+        47245.6,
+        36451.3,
+        38653.5,
+        30553.2
+      ],
+      "baseline": 29367.6,
+      "tolerance": 0.609,
+      "source": [
+        "docs/benchmarks/runs/run-8.md",
+        "docs/benchmarks/runs/run-9.md",
+        "docs/benchmarks/runs/run-10.md",
+        "docs/benchmarks/runs/run-11.md",
+        "docs/benchmarks/runs/run-12.md",
+        "docs/benchmarks/runs/run-13.md"
+      ],
+      "hardware": "apple-m5-max-macos-27.4"
+    },
+    {
+      "operation": "Post-Quantum ML-DSA-44 (sign + verify)",
+      "metric": "throughput_ops_per_sec",
+      "unit": "ops/sec",
+      "direction": "lower_is_worse",
+      "observed": [
+        100.9,
+        108.2,
+        109.4,
+        115.3,
+        122.3,
+        115.9
+      ],
+      "baseline": 122.3,
+      "tolerance": 0.213,
+      "source": [
+        "docs/benchmarks/runs/run-8.md",
+        "docs/benchmarks/runs/run-9.md",
+        "docs/benchmarks/runs/run-10.md",
+        "docs/benchmarks/runs/run-11.md",
+        "docs/benchmarks/runs/run-12.md",
+        "docs/benchmarks/runs/run-13.md"
+      ],
+      "hardware": "apple-m5-max-macos-27.4"
+    },
+    {
+      "operation": "HTTP GET /ping (sustained, concurrency 8)",
+      "metric": "p50_us",
+      "unit": "us",
+      "direction": "higher_is_worse",
+      "observed": [
+        461.8,
+        480.7,
+        493.2,
+        539.5,
+        552.1,
+        475.0,
+        505.9,
+        530.7,
+        487.2,
+        415.1,
+        432.0,
+        478.9,
+        451.6
+      ],
+      "baseline": 415.1,
+      "tolerance": 0.331,
+      "source": [
+        "docs/benchmarks/runs/run-1.md",
+        "docs/benchmarks/runs/run-2.md",
+        "docs/benchmarks/runs/run-3.md",
+        "docs/benchmarks/runs/run-4.md",
+        "docs/benchmarks/runs/run-5.md",
+        "docs/benchmarks/runs/run-6.md",
+        "docs/benchmarks/runs/run-7.md",
+        "docs/benchmarks/runs/run-8.md",
+        "docs/benchmarks/runs/run-9.md",
+        "docs/benchmarks/runs/run-10.md",
+        "docs/benchmarks/runs/run-11.md",
+        "docs/benchmarks/runs/run-12.md",
+        "docs/benchmarks/runs/run-13.md"
+      ],
+      "hardware": "apple-m5-max-macos-27.4"
+    },
+    {
+      "operation": "HTTP GET /ping (sustained, concurrency 8)",
+      "metric": "p95_us",
+      "unit": "us",
+      "direction": "higher_is_worse",
+      "observed": [
+        716.0,
+        836.6,
+        926.8,
+        1056.3,
+        1227.1,
+        810.4,
+        834.2,
+        1172.4,
+        1020.5,
+        705.5,
+        707.2,
+        868.5,
+        765.3
+      ],
+      "baseline": 705.5,
+      "tolerance": 0.74,
+      "source": [
+        "docs/benchmarks/runs/run-1.md",
+        "docs/benchmarks/runs/run-2.md",
+        "docs/benchmarks/runs/run-3.md",
+        "docs/benchmarks/runs/run-4.md",
+        "docs/benchmarks/runs/run-5.md",
+        "docs/benchmarks/runs/run-6.md",
+        "docs/benchmarks/runs/run-7.md",
+        "docs/benchmarks/runs/run-8.md",
+        "docs/benchmarks/runs/run-9.md",
+        "docs/benchmarks/runs/run-10.md",
+        "docs/benchmarks/runs/run-11.md",
+        "docs/benchmarks/runs/run-12.md",
+        "docs/benchmarks/runs/run-13.md"
+      ],
+      "hardware": "apple-m5-max-macos-27.4"
+    },
+    {
+      "operation": "HTTP GET /ping (sustained, concurrency 8)",
+      "metric": "p99_us",
+      "unit": "us",
+      "direction": "higher_is_worse",
+      "observed": [
+        1160.1,
+        1348.2,
+        1227.3,
+        1440.0,
+        1734.5,
+        1202.4,
+        1227.9,
+        1801.2,
+        1582.1,
+        1081.8,
+        1058.1,
+        1265.8,
+        1039.6
+      ],
+      "baseline": 1039.6,
+      "tolerance": 0.733,
+      "source": [
+        "docs/benchmarks/runs/run-1.md",
+        "docs/benchmarks/runs/run-2.md",
+        "docs/benchmarks/runs/run-3.md",
+        "docs/benchmarks/runs/run-4.md",
+        "docs/benchmarks/runs/run-5.md",
+        "docs/benchmarks/runs/run-6.md",
+        "docs/benchmarks/runs/run-7.md",
+        "docs/benchmarks/runs/run-8.md",
+        "docs/benchmarks/runs/run-9.md",
+        "docs/benchmarks/runs/run-10.md",
+        "docs/benchmarks/runs/run-11.md",
+        "docs/benchmarks/runs/run-12.md",
+        "docs/benchmarks/runs/run-13.md"
+      ],
+      "hardware": "apple-m5-max-macos-27.4"
+    },
+    {
+      "operation": "HTTP GET /ping (sustained, concurrency 8)",
+      "metric": "throughput_ops_per_sec",
+      "unit": "ops/sec",
+      "direction": "lower_is_worse",
+      "observed": [
+        15085.5,
+        14570.7,
+        14053.8,
+        12506.4,
+        11604.9,
+        14402.3,
+        13840.7,
+        11829.0,
+        13555.2,
+        16513.6,
+        16016.9,
+        14398.7,
+        15646.3
+      ],
+      "baseline": 16513.6,
+      "tolerance": 0.423,
+      "source": [
+        "docs/benchmarks/runs/run-1.md",
+        "docs/benchmarks/runs/run-2.md",
+        "docs/benchmarks/runs/run-3.md",
+        "docs/benchmarks/runs/run-4.md",
+        "docs/benchmarks/runs/run-5.md",
+        "docs/benchmarks/runs/run-6.md",
+        "docs/benchmarks/runs/run-7.md",
+        "docs/benchmarks/runs/run-8.md",
+        "docs/benchmarks/runs/run-9.md",
+        "docs/benchmarks/runs/run-10.md",
+        "docs/benchmarks/runs/run-11.md",
+        "docs/benchmarks/runs/run-12.md",
+        "docs/benchmarks/runs/run-13.md"
+      ],
+      "hardware": "apple-m5-max-macos-27.4"
+    }
+  ]
+}

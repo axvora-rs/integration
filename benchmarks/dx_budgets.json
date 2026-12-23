@@ -1,0 +1,301 @@
+{
+  "schema": 1,
+  "requirement": [
+    "V-DX-13",
+    "V-DX-14"
+  ],
+  "description": "DX regression budgets derived from recorded dx_measure.py runs. baseline is the best observed value and tolerance is the observed run-to-run spread rounded up, so the threshold is the worst observed run. A fresh run is a regression only when it is worse than anything already recorded on this hardware.",
+  "targets_seconds": {
+    "time_to_first_app_seconds": 300,
+    "time_to_first_deployment_seconds": 900
+  },
+  "hardware_id": "apple-m5-max-darwin-27.4.0",
+  "budgets": [
+    {
+      "operation": "dx/app/build",
+      "metric": "duration_ms",
+      "unit": "ms",
+      "direction": "higher_is_worse",
+      "observed": [
+        5665.939,
+        6064.832,
+        6692.275,
+        8448.462,
+        6285.071,
+        6740.604,
+        6058.034,
+        6492.161
+      ],
+      "baseline": 5665.939,
+      "tolerance": 0.492,
+      "hardware": "apple-m5-max-darwin-27.4.0"
+    },
+    {
+      "operation": "dx/app/scaffold",
+      "metric": "duration_ms",
+      "unit": "ms",
+      "direction": "higher_is_worse",
+      "observed": [
+        37.96,
+        35.962,
+        37.107,
+        37.398,
+        45.512,
+        41.648,
+        46.423,
+        43.327
+      ],
+      "baseline": 35.962,
+      "tolerance": 0.291,
+      "hardware": "apple-m5-max-darwin-27.4.0"
+    },
+    {
+      "operation": "dx/app/startup",
+      "metric": "duration_ms",
+      "unit": "ms",
+      "direction": "higher_is_worse",
+      "observed": [
+        115.75,
+        109.009,
+        110.266,
+        114.591,
+        110.12,
+        110.955,
+        104.794,
+        103.938
+      ],
+      "baseline": 103.938,
+      "tolerance": 0.114,
+      "hardware": "apple-m5-max-darwin-27.4.0"
+    },
+    {
+      "operation": "dx/app/total",
+      "metric": "duration_ms",
+      "unit": "ms",
+      "direction": "higher_is_worse",
+      "observed": [
+        5819.65,
+        6209.803,
+        6839.647,
+        8600.451,
+        6440.702,
+        6893.206,
+        6209.252,
+        6639.425
+      ],
+      "baseline": 5819.65,
+      "tolerance": 0.478,
+      "hardware": "apple-m5-max-darwin-27.4.0"
+    },
+    {
+      "operation": "dx/deploy/build",
+      "metric": "duration_ms",
+      "unit": "ms",
+      "direction": "higher_is_worse",
+      "observed": [
+        1279.963,
+        825.859,
+        806.271,
+        3034.921,
+        836.721,
+        845.872,
+        897.469,
+        1091.923
+      ],
+      "baseline": 806.271,
+      "tolerance": 2.765,
+      "hardware": "apple-m5-max-darwin-27.4.0"
+    },
+    {
+      "operation": "dx/deploy/first-request",
+      "metric": "duration_ms",
+      "unit": "ms",
+      "direction": "higher_is_worse",
+      "observed": [
+        3395.418,
+        3414.191,
+        3349.453,
+        3810.79,
+        3843.093,
+        3437.45,
+        3886.772,
+        4135.261
+      ],
+      "baseline": 3349.453,
+      "tolerance": 0.235,
+      "hardware": "apple-m5-max-darwin-27.4.0"
+    },
+    {
+      "operation": "dx/deploy/ready-db",
+      "metric": "duration_ms",
+      "unit": "ms",
+      "direction": "higher_is_worse",
+      "observed": [
+        3397.65,
+        3415.471,
+        3354.192,
+        3812.272,
+        3846.539,
+        3438.719,
+        3888.057,
+        4136.376
+      ],
+      "baseline": 3354.192,
+      "tolerance": 0.234,
+      "hardware": "apple-m5-max-darwin-27.4.0"
+    },
+    {
+      "operation": "dx/deploy/total",
+      "metric": "duration_ms",
+      "unit": "ms",
+      "direction": "higher_is_worse",
+      "observed": [
+        4675.381,
+        4240.05,
+        4155.724,
+        6845.711,
+        4679.815,
+        4283.322,
+        4784.241,
+        5227.185
+      ],
+      "baseline": 4155.724,
+      "tolerance": 0.648,
+      "hardware": "apple-m5-max-darwin-27.4.0"
+    },
+    {
+      "operation": "dx/deploy/up-to-healthy",
+      "metric": "duration_ms",
+      "unit": "ms",
+      "direction": "higher_is_worse",
+      "observed": [
+        3392.866,
+        3412.546,
+        3344.611,
+        3808.715,
+        3840.293,
+        3435.663,
+        3885.039,
+        4133.705
+      ],
+      "baseline": 3344.611,
+      "tolerance": 0.236,
+      "hardware": "apple-m5-max-darwin-27.4.0"
+    },
+    {
+      "operation": "dx/task/add-crud-resource",
+      "metric": "duration_ms",
+      "unit": "ms",
+      "direction": "higher_is_worse",
+      "observed": [
+        6020.039,
+        6347.364,
+        6024.194,
+        6823.575,
+        7607.115,
+        7035.153,
+        6653.918,
+        8163.619
+      ],
+      "baseline": 6020.039,
+      "tolerance": 0.357,
+      "hardware": "apple-m5-max-darwin-27.4.0"
+    },
+    {
+      "operation": "dx/task/build-app",
+      "metric": "duration_ms",
+      "unit": "ms",
+      "direction": "higher_is_worse",
+      "observed": [
+        336.983,
+        336.159,
+        333.962,
+        352.356,
+        364.037,
+        358.887,
+        352.429,
+        382.532
+      ],
+      "baseline": 333.962,
+      "tolerance": 0.146,
+      "hardware": "apple-m5-max-darwin-27.4.0"
+    },
+    {
+      "operation": "dx/task/create-project",
+      "metric": "duration_ms",
+      "unit": "ms",
+      "direction": "higher_is_worse",
+      "observed": [
+        46.499,
+        38.481,
+        44.652,
+        49.775,
+        43.27,
+        40.497,
+        37.994,
+        45.551
+      ],
+      "baseline": 37.994,
+      "tolerance": 0.311,
+      "hardware": "apple-m5-max-darwin-27.4.0"
+    },
+    {
+      "operation": "dx/task/run-tests",
+      "metric": "duration_ms",
+      "unit": "ms",
+      "direction": "higher_is_worse",
+      "observed": [
+        131.081,
+        134.798,
+        132.403,
+        139.038,
+        124.452,
+        138.622,
+        139.477,
+        140.115
+      ],
+      "baseline": 124.452,
+      "tolerance": 0.126,
+      "hardware": "apple-m5-max-darwin-27.4.0"
+    },
+    {
+      "operation": "dx/task/serve-and-request",
+      "metric": "duration_ms",
+      "unit": "ms",
+      "direction": "higher_is_worse",
+      "observed": [
+        116.478,
+        110.942,
+        114.139,
+        115.314,
+        111.132,
+        115.215,
+        109.279,
+        111.506
+      ],
+      "baseline": 109.279,
+      "tolerance": 0.066,
+      "hardware": "apple-m5-max-darwin-27.4.0"
+    },
+    {
+      "operation": "dx/task/validate-config",
+      "metric": "duration_ms",
+      "unit": "ms",
+      "direction": "higher_is_worse",
+      "observed": [
+        7.409,
+        7.067,
+        7.272,
+        14.823,
+        7.165,
+        7.454,
+        7.154,
+        6.627
+      ],
+      "baseline": 6.627,
+      "tolerance": 1.237,
+      "hardware": "apple-m5-max-darwin-27.4.0"
+    }
+  ],
+  "excluded": []
+}

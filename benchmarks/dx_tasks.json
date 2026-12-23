@@ -1,0 +1,51 @@
+{
+  "schema": 1,
+  "kind": "scripted-cli-tasks",
+  "note": "Scripted CLI tasks, not an LLM agent: every task is a deterministic command with a measured duration and a success flag.",
+  "tasks": [
+    {
+      "id": "create-project",
+      "description": "Scaffold a standalone project with the built CLI",
+      "cwd": "work",
+      "command": ["{axvora}", "new", "{project_name}", "--directory", "."],
+      "timeout_seconds": 120
+    },
+    {
+      "id": "validate-config",
+      "description": "Validate the generated application configuration",
+      "cwd": "project",
+      "command": ["{axvora}", "config", "check"],
+      "timeout_seconds": 120
+    },
+    {
+      "id": "add-crud-resource",
+      "description": "Generate a CRUD resource and run the generated project tests",
+      "cwd": "project",
+      "command": ["{axvora}", "resource", "scaffold", "accounts"],
+      "timeout_seconds": 300
+    },
+    {
+      "id": "build-app",
+      "description": "Build the application binary",
+      "cwd": "project",
+      "command": ["{axvora}", "build"],
+      "timeout_seconds": 300
+    },
+    {
+      "id": "run-tests",
+      "description": "Run the workspace test suite",
+      "cwd": "project",
+      "command": ["{axvora}", "test"],
+      "timeout_seconds": 300
+    },
+    {
+      "id": "serve-and-request",
+      "description": "Start the app, wait for the first HTTP 200, then request the generated resource",
+      "cwd": "project",
+      "type": "serve",
+      "path": "/",
+      "request_path": "/accounts",
+      "timeout_seconds": 120
+    }
+  ]
+}
