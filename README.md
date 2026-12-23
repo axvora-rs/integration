@@ -14,15 +14,17 @@
 ---
 
 This repository contains runnable examples and compatibility fixtures for
-composing AXVORA capabilities. The capability crates themselves are
-published on crates.io as `0.0.1` (e.g. `axvora = "0.0.1"`,
-`axvora-host = "0.0.1"`); there are no GitHub releases/tags yet — crates.io
-is the version record. Example manifests in this repository still resolve
-AXVORA dependencies through git pins (`branch = "master"`/`"main"`) pending
-the ordered rev-pin propagation in the engineering hardening backlog
-(P0-1); during local ecosystem development the coordinator's Cargo patches
-resolve those pins to the sibling checkouts. No machine-specific paths are
-stored in this repository. Requires Rust 1.94 or newer. Pre-1.0: APIs may change between minor releases.
+composing AXVORA capabilities. The authoritative crate line is `0.2.1` (e.g.
+`axvora = "0.2.1"`, `axvora-host = "0.2.1"`); always pin it explicitly, because
+a bare `cargo add` resolves the historical `0.2.0` artifacts, which are
+premature releases kept only for transparency (see
+[`docs/version-policy.md`](docs/version-policy.md)). Example manifests in this
+repository still resolve AXVORA dependencies through git pins
+(`branch = "master"`/`"main"`) pending the ordered rev-pin propagation in the
+engineering hardening backlog (P0-1); during local ecosystem development the
+coordinator's Cargo patches resolve those pins to the sibling checkouts. No
+machine-specific paths are stored in this repository. Requires Rust 1.94 or
+newer. Pre-1.0: APIs may change between minor releases.
 
 ## Packages
 
