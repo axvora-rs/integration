@@ -1,0 +1,160 @@
+{
+  "schema": 1,
+  "template_set_version": "1.0.1",
+  "templates": [
+    {
+      "id": "cli/project/manifest",
+      "version": "1.0.0",
+      "path": "cli/project/manifest.tpl",
+      "source": {
+        "file": "src/project.rs",
+        "anchor": "let manifest = format!("
+      },
+      "sha256": "d2490f0077875af57f6c2d74ca3d5f1fc14571226f518ad3641798e329106a92",
+      "bytes": 384
+    },
+    {
+      "id": "cli/project/config",
+      "version": "1.0.0",
+      "path": "cli/project/config.tpl",
+      "source": {
+        "file": "src/project.rs",
+        "anchor": "let mut config = format!("
+      },
+      "sha256": "98c904e3462c431e2f6bc5cfc20db21479ceb50c82eea184ee91ba99f545add4",
+      "bytes": 92
+    },
+    {
+      "id": "cli/project/library",
+      "version": "1.0.0",
+      "path": "cli/project/library.tpl",
+      "source": {
+        "file": "src/project.rs",
+        "anchor": "let mut library_source = format!("
+      },
+      "sha256": "cf0d1007bff7be5298c7c44bf5e8b333f21bcdb2b7c75a5b5c0f328f98d893cc",
+      "bytes": 1445
+    },
+    {
+      "id": "cli/project/binary",
+      "version": "1.0.0",
+      "path": "cli/project/binary.tpl",
+      "source": {
+        "file": "src/project.rs",
+        "anchor": "let binary_source = format!("
+      },
+      "sha256": "5b613993408855f4648dd47f4df45fafb4859aff3f73206abd40991f5c76edb6",
+      "bytes": 123
+    },
+    {
+      "id": "cli/project/readme",
+      "version": "1.0.0",
+      "path": "cli/project/readme.tpl",
+      "source": {
+        "file": "src/project.rs",
+        "anchor": "let readme = format!("
+      },
+      "sha256": "b6a93605d80607144ffa50073b07918cafa40c311ca1654756d52f5802f22b30",
+      "bytes": 116
+    },
+    {
+      "id": "cli/project/resources-mod",
+      "version": "1.0.0",
+      "path": "cli/project/resources-mod.tpl",
+      "source": {
+        "file": "src/project.rs",
+        "anchor": "&resources_dir.join(\"mod.rs\"),"
+      },
+      "sha256": "5afc9a7be2e4fbcbb933003fad922e7ee16ee0765b38e109b6cda355d12c2bf3",
+      "bytes": 164
+    },
+    {
+      "id": "cli/service/manifest",
+      "version": "1.0.0",
+      "path": "cli/service/manifest.tpl",
+      "source": {
+        "file": "src/service.rs",
+        "anchor": "let manifest ="
+      },
+      "sha256": "9bf4cde293d7e8a839d97fc41ecbc410dfb160fd2726c318175bff7338f51267",
+      "bytes": 67
+    },
+    {
+      "id": "cli/service/cargo",
+      "version": "1.0.0",
+      "path": "cli/service/cargo.tpl",
+      "source": {
+        "file": "src/service.rs",
+        "anchor": "let cargo_toml = format!("
+      },
+      "sha256": "398decba332a90f1b86ced4ad1f98f0229e1356f191b33658f5a5705a05b6186",
+      "bytes": 109
+    },
+    {
+      "id": "cli/service/lib",
+      "version": "1.0.0",
+      "path": "cli/service/lib.tpl",
+      "source": {
+        "file": "src/service.rs",
+        "anchor": "let lib_rs = format!("
+      },
+      "sha256": "3f98f3c0d7ab041d09212f7c15457897426eb2488f7fb82f29b7d287bdac30f7",
+      "bytes": 257
+    },
+    {
+      "id": "cli/resource/source",
+      "version": "1.0.0",
+      "path": "cli/resource/source.tpl",
+      "source": {
+        "file": "src/resource/templates.rs",
+        "anchor": "const RESOURCE_TEMPLATE: &str ="
+      },
+      "sha256": "009ab08b26147948185005d90a8dc1041493a4419f64ecfdf9185ce4174765f5",
+      "bytes": 5648
+    },
+    {
+      "id": "cli/resource/memory",
+      "version": "1.0.0",
+      "path": "cli/resource/memory.tpl",
+      "source": {
+        "file": "src/resource/templates.rs",
+        "anchor": "const MEMORY: &str ="
+      },
+      "sha256": "0e239cacb8b9fe3c3cabc9c3799bd018cc59202979b7d077c24785d03bcf2d88",
+      "bytes": 1340
+    },
+    {
+      "id": "cli/resource/sqlite-repository",
+      "version": "1.0.0",
+      "path": "cli/resource/sqlite-repository.tpl",
+      "source": {
+        "file": "src/resource/sqlite.rs",
+        "anchor": "pub(super) const REPOSITORY: &str ="
+      },
+      "sha256": "ae0bb20cc7dd48bed684c28cee724504ec52f448647a8fb1dc6f4516a23742c0",
+      "bytes": 1751
+    },
+    {
+      "id": "cli/resource/sqlite-start",
+      "version": "1.0.0",
+      "path": "cli/resource/sqlite-start.tpl",
+      "source": {
+        "file": "src/resource/sqlite.rs",
+        "anchor": "pub(super) const START: &str ="
+      },
+      "sha256": "6350caf64d639f547ad5d1b5bfa811bca124cc467e6f8bb5b66c3b15bcc56288",
+      "bytes": 551
+    },
+    {
+      "id": "cli/resource/sqlite-migration",
+      "version": "1.0.0",
+      "path": "cli/resource/sqlite-migration.tpl",
+      "source": {
+        "file": "src/resource/sqlite.rs",
+        "anchor": "pub(super) fn migration(name: &str) -> String {"
+      },
+      "sha256": "1157693c888cf96e8ae7f10b6c15f076fafe33f8f0aa24ded2afdad592db8e32",
+      "bytes": 120
+    }
+  ]
+}
