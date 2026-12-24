@@ -104,7 +104,7 @@ dependencies = [
 [[package]]
 name = "axvora"
 version = "0.2.2"
-source = "git+https://github.com/axvora-rs/axvora?rev=6eaba0f3d535f7e98ae867666b448052f2ce1591#6eaba0f3d535f7e98ae867666b448052f2ce1591"
+source = "git+https://github.com/axvora-rs/axvora?rev=cfa00005cb73a8f460644ee1d1ce76be0c309d7f#cfa00005cb73a8f460644ee1d1ce76be0c309d7f"
 dependencies = [
  "axum",
  "axvora-core",
@@ -125,7 +125,7 @@ dependencies = [
 [[package]]
 name = "axvora-db"
 version = "0.2.2"
-source = "git+https://github.com/axvora-rs/data?rev=236efe3bffe66ff6a1dbdad7ee936e85f20fc5dd#236efe3bffe66ff6a1dbdad7ee936e85f20fc5dd"
+source = "git+https://github.com/axvora-rs/data?rev=d6b178787609688133cc2622e85045fc4fc46873#d6b178787609688133cc2622e85045fc4fc46873"
 dependencies = [
  "async-trait",
  "serde",
@@ -137,7 +137,7 @@ dependencies = [
 [[package]]
 name = "axvora-host"
 version = "0.2.2"
-source = "git+https://github.com/axvora-rs/runtime?rev=de38931fa1f9b025fd9d8b7ccdc3e4ff23f8c8a5#de38931fa1f9b025fd9d8b7ccdc3e4ff23f8c8a5"
+source = "git+https://github.com/axvora-rs/runtime?rev=8cfd712da5e0d79f8cf8181f847f48981e66355b#8cfd712da5e0d79f8cf8181f847f48981e66355b"
 dependencies = [
  "axum",
  "axvora-core",
@@ -153,7 +153,7 @@ dependencies = [
 [[package]]
 name = "axvora-observability"
 version = "0.2.2"
-source = "git+https://github.com/axvora-rs/runtime?rev=de38931fa1f9b025fd9d8b7ccdc3e4ff23f8c8a5#de38931fa1f9b025fd9d8b7ccdc3e4ff23f8c8a5"
+source = "git+https://github.com/axvora-rs/runtime?rev=8cfd712da5e0d79f8cf8181f847f48981e66355b#8cfd712da5e0d79f8cf8181f847f48981e66355b"
 dependencies = [
  "axvora-tenancy",
  "thiserror",
