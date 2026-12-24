@@ -127,6 +127,7 @@ pub fn bearer(tenant: &str, roles: &[&str]) -> String {
 pub struct TestApp {
     pub router: Router,
     pub transport: Arc<MemoryTransport>,
+    pub feed: FeedService,
 }
 
 pub async fn test_app() -> TestApp {
@@ -174,16 +175,18 @@ pub async fn test_app_with(token_transport: Arc<dyn TokenTransport>) -> TestApp 
 
     let transport = Arc::new(MemoryTransport::new());
     let mailer = Mailer::new(Arc::clone(&transport) as Arc<dyn Transport>);
+    let feed = FeedService::new(Arc::new(ArticleRepository::new(pool)));
     let state = AppState::new(
         auth,
         authz::policy(),
-        FeedService::new(ArticleRepository::new(pool)),
+        feed.clone(),
         mailer,
         SharedTokenTransport::new(token_transport),
     );
     TestApp {
         router: build_router(state),
         transport,
+        feed,
     }
 }
 

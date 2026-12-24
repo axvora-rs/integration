@@ -18,6 +18,9 @@ mailgun = ["axvora/notifications", "axvora-notifications/mailgun"]
 # Real HTTP token-endpoint client for the OIDC callback. Off by default so the
 # reference app stays fully offline unless opted in.
 oidc-http = ["axvora/auth-oidc-http"]
+# Optional PostgreSQL backend + migrations. Default builds stay on SQLite.
+# Live OIDC+Postgres composition is behind `#[ignore]` tests, not this feature alone.
+postgres = ["axvora/postgres-migrations", "sqlx/postgres"]
 
 [dependencies]
 async-trait.workspace = true
@@ -33,6 +36,7 @@ aws-lc-rs = { version = "1.19", default-features = false, features = ["alloc", "
 base64ct = { version = "1.8.3", default-features = false, features = ["alloc"] }
 http-body-util = "0.1"
 jsonwebtoken = { version = "~10.3", default-features = false, features = ["aws_lc_rs", "use_pem"] }
+reqwest = { version = "0.12", default-features = false, features = ["json", "rustls-tls"] }
 tower = { version = "0.5", features = ["util"] }
 
 [lints]

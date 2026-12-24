@@ -5,6 +5,7 @@
 FROM rust:1.94-bookworm AS builder
 WORKDIR /app
 COPY . .
+# Consumer lockfile is generated without coordinator path patches (git+rev pins).
 RUN cargo build --release --locked --bin example-postgres-app
 
 FROM debian:bookworm-slim AS runtime

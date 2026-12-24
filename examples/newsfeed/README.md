@@ -16,13 +16,20 @@ patterns together:
   mail in memory; SMTP and Mailgun are compiled in only behind features.
 - **SQLite persistence** through the `axvora-db` `SqliteProvider`, with
   SQLx file migrations and parameterized, tenant-scoped, bounded queries.
+  Optional `--features postgres` switches the binary to PostgreSQL
+  (`PostgresProvider` + `DatabaseHandle` transactions) when
+  `AXVORA_DATABASE_URL` is a `postgres://` / `postgresql://` URL.
+- **Transactional publish/moderate**: status CAS runs inside a SQL
+  transaction (`ArticleStore::transition_tx`).
 
 ## Module layout
 
 | Module | Responsibility |
 |---|---|
 | `src/contracts.rs` | Domain and wire types (`Article`, `ArticleStatus`, DTOs) |
+| `src/store.rs` | Dialect-agnostic `ArticleStore` contract |
 | `src/master_data.rs` | Tenant-scoped SQLite repository |
+| `src/master_data_postgres.rs` | Tenant-scoped PostgreSQL repository (`postgres` feature) |
 | `src/feed.rs` | Use cases and lifecycle transitions |
 | `src/auth.rs` | OIDC verification and login initiation |
 | `src/authz.rs` | RBAC policy, actions, tenant checks |
@@ -42,9 +49,35 @@ real `OidcVerifier` against a static JWKS. Persistence is SQLite in memory and
 mail is captured by `MemoryTransport`.
 
 The suite covers: authenticated happy path, unauthenticated/invalid token
-rejection (including wrong issuer/audience), role denial, cross-tenant
-rejection, moderation, login URL generation, the OIDC callback (code exchange,
-nonce validation, single-use state), and the captured mail.
+rejection (including wrong issuer/audience and expired credentials), role
+denial, cross-tenant rejection, moderation, transactional publish + rollback
+proof, login URL generation, the OIDC callback (code exchange, nonce
+validation, single-use state), and the captured mail.
+
+## Live trust chain (Keycloak + PostgreSQL)
+
+Ignored by default. Demonstrates one coherent application path:
+
+Real OIDC → Authentication → Identity → Authorization → Tenant Scope →
+Business Use Case → Repository → Transaction → Real PostgreSQL.
+
+```sh
+./examples/newsfeed/scripts/run-live-trust-chain.sh
+```
+
+Or export disposable service env vars and run:
+
+```sh
+cargo test -p example-newsfeed --features postgres,oidc-http \
+  --test live_trust_chain -- --ignored --test-threads=1
+```
+
+A passing offline suite is not a substitute for this live composition evidence.
+
+When minting Keycloak tokens for this app, assign **one** newsfeed role per
+principal. The reference `reader` role carries explicit denies on
+`write`/`publish`/`moderate`; combining `reader` with `author` on the same
+token lets those denies veto author grants (deny-wins RBAC).
 
 ## Lint and format
 

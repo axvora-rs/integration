@@ -1,7 +1,10 @@
 //! Reference newsfeed binary.
 //!
 //! Configuration (no defaults for identity or credentials):
-//! - `AXVORA_DATABASE_URL` - SQLite URL, e.g. `sqlite://newsfeed.db?mode=rwc`
+//! - `AXVORA_DATABASE_URL` - SQLite URL (`sqlite://…`) or, with `--features postgres`,
+//!   a PostgreSQL URL (`postgres://…` / `postgresql://…`)
+//! - `AXVORA_DATABASE_TLS_MODE` - required semantics for non-loopback Postgres
+//!   (default `verify-identity`; use `disabled` only for throwaway loopback demos)
 //! - `AXVORA_OIDC_ISSUER`, `AXVORA_OIDC_AUDIENCE`
 //! - `AXVORA_OIDC_JWKS_JSON` or `AXVORA_OIDC_JWKS_FILE`
 //! - `AXVORA_OIDC_CLIENT_ID`, `AXVORA_OIDC_REDIRECT_URI`
@@ -15,14 +18,11 @@
 use std::{error::Error, path::Path, sync::Arc};
 
 use axvora::AxvoraBuilder;
-use axvora::database::{
-    DatabaseConfig, DatabaseId, ProviderRegistry,
-    sqlite::{SqliteDatabase, SqliteProvider},
-};
+use axvora::database::{DatabaseConfig, DatabaseId, ProviderRegistry};
 use axvora::notifications::Transport;
 use example_newsfeed::{
     AppService, AppState, Authenticator, FeedService, Mailer, OidcSettings, SharedTokenTransport,
-    authz, master_data::ArticleRepository,
+    authz,
 };
 
 type BoxError = Box<dyn Error + Send + Sync>;
@@ -87,14 +87,59 @@ fn token_transport() -> Result<SharedTokenTransport, BoxError> {
     )))
 }
 
-#[tokio::main]
-async fn main() -> Result<(), BoxError> {
+fn is_postgres_url(url: &str) -> bool {
+    let lower = url.to_ascii_lowercase();
+    lower.starts_with("postgres://") || lower.starts_with("postgresql://")
+}
+
+#[cfg(feature = "postgres")]
+async fn build_feed_postgres(url: &str) -> Result<FeedService, BoxError> {
+    use axvora::database::{
+        DatabaseHandle, DatabaseTlsMode,
+        postgres::{PostgresDatabase, PostgresProvider},
+    };
+    use example_newsfeed::master_data_postgres::PostgresArticleRepository;
+
+    let mut registry = ProviderRegistry::new();
+    registry.register(PostgresProvider)?;
+    let mut config = DatabaseConfig::new(DatabaseId::new("newsfeed")?, url.to_owned())?;
+    config.max_connections = 5;
+    config.tls_mode = match std::env::var("AXVORA_DATABASE_TLS_MODE")
+        .as_deref()
+        .unwrap_or("verify-identity")
+    {
+        "disabled" => DatabaseTlsMode::Disabled,
+        "prefer" => DatabaseTlsMode::Prefer,
+        "require" => DatabaseTlsMode::Require,
+        "verify-ca" => DatabaseTlsMode::VerifyCertificate,
+        _ => DatabaseTlsMode::DriverDefault,
+    };
+    let engine = registry.connect(&config).await?;
+    engine.health_check().await?;
+    let handle = DatabaseHandle::new(engine);
+    let pool = handle
+        .engine()
+        .native_handle()
+        .downcast_ref::<PostgresDatabase>()
+        .ok_or("postgres provider returned an unexpected engine type")?
+        .pool()
+        .clone();
+
+    let migrations = Path::new(env!("CARGO_MANIFEST_DIR")).join("migrations/postgres");
+    axvora::database::postgres::run_migrations(&pool, &migrations).await?;
+
+    Ok(FeedService::new(Arc::new(PostgresArticleRepository::new(
+        pool, handle,
+    ))))
+}
+
+async fn build_feed_sqlite(url: &str) -> Result<FeedService, BoxError> {
+    use axvora::database::sqlite::{SqliteDatabase, SqliteProvider};
+    use example_newsfeed::master_data::ArticleRepository;
+
     let mut registry = ProviderRegistry::new();
     registry.register(SqliteProvider)?;
-    let mut config = DatabaseConfig::new(
-        DatabaseId::new("newsfeed")?,
-        required_env("AXVORA_DATABASE_URL")?,
-    )?;
+    let mut config = DatabaseConfig::new(DatabaseId::new("newsfeed")?, url.to_owned())?;
     config.max_connections = 5;
     let engine = registry.connect(&config).await?;
     engine.health_check().await?;
@@ -108,11 +153,33 @@ async fn main() -> Result<(), BoxError> {
     let migrations = Path::new(env!("CARGO_MANIFEST_DIR")).join("migrations");
     axvora::database::sqlite::run_migrations(&pool, &migrations).await?;
 
+    Ok(FeedService::new(Arc::new(ArticleRepository::new(pool))))
+}
+
+#[tokio::main]
+async fn main() -> Result<(), BoxError> {
+    let database_url = required_env("AXVORA_DATABASE_URL")?;
+    let feed = if is_postgres_url(&database_url) {
+        #[cfg(feature = "postgres")]
+        {
+            build_feed_postgres(&database_url).await?
+        }
+        #[cfg(not(feature = "postgres"))]
+        {
+            return Err(
+                "AXVORA_DATABASE_URL is PostgreSQL but the binary was built without `--features postgres`"
+                    .into(),
+            );
+        }
+    } else {
+        build_feed_sqlite(&database_url).await?
+    };
+
     let auth = Arc::new(Authenticator::new(oidc_settings()?)?);
     let state = AppState::new(
         auth,
         authz::policy(),
-        FeedService::new(ArticleRepository::new(pool)),
+        feed,
         Mailer::new(mail_transport()?),
         token_transport()?,
     );

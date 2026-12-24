@@ -3,20 +3,29 @@
 //! The service owns business rules (validation and lifecycle transitions) and
 //! the tenant passed by the caller. It never decides authorization; the HTTP
 //! layer performs an explicit [`crate::authz`] check before calling in.
+//! Publish and moderate run the status CAS inside a SQL transaction.
+
+use std::sync::Arc;
 
 use crate::{
     contracts::{Article, ArticleStatus, CreateArticle},
-    master_data::ArticleRepository,
+    store::ArticleStore,
 };
 
 #[derive(Clone)]
 pub struct FeedService {
-    articles: ArticleRepository,
+    articles: Arc<dyn ArticleStore>,
 }
 
 impl FeedService {
-    pub fn new(articles: ArticleRepository) -> Self {
+    pub fn new(articles: Arc<dyn ArticleStore>) -> Self {
         Self { articles }
+    }
+
+    /// Direct access for composition tests that need repository-level proofs
+    /// (transaction rollback, pool identity) without going through HTTP.
+    pub fn store(&self) -> &Arc<dyn ArticleStore> {
+        &self.articles
     }
 
     pub async fn create(
@@ -47,23 +56,23 @@ impl FeedService {
             .map_err(FeedError::Storage)
     }
 
-    /// Publishes a draft. Only a draft can move to published.
+    /// Publishes a draft inside a SQL transaction.
     pub async fn publish(&self, tenant: &str, id: i64) -> Result<Article, FeedError> {
-        self.transition(tenant, id, ArticleStatus::Draft, ArticleStatus::Published)
+        self.transition_tx(tenant, id, ArticleStatus::Draft, ArticleStatus::Published)
             .await
     }
 
-    /// Hides a published article or restores a hidden one.
+    /// Hides a published article or restores a hidden one inside a SQL transaction.
     pub async fn moderate(&self, tenant: &str, id: i64, hide: bool) -> Result<Article, FeedError> {
         let (expected, next) = if hide {
             (ArticleStatus::Published, ArticleStatus::Hidden)
         } else {
             (ArticleStatus::Hidden, ArticleStatus::Published)
         };
-        self.transition(tenant, id, expected, next).await
+        self.transition_tx(tenant, id, expected, next).await
     }
 
-    async fn transition(
+    async fn transition_tx(
         &self,
         tenant: &str,
         id: i64,
@@ -79,7 +88,7 @@ impl FeedService {
         }
         let applied = self
             .articles
-            .transition(tenant, id, expected, next)
+            .transition_tx(tenant, id, expected, next)
             .await
             .map_err(FeedError::Storage)?;
         if !applied {

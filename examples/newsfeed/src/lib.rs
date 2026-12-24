@@ -2,8 +2,10 @@
 //!
 //! Modules are split by responsibility:
 //! - [`contracts`] - domain and wire types, independent of storage and HTTP
+//! - [`store`] - dialect-agnostic article persistence contract
 //! - [`master_data`] - tenant-scoped SQLite persistence
-//! - [`feed`] - use cases and lifecycle rules
+//! - [`master_data_postgres`] - tenant-scoped PostgreSQL persistence (feature)
+//! - [`feed`] - use cases and lifecycle rules (transactional publish)
 //! - [`auth`] - OIDC verification and login initiation
 //! - [`authz`] - deny-by-default role policy and tenant checks
 //! - [`mail`] - notifications through the replaceable `Transport` trait
@@ -16,11 +18,16 @@ pub mod feed;
 pub mod http;
 pub mod mail;
 pub mod master_data;
+pub mod store;
+
+#[cfg(feature = "postgres")]
+pub mod master_data_postgres;
 
 pub use auth::{Authenticator, OidcSettings, SharedTokenTransport, UnavailableTokenTransport};
 pub use feed::FeedService;
 pub use http::{AppState, build_router};
 pub use mail::Mailer;
+pub use store::ArticleStore;
 
 use async_trait::async_trait;
 use axvora::{HttpService, Service, ServiceDescriptor, ServiceId, axum::Router};

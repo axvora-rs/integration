@@ -220,8 +220,9 @@ pub fn signature_provider_contract<P: SignatureProvider>(provider: &P) {
 }
 
 /// Checks that a transport delivers a rendered message and preserves its
-/// fields. Only observable through [`MemoryTransport`], so it is a concrete
-/// helper rather than a generic trait contract.
+/// fields. Only observable through
+/// [`MemoryTransport`](axvora_notifications::MemoryTransport), so it is a
+/// concrete helper rather than a generic trait contract.
 pub async fn memory_transport_contract() -> Result<(), Box<dyn std::error::Error>> {
     let transport = axvora_notifications::MemoryTransport::new();
     assert!(transport.is_empty());
