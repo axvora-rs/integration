@@ -104,7 +104,7 @@ dependencies = [
 [[package]]
 name = "axvora"
 version = "0.2.2"
-source = "git+https://github.com/axvora-rs/axvora?rev=cfa00005cb73a8f460644ee1d1ce76be0c309d7f#cfa00005cb73a8f460644ee1d1ce76be0c309d7f"
+source = "git+https://github.com/axvora-rs/axvora?rev=3fbfdf00efa882f579c539f00c39364a095188de#3fbfdf00efa882f579c539f00c39364a095188de"
 dependencies = [
  "axum",
  "axvora-core",
