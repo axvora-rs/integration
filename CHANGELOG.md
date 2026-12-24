@@ -7,26 +7,14 @@ and this project adheres to [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
-### Release target
+## [0.2.2] - 2026-12-24
 
-- `0.2.1` - Stabilization & Hardening (supersedes the unpublished `0.0.2`).
-
-### Added
-
-- CI, SBOM workflows and supply-chain checks (`324b805`)
-- Executable examples across topologies (`83adb68`)
-- Shared catalog service (`1be783e`)
-- Benchmarks, budgets and performance evidence (`c1344af`)
-- Provider contracts (`5bccb17`)
-- Versioned project templates (`b1b2b0c`)
-- Deployment and DX evidence (`2adbd8a`)
-- Root task runner (`901f439`)
+Foundation Consolidation & Developer Adoption. Integration examples and conformance workspace version alignment.
 
 ### Changed
 
-- Workspace dependency lockfile refresh (`12952bd`)
-- Coordinated workspace version bump to `0.0.2` (superseded by the `0.2.1` stabilization release) (`4a476b3`)
-- Version policy: `0.0.1 -> 0.0.2 -> 0.2.1` is authoritative; the crates.io `0.1.0`/`0.2.0` artifacts are premature and preserved, never yanked.
+- Coordinated workspace version bump to `0.2.2`.
+- Pool isolation probe coverage for final-review gates.
 
 ## [0.0.1] - 2026-12-19
 
@@ -42,5 +30,6 @@ and this project adheres to [Semantic Versioning](https://semver.org/).
 - Record first-party git sources in lockfiles (`dce7456`).
 - Refresh ecosystem snapshot pins to 0.0.1 commits (`0a97f34`).
 
-[Unreleased]: https://github.com/axvora-rs/integration/compare/v0.0.1...HEAD
+[Unreleased]: https://github.com/axvora-rs/integration/compare/v0.2.2...HEAD
+[0.2.2]: https://github.com/axvora-rs/integration/releases/tag/v0.2.2
 [0.0.1]: https://github.com/axvora-rs/integration/releases/tag/v0.0.1
