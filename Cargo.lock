@@ -232,7 +232,7 @@ dependencies = [
 
 [[package]]
 name = "axvora"
-version = "0.2.1"
+version = "0.2.2"
 dependencies = [
  "axum",
  "axvora-ai",
@@ -247,7 +247,7 @@ dependencies = [
 
 [[package]]
 name = "axvora-ai"
-version = "0.2.1"
+version = "0.2.2"
 dependencies = [
  "async-trait",
  "futures-util",
@@ -265,7 +265,7 @@ dependencies = [
 
 [[package]]
 name = "axvora-audit"
-version = "0.2.1"
+version = "0.2.2"
 dependencies = [
  "async-trait",
  "axvora-tenancy",
@@ -278,7 +278,7 @@ dependencies = [
 
 [[package]]
 name = "axvora-auth"
-version = "0.2.1"
+version = "0.2.2"
 dependencies = [
  "async-trait",
  "aws-lc-rs",
@@ -296,7 +296,7 @@ dependencies = [
 
 [[package]]
 name = "axvora-authz"
-version = "0.2.1"
+version = "0.2.2"
 dependencies = [
  "serde",
  "serde_json",
@@ -306,7 +306,7 @@ dependencies = [
 
 [[package]]
 name = "axvora-benchmarks"
-version = "0.2.1"
+version = "0.2.2"
 dependencies = [
  "async-trait",
  "axvora",
@@ -324,7 +324,7 @@ dependencies = [
 
 [[package]]
 name = "axvora-communication"
-version = "0.2.1"
+version = "0.2.2"
 dependencies = [
  "async-trait",
  "axvora-core",
@@ -337,7 +337,7 @@ dependencies = [
 
 [[package]]
 name = "axvora-contracts"
-version = "0.2.1"
+version = "0.2.2"
 dependencies = [
  "axvora-crypto",
  "axvora-db",
@@ -351,7 +351,7 @@ dependencies = [
 
 [[package]]
 name = "axvora-core"
-version = "0.2.1"
+version = "0.2.2"
 dependencies = [
  "async-trait",
  "serde",
@@ -360,7 +360,7 @@ dependencies = [
 
 [[package]]
 name = "axvora-crypto"
-version = "0.2.1"
+version = "0.2.2"
 dependencies = [
  "getrandom 0.3.4",
  "ml-dsa",
@@ -374,7 +374,7 @@ dependencies = [
 
 [[package]]
 name = "axvora-db"
-version = "0.2.1"
+version = "0.2.2"
 dependencies = [
  "async-trait",
  "serde",
@@ -385,7 +385,7 @@ dependencies = [
 
 [[package]]
 name = "axvora-documents"
-version = "0.2.1"
+version = "0.2.2"
 dependencies = [
  "serde",
  "serde_json",
@@ -394,7 +394,7 @@ dependencies = [
 
 [[package]]
 name = "axvora-host"
-version = "0.2.1"
+version = "0.2.2"
 dependencies = [
  "axum",
  "axvora-communication",
@@ -411,7 +411,7 @@ dependencies = [
 
 [[package]]
 name = "axvora-integration-tools"
-version = "0.2.1"
+version = "0.2.2"
 dependencies = [
  "clap",
  "regex",
@@ -425,7 +425,7 @@ dependencies = [
 
 [[package]]
 name = "axvora-jobs"
-version = "0.2.1"
+version = "0.2.2"
 dependencies = [
  "async-trait",
  "axvora-tenancy",
@@ -444,7 +444,7 @@ dependencies = [
 
 [[package]]
 name = "axvora-messaging"
-version = "0.2.1"
+version = "0.2.2"
 dependencies = [
  "async-trait",
  "axvora-tenancy",
@@ -460,7 +460,7 @@ dependencies = [
 
 [[package]]
 name = "axvora-notifications"
-version = "0.2.1"
+version = "0.2.2"
 dependencies = [
  "async-trait",
  "jiff 1.1.1",
@@ -473,7 +473,7 @@ dependencies = [
 
 [[package]]
 name = "axvora-observability"
-version = "0.2.1"
+version = "0.2.2"
 dependencies = [
  "axvora-tenancy",
  "thiserror",
@@ -481,7 +481,7 @@ dependencies = [
 
 [[package]]
 name = "axvora-resilience"
-version = "0.2.1"
+version = "0.2.2"
 dependencies = [
  "thiserror",
  "tokio",
@@ -489,7 +489,7 @@ dependencies = [
 
 [[package]]
 name = "axvora-service-catalog"
-version = "0.2.1"
+version = "0.2.2"
 dependencies = [
  "async-trait",
  "axvora",
@@ -498,7 +498,7 @@ dependencies = [
 
 [[package]]
 name = "axvora-tenancy"
-version = "0.2.1"
+version = "0.2.2"
 dependencies = [
  "serde",
  "serde_json",
@@ -507,7 +507,7 @@ dependencies = [
 
 [[package]]
 name = "axvora-workflow"
-version = "0.2.1"
+version = "0.2.2"
 dependencies = [
  "jiff 1.1.1",
  "serde",
@@ -1165,7 +1165,7 @@ dependencies = [
 
 [[package]]
 name = "example-contracts"
-version = "0.2.1"
+version = "0.2.2"
 dependencies = [
  "async-trait",
  "axvora",
@@ -1178,7 +1178,7 @@ dependencies = [
 
 [[package]]
 name = "example-enterprise-app"
-version = "0.2.1"
+version = "0.2.2"
 dependencies = [
  "axvora-audit",
  "axvora-authz",
@@ -1192,7 +1192,7 @@ dependencies = [
 
 [[package]]
 name = "example-hybrid"
-version = "0.2.1"
+version = "0.2.2"
 dependencies = [
  "async-trait",
  "axvora",
@@ -1202,7 +1202,7 @@ dependencies = [
 
 [[package]]
 name = "example-minimal"
-version = "0.2.1"
+version = "0.2.2"
 dependencies = [
  "axvora",
  "axvora-service-catalog",
@@ -1211,7 +1211,7 @@ dependencies = [
 
 [[package]]
 name = "example-modular-monolith"
-version = "0.2.1"
+version = "0.2.2"
 dependencies = [
  "async-trait",
  "axvora",
@@ -1221,7 +1221,7 @@ dependencies = [
 
 [[package]]
 name = "example-newsfeed"
-version = "0.2.1"
+version = "0.2.2"
 dependencies = [
  "async-trait",
  "aws-lc-rs",
@@ -4571,64 +4571,64 @@ checksum = "29666d0abbfad1e3dc4dcf6144730dd3a3ab225bbbdac83319345b1b44ccfc1b"
 
 [[patch.unused]]
 name = "axvora-calendar"
-version = "0.2.1"
+version = "0.2.2"
 
 [[patch.unused]]
 name = "axvora-flags"
-version = "0.2.1"
+version = "0.2.2"
 
 [[patch.unused]]
 name = "axvora-i18n"
-version = "0.2.1"
+version = "0.2.2"
 
 [[patch.unused]]
 name = "axvora-transfer"
-version = "0.2.1"
+version = "0.2.2"
 
 [[patch.unused]]
 name = "axvora-api"
-version = "0.2.1"
+version = "0.2.2"
 
 [[patch.unused]]
 name = "axvora-calendar"
-version = "0.2.1"
+version = "0.2.2"
 
 [[patch.unused]]
 name = "axvora-flags"
-version = "0.2.1"
+version = "0.2.2"
 
 [[patch.unused]]
 name = "axvora-i18n"
-version = "0.2.1"
+version = "0.2.2"
 
 [[patch.unused]]
 name = "axvora-integration"
-version = "0.2.1"
+version = "0.2.2"
 
 [[patch.unused]]
 name = "axvora-query"
-version = "0.2.1"
+version = "0.2.2"
 
 [[patch.unused]]
 name = "axvora-storage"
-version = "0.2.1"
+version = "0.2.2"
 
 [[patch.unused]]
 name = "axvora-transfer"
-version = "0.2.1"
+version = "0.2.2"
 
 [[patch.unused]]
 name = "axvora-query"
-version = "0.2.1"
+version = "0.2.2"
 
 [[patch.unused]]
 name = "axvora-api"
-version = "0.2.1"
+version = "0.2.2"
 
 [[patch.unused]]
 name = "axvora-integration"
-version = "0.2.1"
+version = "0.2.2"
 
 [[patch.unused]]
 name = "axvora-storage"
-version = "0.2.1"
+version = "0.2.2"
