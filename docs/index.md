@@ -150,9 +150,9 @@ documentation.
   `dx-measure`, `dx-budgets`, `sbom`, `sbom-check`, `provider-contracts`,
   `perf-repro`).
 - [../.github/workflows/ci.yml](../.github/workflows/ci.yml) - CI verification
-  and live provider conformance.
-- [../.github/workflows/sbom.yml](../.github/workflows/sbom.yml) - SBOM
-  generation and artifact upload.
+  and live provider conformance (includes SBOM generation via the `sbom` /
+  `sbom-check` just targets).
+
 - `examples/*/tests/` - smoke and integration tests for the minimal,
   modular-monolith, hybrid, newsfeed, enterprise-app and postgres-app examples.
 - `contracts/tests/` - concrete provider instantiations of the shared suite.
