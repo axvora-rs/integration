@@ -8,6 +8,7 @@ allow = [
   "Apache-2.0 WITH LLVM-exception",
   "MIT",
   "MIT-0",
+  "0BSD",
   "ISC",
   "Zlib",
   "BSD-3-Clause",
