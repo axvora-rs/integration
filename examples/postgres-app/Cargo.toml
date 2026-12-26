@@ -6,7 +6,7 @@ unsafe_code = "forbid"
 
 [package]
 name = "example-postgres-app"
-version = "0.2.2"
+version = "0.2.3"
 edition = "2021"
 publish = false
 description = "AXVORA PostgreSQL starter: host + axvora-db provider, migrations, transactional insert, health checks."
@@ -14,7 +14,7 @@ license = "Apache-2.0"
 rust-version = "1.94"
 
 [dependencies]
-axvora = { version = "0.2.2", git = "https://github.com/axvora-rs/axvora", rev = "3fbfdf00efa882f579c539f00c39364a095188de", features = ["postgres", "postgres-migrations"] }
+axvora = { version = "0.2.3", git = "https://github.com/axvora-rs/axvora", rev = "0a51a4bafc7327070593114ce8e9614bf7b678c9", features = ["postgres", "postgres-migrations"] }
 serde = { version = "1", features = ["derive"] }
 serde_json = "1"
 sqlx = { version = "0.9.1", default-features = false, features = ["runtime-tokio", "postgres", "tls-rustls-ring-native-roots"] }

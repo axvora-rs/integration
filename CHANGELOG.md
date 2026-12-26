@@ -7,6 +7,24 @@ and this project adheres to [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
+## [0.2.3] - 2026-12-26
+
+Engineering quality & release checkpoint. Patch-line candidate on top of published `0.2.2`.
+
+### Added
+
+- Enterprise-app backend example; contract helpers migrated to
+  `RouteContract::new`.
+
+### Changed
+
+- Coordinated workspace version bump to `0.2.3`; all peer revisions
+  repinned to the `0.2.3` checkpoint commits in dependency order.
+
+### SemVer
+
+- `cargo semver-checks` vs published `0.2.2`: pass.
+
 ## [0.2.2] - 2026-12-24
 
 Foundation Consolidation & Developer Adoption. Integration examples and conformance workspace version alignment.
