@@ -103,8 +103,8 @@ dependencies = [
 
 [[package]]
 name = "axvora"
-version = "0.2.2"
-source = "git+https://github.com/axvora-rs/axvora?rev=3fbfdf00efa882f579c539f00c39364a095188de#3fbfdf00efa882f579c539f00c39364a095188de"
+version = "0.2.3"
+source = "git+https://github.com/axvora-rs/axvora?rev=4869c683875d840d96aeffd3164f00cd9c985fd4#4869c683875d840d96aeffd3164f00cd9c985fd4"
 dependencies = [
  "axum",
  "axvora-core",
@@ -114,18 +114,19 @@ dependencies = [
 
 [[package]]
 name = "axvora-core"
-version = "0.2.2"
-source = "git+https://github.com/axvora-rs/foundation?rev=740e63f71110591e518a2c8ad195ff0f9b701950#740e63f71110591e518a2c8ad195ff0f9b701950"
+version = "0.2.3"
+source = "git+https://github.com/axvora-rs/foundation?rev=ce77faeb7d166c6c61a2267188c523a2fbb07d35#ce77faeb7d166c6c61a2267188c523a2fbb07d35"
 dependencies = [
  "async-trait",
  "serde",
+ "serde_json",
  "thiserror",
 ]
 
 [[package]]
 name = "axvora-db"
-version = "0.2.2"
-source = "git+https://github.com/axvora-rs/data?rev=d6b178787609688133cc2622e85045fc4fc46873#d6b178787609688133cc2622e85045fc4fc46873"
+version = "0.2.3"
+source = "git+https://github.com/axvora-rs/data?rev=85e484a7372ee657c81174504dd73da779fd80cb#85e484a7372ee657c81174504dd73da779fd80cb"
 dependencies = [
  "async-trait",
  "serde",
@@ -136,15 +137,15 @@ dependencies = [
 
 [[package]]
 name = "axvora-host"
-version = "0.2.2"
-source = "git+https://github.com/axvora-rs/runtime?rev=8cfd712da5e0d79f8cf8181f847f48981e66355b#8cfd712da5e0d79f8cf8181f847f48981e66355b"
+version = "0.2.3"
+source = "git+https://github.com/axvora-rs/runtime?rev=6721b46c719fc22458a6b0d3bae96233fa12b455#6721b46c719fc22458a6b0d3bae96233fa12b455"
 dependencies = [
  "axum",
  "axvora-core",
  "axvora-db",
  "axvora-observability",
  "serde",
- "sha2 0.10.9",
+ "serde_json",
  "thiserror",
  "tokio",
  "toml",
@@ -152,8 +153,8 @@ dependencies = [
 
 [[package]]
 name = "axvora-observability"
-version = "0.2.2"
-source = "git+https://github.com/axvora-rs/runtime?rev=8cfd712da5e0d79f8cf8181f847f48981e66355b#8cfd712da5e0d79f8cf8181f847f48981e66355b"
+version = "0.2.3"
+source = "git+https://github.com/axvora-rs/runtime?rev=6721b46c719fc22458a6b0d3bae96233fa12b455#6721b46c719fc22458a6b0d3bae96233fa12b455"
 dependencies = [
  "axvora-tenancy",
  "thiserror",
@@ -161,8 +162,8 @@ dependencies = [
 
 [[package]]
 name = "axvora-tenancy"
-version = "0.2.2"
-source = "git+https://github.com/axvora-rs/identity?rev=bc8cac066ac6e2ea5967526843300674ef1be7d3#bc8cac066ac6e2ea5967526843300674ef1be7d3"
+version = "0.2.3"
+source = "git+https://github.com/axvora-rs/identity?rev=8f1be448eaaee9d76d6d4934eb87336d78a5c371#8f1be448eaaee9d76d6d4934eb87336d78a5c371"
 dependencies = [
  "serde",
  "serde_json",
@@ -180,15 +181,6 @@ name = "bitflags"
 version = "2.13.2"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "3ded4057c258ba199e2d26386d3af3780957ecaee6c4ef4041c6b4b8b97c0b06"
-
-[[package]]
-name = "block-buffer"
-version = "0.10.4"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "3078c7629b62d3f0439517fa394996acacc5cbc91c5a20d8c658e77abd503a71"
-dependencies = [
- "generic-array",
-]
 
 [[package]]
 name = "block-buffer"
@@ -240,7 +232,7 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "65c35e4b699c7e15ccbe7ee35c005e4fc0a278d22238a2857e6ce2dadeda1b06"
 dependencies = [
  "cfg-if",
- "cpufeatures 0.3.2",
+ "cpufeatures",
  "rand_core",
 ]
 
@@ -265,15 +257,6 @@ name = "core-foundation-sys"
 version = "0.8.7"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "773648b94d0e5d620f64f280777445740e61fe701025087ec8b57f45c791888b"
-
-[[package]]
-name = "cpufeatures"
-version = "0.2.17"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "59ed5838eebb26a2bb2e58f6d5b5316989ae9d08bab10e0e6d103e656d1b0280"
-dependencies = [
- "libc",
-]
 
 [[package]]
 name = "cpufeatures"
@@ -316,16 +299,6 @@ checksum = "a31eee39dddec8330830986fcd7625edb5a24ec90ea038215273bbc3adb08ac6"
 
 [[package]]
 name = "crypto-common"
-version = "0.1.6"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "1bfb12502f3fc46cca1bb51ac28df9d618d813cdc3d2f25b9fe775a34af26bb3"
-dependencies = [
- "generic-array",
- "typenum",
-]
-
-[[package]]
-name = "crypto-common"
 version = "0.2.2"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "ce6e4c961d6cd6c9a86db418387425e8bdeaf05b3c8bc1411e6dca4c252f1453"
@@ -344,22 +317,12 @@ dependencies = [
 
 [[package]]
 name = "digest"
-version = "0.10.7"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "9ed9a281f7bc9b7576e61468ba615a66a5c8cfdff42420a70aa82701a3b1e292"
-dependencies = [
- "block-buffer 0.10.4",
- "crypto-common 0.1.6",
-]
-
-[[package]]
-name = "digest"
 version = "0.11.3"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "f1dd6dbb5841937940781866fa1281a1ff7bd3bf827091440879f9994983d5c2"
 dependencies = [
- "block-buffer 0.12.3",
- "crypto-common 0.2.2",
+ "block-buffer",
+ "crypto-common",
  "ctutils",
 ]
 
@@ -427,7 +390,7 @@ dependencies = [
 
 [[package]]
 name = "example-postgres-app"
-version = "0.2.2"
+version = "0.2.3"
 dependencies = [
  "async-trait",
  "axum",
@@ -629,7 +592,7 @@ version = "0.13.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "6303bc9732ae41b04cb554b844a762b4115a61bfaa81e3e83050991eeb56863f"
 dependencies = [
- "digest 0.11.3",
+ "digest",
 ]
 
 [[package]]
@@ -925,7 +888,7 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "69b6441f590336821bb897fb28fc622898ccceb1d6cea3fde5ea86b090c4de98"
 dependencies = [
  "cfg-if",
- "digest 0.11.3",
+ "digest",
 ]
 
 [[package]]
@@ -1311,19 +1274,8 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "aacc4cc499359472b4abe1bf11d0b12e688af9a805fa5e3016f9a386dc2d0214"
 dependencies = [
  "cfg-if",
- "cpufeatures 0.3.2",
- "digest 0.11.3",
-]
-
-[[package]]
-name = "sha2"
-version = "0.10.9"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "a7507d819769d01a365ab707794a4084392c824f54a7a6a7862f8c3d0892b283"
-dependencies = [
- "cfg-if",
- "cpufeatures 0.2.17",
- "digest 0.10.7",
+ "cpufeatures",
+ "digest",
 ]
 
 [[package]]
@@ -1333,8 +1285,8 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "820083d430c52864bf834423fc988cbcf61685d6f9d22a765a64e3f6cfe3521c"
 dependencies = [
  "cfg-if",
- "cpufeatures 0.3.2",
- "digest 0.11.3",
+ "cpufeatures",
+ "digest",
 ]
 
 [[package]]
@@ -1436,7 +1388,7 @@ dependencies = [
  "rustls-native-certs",
  "serde",
  "serde_json",
- "sha2 0.11.3",
+ "sha2",
  "smallvec",
  "thiserror",
  "tokio",
@@ -1473,7 +1425,7 @@ dependencies = [
  "quote",
  "serde",
  "serde_json",
- "sha2 0.11.3",
+ "sha2",
  "sqlx-core",
  "sqlx-postgres",
  "syn 2.0.119",
@@ -1491,7 +1443,7 @@ dependencies = [
  "byteorder",
  "bytes",
  "crc",
- "digest 0.11.3",
+ "digest",
  "dotenvy",
  "either",
  "futures-core",
@@ -1500,7 +1452,7 @@ dependencies = [
  "log",
  "percent-encoding",
  "sha1",
- "sha2 0.11.3",
+ "sha2",
  "sqlx-core",
  "thiserror",
  "tracing",
@@ -1532,7 +1484,7 @@ dependencies = [
  "rand",
  "serde",
  "serde_json",
- "sha2 0.11.3",
+ "sha2",
  "smallvec",
  "sqlx-core",
  "stringprep",
