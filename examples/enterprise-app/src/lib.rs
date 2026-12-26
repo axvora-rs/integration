@@ -12,6 +12,7 @@ use axvora_notifications::{
 };
 
 mod authz_policy;
+pub mod backend;
 mod invoice;
 mod notify;
 mod order_workflow;
@@ -34,27 +35,33 @@ pub async fn run_demo() -> Result<DemoSummary, Box<dyn Error>> {
     let mut audit = AuditChain::new();
 
     if !authz_policy::authorize_approval(&policy, approver.clone(), TENANT) {
-        audit.append(
-            AuditRecord::new("order.approve", ORDER_ID, AuditOutcome::Denied)
-                .with_actor(&approver.id)
-                .with_tenant(TENANT),
-        );
+        audit
+            .append(
+                AuditRecord::new("order.approve", ORDER_ID, AuditOutcome::Denied)
+                    .with_actor(&approver.id)
+                    .with_tenant(TENANT),
+            )
+            .map_err(|error| format!("append audit record: {error}"))?;
         return Err("authorized synthetic order approval was denied".into());
     }
 
     let mut workflow = order_workflow::order_workflow()?.start();
     workflow.apply("approve")?;
-    audit.append(
-        AuditRecord::new("order.approve", ORDER_ID, AuditOutcome::Success)
-            .with_actor(&approver.id)
-            .with_tenant(TENANT),
-    );
+    audit
+        .append(
+            AuditRecord::new("order.approve", ORDER_ID, AuditOutcome::Success)
+                .with_actor(&approver.id)
+                .with_tenant(TENANT),
+        )
+        .map_err(|error| format!("append audit record: {error}"))?;
     workflow.apply("dispatch")?;
-    audit.append(
-        AuditRecord::new("order.dispatch", ORDER_ID, AuditOutcome::Success)
-            .with_actor(&approver.id)
-            .with_tenant(TENANT),
-    );
+    audit
+        .append(
+            AuditRecord::new("order.dispatch", ORDER_ID, AuditOutcome::Success)
+                .with_actor(&approver.id)
+                .with_tenant(TENANT),
+        )
+        .map_err(|error| format!("append audit record: {error}"))?;
 
     let customer = "Synthetic Customer <script>alert(1)</script>";
     let rendered_document = invoice::invoice(customer)?;

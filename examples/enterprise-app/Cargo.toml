@@ -10,14 +10,24 @@ description = "Synthetic tenant-aware AXVORA enterprise order workflow composed 
 publish = false
 
 [dependencies]
+async-trait.workspace = true
 axvora-audit.workspace = true
 axvora-authz.workspace = true
 axvora-documents.workspace = true
 axvora-notifications.workspace = true
 axvora-workflow.workspace = true
+axvora-jobs.workspace = true
+axvora-messaging.workspace = true
+axvora-storage.workspace = true
+axvora-tenancy.workspace = true
+axvora-transfer.workspace = true
+futures-util.workspace = true
+serde_json.workspace = true
+uuid.workspace = true
 tokio.workspace = true
 
 [dev-dependencies]
+tempfile.workspace = true
 axvora-db = { workspace = true, features = ["sqlite"] }
 sqlx = { workspace = true, features = ["runtime-tokio", "sqlite"] }
 

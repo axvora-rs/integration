@@ -66,14 +66,12 @@ impl Service for CatalogService {
         let id = ServiceId::new(SERVICE_ID)
             .unwrap_or_else(|error| panic!("generated service id is valid: {error}"));
         let mut descriptor = ServiceDescriptor::new(id, env!("CARGO_PKG_VERSION"));
-        descriptor.routes.push(RouteContract {
-            method: "GET".to_owned(),
-            path: "/catalog".to_owned(),
-        });
-        descriptor.routes.push(RouteContract {
-            method: "POST".to_owned(),
-            path: format!("/{LOOKUP_PATH}"),
-        });
+        descriptor
+            .routes
+            .push(RouteContract::new("GET", "/catalog"));
+        descriptor
+            .routes
+            .push(RouteContract::new("POST", format!("/{LOOKUP_PATH}")));
         descriptor
     }
 }

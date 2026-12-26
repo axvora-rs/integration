@@ -69,10 +69,7 @@ fn service_id(value: &str) -> ServiceId {
 }
 
 fn route(method: &str, path: &str) -> RouteContract {
-    RouteContract {
-        method: method.to_owned(),
-        path: path.to_owned(),
-    }
+    RouteContract::new(method, path)
 }
 
 fn run_core() {
