@@ -41,7 +41,7 @@ pub async fn run_demo() -> Result<DemoSummary, Box<dyn Error>> {
                     .with_actor(&approver.id)
                     .with_tenant(TENANT),
             )
-            .map_err(|error| format!("append audit record: {error}"))?;
+;
         return Err("authorized synthetic order approval was denied".into());
     }
 
@@ -53,7 +53,7 @@ pub async fn run_demo() -> Result<DemoSummary, Box<dyn Error>> {
                 .with_actor(&approver.id)
                 .with_tenant(TENANT),
         )
-        .map_err(|error| format!("append audit record: {error}"))?;
+;
     workflow.apply("dispatch")?;
     audit
         .append(
@@ -61,7 +61,7 @@ pub async fn run_demo() -> Result<DemoSummary, Box<dyn Error>> {
                 .with_actor(&approver.id)
                 .with_tenant(TENANT),
         )
-        .map_err(|error| format!("append audit record: {error}"))?;
+;
 
     let customer = "Synthetic Customer <script>alert(1)</script>";
     let rendered_document = invoice::invoice(customer)?;
